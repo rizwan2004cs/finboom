@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { sanityClient, urlFor } from "@/lib/sanity"
-import { BLOG_CATEGORY_LABELS, BLOG_CATEGORY_GRADIENTS } from "@/lib/blog/categories"
+import { BLOG_CATEGORY_LABELS } from "@/lib/blog/categories"
 
 // Shared blog listing pieces (Sanity fetcher + cards), used by the public
 // /blog page and the in-app /dashboard/blog page. `hrefBase` decides which
@@ -45,23 +45,37 @@ export function CardArtwork({ post, tall = false }: { post: ListedPost; tall?: b
           src={urlFor(post.mainImage).width(600).height(400).url()}
           alt={post.title}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105 will-change-transform"
+          className="object-cover transition-transform duration-300 fine:group-hover:scale-105 will-change-transform"
         />
       </div>
     )
   }
+  // No cover image: build one. A ruled ledger field with the category set in
+  // mono caps reads as deliberate and stays on-system, where the old washed
+  // gradient plus a giant serif letter read as a missing asset.
   return (
     <div
-      className={`relative ${height} overflow-hidden ${rounding} bg-gradient-to-br ${
-        BLOG_CATEGORY_GRADIENTS[post.category ?? ""] || "from-slate-500/20 via-slate-400/10 to-transparent"
-      }`}
+      className={`relative ${height} overflow-hidden ${rounding} bg-surface-sunken border-b border-ink-12`}
     >
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "repeating-linear-gradient(to bottom, var(--ink-06) 0 1px, transparent 1px 15px)",
+        }}
+      />
       <span
         aria-hidden
-        className="absolute -bottom-5 left-4 select-none font-serif text-[110px] font-bold leading-none text-black/[0.08] dark:text-white/[0.08] transition-transform duration-500 group-hover:scale-105 will-change-transform"
+        className="absolute -bottom-6 -right-2 select-none font-mono text-[128px] font-medium leading-none text-ink-12 transition-transform duration-300 fine:group-hover:scale-105 will-change-transform"
       >
-        {post.title.charAt(0)}
+        {post.title.charAt(0).toUpperCase()}
       </span>
+      {post.category && (
+        <span className="absolute bottom-4 left-5 label-mono !text-ink-64">
+          {BLOG_CATEGORY_LABELS[post.category] ?? post.category}
+        </span>
+      )}
     </div>
   )
 }
@@ -84,15 +98,15 @@ export function FeaturedPostCard({ post, hrefBase = "/blog" }: { post: ListedPos
             </span>
           )}
         </div>
-        <h2 className="mt-4 font-serif text-2xl md:text-3xl font-bold leading-tight text-[#1d1d1f] dark:text-white group-hover:text-accent transition-colors">
+        <h2 className="mt-4 text-2xl md:text-3xl font-semibold tracking-tight leading-tight text-ink group-hover:text-accent transition-colors">
           {post.title}
         </h2>
         {post.excerpt && (
-          <p className="mt-3 text-[15px] text-[#6e6e73] dark:text-[#98989d] line-clamp-3">
+          <p className="mt-3 text-[15px] text-ink-64 line-clamp-3">
             {post.excerpt}
           </p>
         )}
-        <time className="mt-4 block text-xs text-[#86868b] dark:text-[#636366] font-mono">
+        <time className="mt-4 block text-xs text-ink-44 font-mono">
           {new Date(post.publishedAt).toLocaleDateString("en-IN", {
             year: "numeric",
             month: "long",
@@ -117,15 +131,15 @@ export function PostCard({ post, hrefBase = "/blog" }: { post: ListedPost; hrefB
             {BLOG_CATEGORY_LABELS[post.category] || post.category}
           </span>
         )}
-        <h2 className="text-lg font-semibold text-[#1d1d1f] dark:text-white group-hover:text-accent transition-colors line-clamp-2">
+        <h2 className="text-lg font-semibold text-ink group-hover:text-accent transition-colors line-clamp-2">
           {post.title}
         </h2>
         {post.excerpt && (
-          <p className="mt-2 text-sm text-[#6e6e73] dark:text-[#98989d] line-clamp-2">
+          <p className="mt-2 text-sm text-ink-64 line-clamp-2">
             {post.excerpt}
           </p>
         )}
-        <time className="mt-3 block text-xs text-[#86868b] dark:text-[#636366] font-mono">
+        <time className="mt-3 block text-xs text-ink-44 font-mono">
           {new Date(post.publishedAt).toLocaleDateString("en-IN", {
             year: "numeric",
             month: "short",

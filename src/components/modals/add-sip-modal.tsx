@@ -70,49 +70,49 @@ export function AddSipModal({ sip, onClose, onSave }: Readonly<Props>) {
 
   return (
     <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full sm:max-w-md bg-[#ffffff] dark:bg-[#1c1c1e] rounded-t-3xl sm:rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative w-full sm:max-w-md bg-surface rounded-t-3xl sm:rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl max-h-[90vh] overflow-y-auto no-scrollbar">
         <div className="sm:hidden flex justify-center pt-3">
           <div className="w-10 h-1 rounded-full bg-black/[0.08] dark:bg-white/[0.12]" />
         </div>
 
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
-          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">{isEditing ? "Edit SIP" : "Add SIP"}</h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all">
-            <X className="w-5 h-5 text-[#86868b]" />
+          <h2 className="text-lg font-bold text-ink">{isEditing ? "Edit SIP" : "Add SIP"}</h2>
+          <button onClick={onClose} className="p-2 rounded-full hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition">
+            <X className="w-5 h-5 text-ink-44" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 pb-8 sm:pb-5 space-y-4">
           {/* Name */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">SIP Name</label>
+            <label className="text-sm font-medium text-ink">SIP Name</label>
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
               placeholder="e.g. Monthly Index SIP"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
 
           {/* Fund name */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Fund Name (optional)</label>
+            <label className="text-sm font-medium text-ink">Fund Name (optional)</label>
             <input
               type="text"
               value={form.fund_name}
               onChange={(e) => setForm(prev => ({ ...prev, fund_name: e.target.value }))}
               placeholder="e.g. UTI Nifty 50 Index Fund"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
 
           {/* Amount + day */}
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Amount ({symbol})</label>
+              <label className="text-sm font-medium text-ink">Amount ({symbol})</label>
               <input
                 type="number"
                 required
@@ -121,11 +121,11 @@ export function AddSipModal({ sip, onClose, onSave }: Readonly<Props>) {
                 value={form.amount}
                 onChange={(e) => setForm(prev => ({ ...prev, amount: e.target.value }))}
                 placeholder="0"
-                className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Day of month</label>
+              <label className="text-sm font-medium text-ink">Day of month</label>
               <input
                 type="number"
                 required
@@ -134,11 +134,11 @@ export function AddSipModal({ sip, onClose, onSave }: Readonly<Props>) {
                 value={form.sip_day}
                 onChange={(e) => setForm(prev => ({ ...prev, sip_day: e.target.value }))}
                 placeholder="1"
-                className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
               />
             </div>
           </div>
-          <p className="text-[11px] text-[#86868b] -mt-2">Days after the 28th fall back to the last day in shorter months.</p>
+          <p className="text-[11px] text-ink-44 -mt-2">Days after the 28th fall back to the last day in shorter months.</p>
 
           {/* Toggles */}
           <SipToggle
@@ -156,17 +156,17 @@ export function AddSipModal({ sip, onClose, onSave }: Readonly<Props>) {
 
           {/* Notes */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Notes (optional)</label>
+            <label className="text-sm font-medium text-ink">Notes (optional)</label>
             <textarea
               value={form.notes}
               onChange={(e) => setForm(prev => ({ ...prev, notes: e.target.value }))}
               rows={2}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 resize-none"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 resize-none"
             />
           </div>
 
           {error && (
-            <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 rounded-xl px-4 py-3">
+            <p className="text-sm text-loss bg-loss-wash rounded-xl px-4 py-3">
               Couldn&apos;t save SIP: {error}
             </p>
           )}
@@ -174,7 +174,7 @@ export function AddSipModal({ sip, onClose, onSave }: Readonly<Props>) {
           <button
             type="submit"
             disabled={saving || !form.amount || !form.name}
-            className="w-full py-3 rounded-xl bg-[#1d1d1f] dark:bg-white/[0.12] text-white font-medium hover:opacity-90 transition-all disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-ink/[0.12] text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
           >
             {saving && <><Loader2 className="w-4 h-4 animate-spin inline mr-2" />Saving...</>}
             {!saving && (isEditing ? "Update SIP" : "Add SIP")}
@@ -201,13 +201,13 @@ function SipToggle({ label, description, checked, onChange }: Readonly<{
       className="w-full flex items-center justify-between gap-3 text-left"
     >
       <span>
-        <span className="block text-sm font-medium text-[#1d1d1f] dark:text-white">{label}</span>
-        <span className="block text-[11px] text-[#86868b]">{description}</span>
+        <span className="block text-sm font-medium text-ink">{label}</span>
+        <span className="block text-[11px] text-ink-44">{description}</span>
       </span>
       <span
-        className={`relative inline-flex h-6 w-11 flex-shrink-0 items-center rounded-full transition-colors ${checked ? "bg-[#1d1d1f] dark:bg-white" : "bg-[#d1d1d6] dark:bg-white/20"}`}
+        className={`relative inline-flex h-6 w-11 flex-shrink-0 items-center rounded-full transition-colors ${checked ? "bg-ink" : "bg-ink-06 dark:bg-white/20"}`}
       >
-        <span className={`inline-block h-5 w-5 transform rounded-full bg-white dark:bg-[#1c1c1e] shadow transition-transform ${checked ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+        <span className={`inline-block h-5 w-5 transform rounded-full bg-surface shadow transition-transform ${checked ? "translate-x-[22px]" : "translate-x-0.5"}`} />
       </span>
     </button>
   )

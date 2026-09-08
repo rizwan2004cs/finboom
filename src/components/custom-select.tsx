@@ -89,16 +89,16 @@ export function CustomSelect({ value, onChange, options, placeholder, className 
           ref={triggerRef}
           type="button"
           onClick={() => (open ? close() : setOpen(true))}
-          className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm text-left focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 ${
+          className={`w-full flex items-center justify-between px-4 py-3 rounded-xl text-sm text-left focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 ${
             variant === "glass"
-              ? "bg-white/70 dark:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.08]"
-              : "bg-[#f5f5f7] dark:bg-[#2c2c2e]"
+              ? "bg-surface/[0.08] border border-black/[0.08] dark:border-white/[0.08]"
+              : "bg-surface-sunken"
           }`}
         >
-          <span className={selected ? "text-[#1d1d1f] dark:text-white" : "text-[#86868b]"}>
+          <span className={selected ? "text-ink" : "text-ink-44"}>
             {selected ? selected.label : placeholder || "Select..."}
           </span>
-          <ChevronDown className={`w-4 h-4 text-[#86868b] transition-transform ${open ? "rotate-180" : ""}`} />
+          <ChevronDown className={`w-4 h-4 text-ink-44 transition-transform ${open ? "rotate-180" : ""}`} />
         </button>
         {required && <input type="text" value={value} required className="sr-only" tabIndex={-1} readOnly />}
       </div>
@@ -106,7 +106,7 @@ export function CustomSelect({ value, onChange, options, placeholder, className 
       {open && typeof document !== "undefined" && createPortal(
         <div
           ref={dropdownRef}
-          className="fixed bg-[#ffffff] dark:bg-[#2c2c2e] rounded-xl shadow-2xl border border-black/[0.08] dark:border-white/[0.08] max-h-52 overflow-y-auto overscroll-contain"
+          className="fixed bg-surface rounded-xl shadow-2xl border border-black/[0.08] dark:border-white/[0.08] max-h-52 overflow-y-auto overscroll-contain"
           style={{
             zIndex: 99999,
             top: pos.openUp ? undefined : pos.top,
@@ -116,7 +116,7 @@ export function CustomSelect({ value, onChange, options, placeholder, className 
           }}
         >
           {searchable && (
-            <div className="sticky top-0 p-2 bg-[#ffffff] dark:bg-[#2c2c2e] border-b border-black/[0.06] dark:border-white/[0.08]">
+            <div className="sticky top-0 p-2 bg-surface border-b border-black/[0.06] dark:border-white/[0.08]">
               <input
                 type="text"
                 autoFocus
@@ -132,12 +132,12 @@ export function CustomSelect({ value, onChange, options, placeholder, className 
                   }
                 }}
                 placeholder="Type to search..."
-                className="w-full px-3 py-2 rounded-lg bg-[#f5f5f7] dark:bg-[#3a3a3c] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                className="w-full px-3 py-2 rounded-lg bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
               />
             </div>
           )}
           {visible.length === 0 ? (
-            <div className="px-4 py-3 text-sm text-[#86868b]">
+            <div className="px-4 py-3 text-sm text-ink-44">
               {options.length === 0 ? "No options" : "No matches"}
             </div>
           ) : visible.map(option => (
@@ -147,8 +147,8 @@ export function CustomSelect({ value, onChange, options, placeholder, className 
               onClick={() => select(option)}
               className={`w-full px-4 py-2.5 text-sm text-left transition-colors first:rounded-t-xl last:rounded-b-xl ${
                 option.value === value
-                  ? "bg-[#f5f5f7] dark:bg-[#3a3a3c] font-medium text-[#1d1d1f] dark:text-white"
-                  : "text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-[#3a3a3c]"
+                  ? "bg-surface-sunken font-medium text-ink"
+                  : "text-ink hover:bg-surface-sunken"
               }`}
             >
               {option.label}

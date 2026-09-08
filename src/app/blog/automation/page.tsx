@@ -26,14 +26,14 @@ export default async function BlogAutomationPage() {
   const upcomingTopics = await listPendingQueueTopics(10)
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
+    <div className="min-h-screen bg-paper">
       <header>
         <nav className="sticky top-0 z-50 glass-elevated border-b border-black/[0.04] dark:border-white/[0.06]">
           <div className="max-w-[920px] mx-auto px-6 lg:px-10 h-14 flex items-center justify-between">
-            <Link href="/blog" className="text-[22px] font-bold tracking-[-0.5px] text-[#1d1d1f] dark:text-white">
+            <Link href="/blog" className="text-[22px] font-bold tracking-[-0.5px] text-ink">
               FinBoom
             </Link>
-            <Link href="/blog" className="text-[15px] font-medium text-[#1d1d1f] dark:text-white px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-all duration-200">
+            <Link href="/blog" className="text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition duration-200">
               Blog
             </Link>
           </div>
@@ -41,10 +41,10 @@ export default async function BlogAutomationPage() {
       </header>
 
       <main className="max-w-[920px] mx-auto px-6 lg:px-10 py-16">
-        <h1 className="text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-white font-serif">
+        <h1 className="text-3xl font-bold tracking-tight text-ink">
           Blog Automation
         </h1>
-        <p className="mt-2 text-sm text-[#6e6e73] dark:text-[#98989d]">
+        <p className="mt-2 text-sm text-ink-64">
           Daily auto-post queue status and next scheduled topic.
         </p>
 
@@ -69,8 +69,8 @@ export default async function BlogAutomationPage() {
         </div>
 
         <section className="mt-8 rounded-2xl border border-black/10 dark:border-white/10 p-5">
-          <h2 className="text-lg font-semibold text-[#1d1d1f] dark:text-white">Manual Trigger</h2>
-          <p className="mt-1 mb-4 text-sm text-[#6e6e73] dark:text-[#98989d]">
+          <h2 className="text-lg font-semibold text-ink">Manual Trigger</h2>
+          <p className="mt-1 mb-4 text-sm text-ink-64">
             Run the daily pipeline immediately: picks the next topic, generates the post, publishes
             it, and notifies subscribers. Bypasses the 24-hour limit.
           </p>
@@ -78,23 +78,23 @@ export default async function BlogAutomationPage() {
         </section>
 
         <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
-          <h2 className="text-lg font-semibold text-[#1d1d1f] dark:text-white">Next Topic</h2>
+          <h2 className="text-lg font-semibold text-ink">Next Topic</h2>
           {status.nextTopic ? (
             <div className="mt-3 space-y-3">
-              <p className="text-[#1d1d1f] dark:text-white">{status.nextTopic.title}</p>
-              <p className="text-xs text-[#86868b]">
+              <p className="text-ink">{status.nextTopic.title}</p>
+              <p className="text-xs text-ink-44">
                 Source: <code>{status.nextTopic.source}</code>
               </p>
               <SkipTopicButton topicId={status.nextTopic.id} />
             </div>
           ) : (
-            <p className="mt-3 text-sm text-[#86868b]">No pending topics in queue.</p>
+            <p className="mt-3 text-sm text-ink-44">No pending topics in queue.</p>
           )}
         </section>
 
         <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
-          <h2 className="text-lg font-semibold text-[#1d1d1f] dark:text-white">Queue a Topic</h2>
-          <p className="mt-1 mb-4 text-sm text-[#6e6e73] dark:text-[#98989d]">
+          <h2 className="text-lg font-semibold text-ink">Queue a Topic</h2>
+          <p className="mt-1 mb-4 text-sm text-ink-64">
             Add your own topic - it jumps ahead of the seeded list and will be used for the next
             post (scheduled or manual).
           </p>
@@ -103,17 +103,17 @@ export default async function BlogAutomationPage() {
 
         {upcomingTopics.length > 1 && (
           <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
-            <h2 className="text-lg font-semibold text-[#1d1d1f] dark:text-white">Upcoming Topics</h2>
-            <p className="mt-1 text-sm text-[#6e6e73] dark:text-[#98989d]">
+            <h2 className="text-lg font-semibold text-ink">Upcoming Topics</h2>
+            <p className="mt-1 text-sm text-ink-64">
               The next {upcomingTopics.length} topics in queue order.
             </p>
             <ol className="mt-4 space-y-2">
               {upcomingTopics.map((topic, index) => (
                 <li key={topic.id} className="flex items-start gap-3 text-[15px]">
-                  <span className="mt-0.5 w-6 shrink-0 text-right text-sm tabular-nums text-[#86868b]">
+                  <span className="mt-0.5 w-6 shrink-0 text-right text-sm tabular-nums text-ink-44">
                     {index + 1}.
                   </span>
-                  <span className="text-[#1d1d1f] dark:text-white">{topic.title}</span>
+                  <span className="text-ink">{topic.title}</span>
                 </li>
               ))}
             </ol>
@@ -121,10 +121,10 @@ export default async function BlogAutomationPage() {
         )}
 
         <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
-          <h2 className="text-lg font-semibold text-[#1d1d1f] dark:text-white">Last Auto Post</h2>
+          <h2 className="text-lg font-semibold text-ink">Last Auto Post</h2>
           {status.lastAutoPost ? (
             <div className="mt-3 space-y-2">
-              <p className="text-[#1d1d1f] dark:text-white">{status.lastAutoPost.title}</p>
+              <p className="text-ink">{status.lastAutoPost.title}</p>
               <Link
                 href={`/blog/${status.lastAutoPost.slug}`}
                 className="inline-flex text-sm text-accent hover:opacity-80"
@@ -133,7 +133,7 @@ export default async function BlogAutomationPage() {
               </Link>
             </div>
           ) : (
-            <p className="mt-3 text-sm text-[#86868b]">No automated posts have been published yet.</p>
+            <p className="mt-3 text-sm text-ink-44">No automated posts have been published yet.</p>
           )}
         </section>
       </main>
@@ -143,9 +143,9 @@ export default async function BlogAutomationPage() {
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-black/10 dark:border-white/10 p-4 bg-white dark:bg-white/5">
-      <p className="text-xs text-[#86868b] uppercase tracking-wide">{label}</p>
-      <p className="mt-2 text-2xl font-semibold text-[#1d1d1f] dark:text-white">{value}</p>
+    <div className="rounded-2xl border border-black/10 dark:border-white/10 p-4 bg-surface/5">
+      <p className="text-xs text-ink-44 uppercase tracking-wide">{label}</p>
+      <p className="mt-2 text-2xl font-semibold text-ink">{value}</p>
     </div>
   )
 }

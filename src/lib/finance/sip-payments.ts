@@ -84,7 +84,7 @@ export async function markSipPaid(
     await cacheMarkResult(data.transaction as Transaction, payment)
     return { ok: true, payment }
   } catch {
-    return { ok: false, error: "Network error — try again" }
+    return { ok: false, error: "Network error: try again" }
   }
 }
 
@@ -114,7 +114,7 @@ export async function skipSip(
     await put("sip_payments", payment)
     return { ok: true, payment }
   } catch {
-    return { ok: false, error: "Network error — try again" }
+    return { ok: false, error: "Network error: try again" }
   }
 }
 
@@ -139,7 +139,7 @@ export async function unmarkSipPaid(payment: SipPayment): Promise<{ ok: boolean;
     await cacheUnmarkResult(payment)
     return { ok: true }
   } catch {
-    return { ok: false, error: "Network error — try again" }
+    return { ok: false, error: "Network error: try again" }
   }
 }
 

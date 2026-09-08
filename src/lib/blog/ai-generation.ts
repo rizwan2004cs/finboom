@@ -112,7 +112,7 @@ const MARKDOWN_RULES = `MARKDOWN RULES (the blog engine ONLY supports these):
 - 1. numbered lists
 - Blank lines between paragraphs
 
-VISUAL-FIRST STRUCTURE (this is the most important rule — readers should grasp the post by skimming visuals, then read prose only if they want depth):
+VISUAL-FIRST STRUCTURE (this is the most important rule: readers should grasp the post by skimming visuals, then read prose only if they want depth):
 1. Begin the body with a key-takeaways brief, BEFORE the first \`##\` heading, in EXACTLY this fenced form:
 \`\`\`keypoints
 First takeaway as a complete, standalone sentence
@@ -122,7 +122,7 @@ Third takeaway
    (3-5 lines, one takeaway per line, no bullets/numbers/backticks inside.)
 2. Every \`##\` section must OPEN with a one-line **bold** summary sentence (the gist), then the supporting prose. A skimmer reading only the bold openers should understand the whole post.
 3. Use plenty of visuals so most sections carry one:
-   - 2 to 4 \`\`\`mermaid diagrams total — at least one near the top as a visual overview/decision flow.
+   - 2 to 4 \`\`\`mermaid diagrams total: at least one near the top as a visual overview/decision flow.
    - At least 2 markdown | tables | for comparisons, steps, or numbers.
 
 MERMAID RULES (invalid diagrams are silently dropped, so follow EXACTLY):
@@ -169,7 +169,7 @@ function buildWriterPrompt(topic: string, outline: BlogOutline): string {
 Write the FULL blog post body in markdown for this topic: "${topic}"
 
 Make it scannable: a reader should get the whole point from the key-takeaways brief, the bold
-section openers, the tables and the diagrams — and only read the prose for depth.${takeawaysSeed}
+section openers, the tables and the diagrams: and only read the prose for depth.${takeawaysSeed}
 
 Follow this section plan in order, using each heading as a \`##\` section. Open each section with a
 one-line **bold** summary, then expand every point into rich, specific prose (aim for 250-400 words

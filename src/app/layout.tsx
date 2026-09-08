@@ -1,29 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Source_Serif_4, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
 import { ClerkProvider } from "@clerk/nextjs";
 import { PwaInstallPopup } from "@/components/pwa-install-popup";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const inter = Inter({
+// Type system — see DESIGN.md §3. Three faces, one job each.
+// Geist for display and UI, Geist Mono for every numeral,
+// Source Serif 4 for /blog long-form reading only.
+const geist = Geist({
   variable: "--font-sans",
   subsets: ["latin"],
+  display: "swap",
+});
+
+// Every rupee amount, percentage, date and ticker is set in this face.
+const geistMono = Geist_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const sourceSerif = Source_Serif_4({
   variable: "--font-serif",
   subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-display",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -107,7 +109,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${sourceSerif.variable} ${jetbrainsMono.variable} ${playfair.variable} h-full antialiased`}
+      className={`${geist.variable} ${geistMono.variable} ${sourceSerif.variable} h-full antialiased`}
+      style={{ ["--font-display" as string]: "var(--font-sans)" }}
       suppressHydrationWarning
     >
       <head>

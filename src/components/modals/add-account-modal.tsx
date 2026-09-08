@@ -57,7 +57,7 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
       return
     }
     if (!isValidISODate(form.opening_date) || isFutureISODate(form.opening_date)) {
-      setError("Pick a valid as-of date — it cannot be in the future.")
+      setError("Pick a valid as-of date: it cannot be in the future.")
       return
     }
     setError(null)
@@ -118,46 +118,46 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
 
   return (
     <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full sm:max-w-md bg-[#ffffff] dark:bg-[#1c1c1e] rounded-t-3xl sm:rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative w-full sm:max-w-md bg-surface rounded-t-3xl sm:rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl max-h-[90vh] overflow-y-auto no-scrollbar">
         <div className="sm:hidden flex justify-center pt-3">
           <div className="w-10 h-1 rounded-full bg-black/[0.08] dark:bg-white/[0.12]" />
         </div>
 
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
-          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">{isEditing ? "Edit Account" : "Add Account"}</h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all">
-            <X className="w-5 h-5 text-[#86868b]" />
+          <h2 className="text-lg font-bold text-ink">{isEditing ? "Edit Account" : "Add Account"}</h2>
+          <button onClick={onClose} className="p-2 rounded-full hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition">
+            <X className="w-5 h-5 text-ink-44" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 pb-8 sm:pb-5 space-y-4">
           {/* Name */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Account name</label>
+            <label className="text-sm font-medium text-ink">Account name</label>
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
               placeholder={isCard ? "e.g. HDFC Regalia" : "e.g. HDFC Savings"}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
 
           {/* Type */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Type</label>
+            <label className="text-sm font-medium text-ink">Type</label>
             <div className="mt-1 grid grid-cols-3 gap-2">
               {ACCOUNT_TYPES.map((t) => (
                 <button
                   key={t.id}
                   type="button"
                   onClick={() => setForm(prev => ({ ...prev, type: t.id }))}
-                  className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition-all ${
+                  className={`flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-medium transition ${
                     form.type === t.id
-                      ? "bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1c1c1e]"
-                      : "bg-[#f5f5f7] dark:bg-white/[0.06] text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white"
+                      ? "bg-ink text-primary-foreground"
+                      : "bg-surface-sunken dark:bg-white/[0.06] text-ink-44 hover:text-ink dark:hover:text-primary-foreground"
                   }`}
                 >
                   <CategoryIcon name={t.icon} className="w-4 h-4" />
@@ -171,7 +171,7 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
           {isCard && (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Credit limit ({symbol})</label>
+                <label className="text-sm font-medium text-ink">Credit limit ({symbol})</label>
                 <input
                   type="number"
                   step="1"
@@ -180,11 +180,11 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
                   value={form.credit_limit}
                   onChange={(e) => { setForm(prev => ({ ...prev, credit_limit: e.target.value })); setError(null) }}
                   placeholder="Optional"
-                  className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                  className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
                 />
               </div>
               <div>
-                <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Bill due day</label>
+                <label className="text-sm font-medium text-ink">Bill due day</label>
                 <input
                   type="number"
                   step="1"
@@ -194,7 +194,7 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
                   value={form.bill_due_day}
                   onChange={(e) => { setForm(prev => ({ ...prev, bill_due_day: e.target.value })); setError(null) }}
                   placeholder="e.g. 15"
-                  className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                  className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
                 />
               </div>
             </div>
@@ -202,13 +202,13 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
 
           {/* Opening balance */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">
+            <label className="text-sm font-medium text-ink">
               {isCard ? "Outstanding on as-of date" : "Opening balance"} ({symbol})
             </label>
-            <p className="text-[11px] text-[#86868b] mt-0.5">
+            <p className="text-[11px] text-ink-44 mt-0.5">
               {isCard
-                ? "What you owed on the card on the as-of date — spends on the card add to it, bill payments clear it"
-                : "The balance this account held on the as-of date — transactions move it from there"}
+                ? "What you owed on the card on the as-of date: spends on the card add to it, bill payments clear it"
+                : "The balance this account held on the as-of date: transactions move it from there"}
             </p>
             <input
               type="number"
@@ -217,13 +217,13 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
               value={form.opening_balance}
               onChange={(e) => { setForm(prev => ({ ...prev, opening_balance: e.target.value })); setError(null) }}
               placeholder="0"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-2xl font-bold text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 text-center"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-2xl font-bold text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 text-center"
             />
           </div>
 
           {/* As-of date */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">As of date</label>
+            <label className="text-sm font-medium text-ink">As of date</label>
             <input
               type="date"
               required
@@ -231,12 +231,12 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
               value={form.opening_date}
               onChange={(e) => { setForm(prev => ({ ...prev, opening_date: e.target.value })); setError(null) }}
               onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 dark:[color-scheme:dark]"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
             />
           </div>
 
           {error && (
-            <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 rounded-xl px-4 py-3">
+            <p className="text-sm text-loss bg-loss-wash rounded-xl px-4 py-3">
               Couldn&apos;t save account: {error}
             </p>
           )}
@@ -244,7 +244,7 @@ export function AddAccountModal({ account, onClose, onSave }: Readonly<Props>) {
           <button
             type="submit"
             disabled={saving || !form.name.trim()}
-            className="w-full py-3 rounded-xl bg-[#1d1d1f] dark:bg-white/[0.12] text-white font-medium hover:opacity-90 transition-all disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-ink/[0.12] text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
           >
             {saving && <><Loader2 className="w-4 h-4 animate-spin inline mr-2" />Saving...</>}
             {!saving && (isEditing ? "Update Account" : "Add Account")}

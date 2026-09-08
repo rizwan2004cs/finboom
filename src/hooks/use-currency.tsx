@@ -5,7 +5,7 @@ import { createClient } from "@/utils/supabase/client"
 import { CURRENCIES } from "@/lib/constants"
 
 interface ExchangeRates {
-  [targetCurrency: string]: number // e.g. { USD: 0.012, EUR: 0.011 } — rates from INR
+  [targetCurrency: string]: number // e.g. { USD: 0.012, EUR: 0.011 }: rates from INR
 }
 
 // Fallback rates (fetched 2026-05-11) used when Supabase has no data yet

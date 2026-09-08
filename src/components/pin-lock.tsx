@@ -82,12 +82,12 @@ const PinInput = function PinInputInner({
         {Array.from({ length }).map((_, i) => (
           <div
             key={i}
-            className={`w-4 h-4 rounded-full transition-all duration-200 ${
+            className={`w-4 h-4 rounded-full transition duration-200 ${
               error
-                ? "bg-red-500 animate-shake"
+                ? "bg-loss animate-shake"
                 : i < value.length
-                  ? "bg-[#1d1d1f] dark:bg-white scale-110"
-                  : "bg-[#d1d1d6] dark:bg-[#48484a]"
+                  ? "bg-ink scale-110"
+                  : "bg-ink-06"
             }`}
           />
         ))}
@@ -203,18 +203,18 @@ export function PinLockGate({ children }: { children: React.ReactNode }) {
 
   return (
     <div
-      className="fixed inset-0 z-[200] bg-gradient-to-br from-[#e8eaf0] via-[#f0eef5] to-[#eaf4f0] dark:from-[#0a0a0a] dark:via-[#111113] dark:to-[#0d0d0f] flex items-center justify-center cursor-default"
+      className="fixed inset-0 z-[200] bg-paper flex items-center justify-center cursor-default"
       onClick={() => inputRef.current?.focus()}
     >
       <div className="flex flex-col items-center gap-8 px-6">
-        {/* Logo — frosted glass with theme-aware icon */}
+        {/* Logo: frosted glass with theme-aware icon */}
         <div className="w-20 h-20 rounded-[22px] liquid-glass shadow-lg flex items-center justify-center">
           {/* Light mode icon */}
           <svg className="w-10 h-10 block dark:hidden" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <linearGradient id="pinFGradL" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#1d1d1f"/>
-                <stop offset="100%" stopColor="#3a3a3c"/>
+                <stop offset="0%" stopColor="var(--ink)"/>
+                <stop offset="100%" stopColor="var(--ink-64)"/>
               </linearGradient>
               <radialGradient id="pinOrbL" cx="0.38" cy="0.32" r="0.55">
                 <stop offset="0%" stopColor="#6ee78a"/>
@@ -246,20 +246,20 @@ export function PinLockGate({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="text-center">
-          <h1 className="text-xl font-bold text-[#1d1d1f] dark:text-white mb-1">
+          <h1 className="text-xl font-bold text-ink mb-1">
             Enter PIN
           </h1>
-          <p className="text-sm text-[#86868b]">
+          <p className="text-sm text-ink-44">
             Enter your 4-digit PIN to continue
           </p>
         </div>
 
         {isLockedOut ? (
           <div className="text-center">
-            <p className="text-sm text-red-500 font-medium">
+            <p className="text-sm text-loss font-medium">
               Too many attempts
             </p>
-            <p className="text-xs text-[#86868b] mt-1">
+            <p className="text-xs text-ink-44 mt-1">
               Try again in {countdown}s
             </p>
           </div>
@@ -273,7 +273,7 @@ export function PinLockGate({ children }: { children: React.ReactNode }) {
               inputRef={inputRef}
             />
             {error && (
-              <p className="text-xs text-red-500 font-medium">{error}</p>
+              <p className="text-xs text-loss font-medium">{error}</p>
             )}
           </>
         )}
@@ -360,11 +360,11 @@ export function PinSetup() {
   if (mode === "set") {
     return (
       <div className="flex flex-col items-center gap-4 py-2">
-        <p className="text-sm text-[#1d1d1f] dark:text-white font-medium">Enter new PIN</p>
-        <p className="text-xs text-[#86868b]">Avoid sequential or repeated digits</p>
+        <p className="text-sm text-ink font-medium">Enter new PIN</p>
+        <p className="text-xs text-ink-44">Avoid sequential or repeated digits</p>
         <PinInput value={pin} onChange={handleSetPin} error={!!error} />
-        {error && <p className="text-xs text-red-500">{error}</p>}
-        <button onClick={cancel} className="text-xs text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white">
+        {error && <p className="text-xs text-loss">{error}</p>}
+        <button onClick={cancel} className="text-xs text-ink-44 hover:text-ink dark:hover:text-white">
           Cancel
         </button>
       </div>
@@ -374,11 +374,11 @@ export function PinSetup() {
   if (mode === "confirm") {
     return (
       <div className="flex flex-col items-center gap-4 py-2">
-        <p className="text-sm text-[#1d1d1f] dark:text-white font-medium">Confirm PIN</p>
-        <p className="text-xs text-[#86868b]">Re-enter your PIN to confirm</p>
+        <p className="text-sm text-ink font-medium">Confirm PIN</p>
+        <p className="text-xs text-ink-44">Re-enter your PIN to confirm</p>
         <PinInput value={confirmPin} onChange={handleConfirm} error={!!error} />
-        {error && <p className="text-xs text-red-500">{error}</p>}
-        <button onClick={cancel} className="text-xs text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white">
+        {error && <p className="text-xs text-loss">{error}</p>}
+        <button onClick={cancel} className="text-xs text-ink-44 hover:text-ink dark:hover:text-white">
           Cancel
         </button>
       </div>
@@ -388,10 +388,10 @@ export function PinSetup() {
   if (mode === "remove") {
     return (
       <div className="flex flex-col items-center gap-4 py-2">
-        <p className="text-sm text-[#1d1d1f] dark:text-white font-medium">Enter current PIN to remove</p>
+        <p className="text-sm text-ink font-medium">Enter current PIN to remove</p>
         <PinInput value={removePin} onChange={handleRemove} error={!!error} />
-        {error && <p className="text-xs text-red-500">{error}</p>}
-        <button onClick={cancel} className="text-xs text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white">
+        {error && <p className="text-xs text-loss">{error}</p>}
+        <button onClick={cancel} className="text-xs text-ink-44 hover:text-ink dark:hover:text-white">
           Cancel
         </button>
       </div>
@@ -400,18 +400,18 @@ export function PinSetup() {
 
   return (
     <div>
-      {success && <p className="text-xs text-green-600 dark:text-green-400 mb-3">{success}</p>}
+      {success && <p className="text-xs text-gain mb-3">{success}</p>}
       <div className="flex gap-2">
         <button
           onClick={() => setMode("set")}
-          className="flex-1 px-4 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white text-sm font-medium hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all"
+          className="flex-1 px-4 py-2.5 rounded-xl bg-surface-sunken text-ink text-sm font-medium hover:bg-ink-06 transition"
         >
           {hasPin ? "Change PIN" : "Set PIN"}
         </button>
         {hasPin && (
           <button
             onClick={() => setMode("remove")}
-            className="px-4 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-red-500 text-sm font-medium hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all"
+            className="px-4 py-2.5 rounded-xl bg-surface-sunken text-loss text-sm font-medium hover:bg-ink-06 transition"
           >
             Remove
           </button>

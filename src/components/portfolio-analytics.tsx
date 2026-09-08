@@ -12,8 +12,8 @@ export function PortfolioAnalytics({ assets }: Readonly<{ assets: Asset[] }>) {
   return (
     <div className="liquid-glass rounded-2xl p-4 space-y-3">
       <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-[#1d1d1f] dark:text-white">Portfolio analysis</p>
-        <span className="text-xs font-medium text-[#86868b]">
+        <p className="text-sm font-semibold text-ink">Portfolio analysis</p>
+        <span className="text-xs font-medium text-ink-44">
           Diversification {conc.diversificationScore}/100
         </span>
       </div>
@@ -24,8 +24,7 @@ export function PortfolioAnalytics({ assets }: Readonly<{ assets: Asset[] }>) {
           {macro.map((m) => (
             <div
               key={m.bucket}
-              className={MACRO_COLORS[m.bucket]}
-              style={{ width: `${m.pct}%` }}
+              style={{ backgroundColor: MACRO_COLORS[m.bucket], width: `${m.pct}%` }}
               title={`${m.label} ${m.pct.toFixed(0)}%`}
             />
           ))}
@@ -34,9 +33,9 @@ export function PortfolioAnalytics({ assets }: Readonly<{ assets: Asset[] }>) {
           {macro.map((m) => (
             <span
               key={m.bucket}
-              className="inline-flex items-center gap-1.5 text-xs text-[#6e6e73] dark:text-[#98989d]"
+              className="inline-flex items-center gap-1.5 text-xs text-ink-64"
             >
-              <span className={`inline-block h-2.5 w-2.5 rounded-sm ${MACRO_COLORS[m.bucket]}`} />
+              <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: MACRO_COLORS[m.bucket] }} />
               {m.label} {m.pct.toFixed(0)}%
             </span>
           ))}
@@ -47,16 +46,16 @@ export function PortfolioAnalytics({ assets }: Readonly<{ assets: Asset[] }>) {
       {conc.warnings.length > 0 ? (
         <ul className="space-y-1.5 pt-1">
           {conc.warnings.map((w) => (
-            <li key={w} className="flex items-start gap-2 text-xs text-[#6e6e73] dark:text-[#98989d]">
-              <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-500" />
+            <li key={w} className="flex items-start gap-2 text-xs text-ink-64">
+              <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-accent" />
               <span>{w}</span>
             </li>
           ))}
         </ul>
       ) : (
-        <p className="flex items-center gap-2 text-xs text-[#6e6e73] dark:text-[#98989d] pt-1">
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-          Well diversified across asset classes — nice work.
+        <p className="flex items-center gap-2 text-xs text-ink-64 pt-1">
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-gain" />
+          Well diversified across asset classes: nice work.
         </p>
       )}
     </div>

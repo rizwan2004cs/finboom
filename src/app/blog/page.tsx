@@ -66,16 +66,16 @@ export default async function BlogPage({
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
+    <div className="min-h-screen bg-paper">
       {/* Header */}
       <header>
         <nav className="sticky top-0 z-50 glass-elevated border-b border-black/[0.04] dark:border-white/[0.06]">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-14 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Link href="/dashboard" className="p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-all" aria-label="Back to Dashboard">
-                <svg className="w-5 h-5 text-[#1d1d1f] dark:text-white" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
+              <Link href="/dashboard" className="p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition" aria-label="Back to Dashboard">
+                <svg className="w-5 h-5 text-ink" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
               </Link>
-              <Link href="/" className="text-[22px] font-bold tracking-[-0.5px] text-[#1d1d1f] dark:text-white">
+              <Link href="/" className="text-[22px] font-bold tracking-[-0.5px] text-ink">
                 FinBoom
               </Link>
             </div>
@@ -84,25 +84,25 @@ export default async function BlogPage({
                 <>
                   <Link
                     href="/blog/automation"
-                    className="text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl border border-black/10 dark:border-white/15 text-[#1d1d1f] dark:text-white hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition-all duration-200 whitespace-nowrap"
+                    className="text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl border border-black/10 dark:border-white/15 text-ink hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition duration-200 whitespace-nowrap"
                   >
                     Automation
                   </Link>
                   <Link
                     href="/blog/new"
-                    className="text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] hover:shadow-lg hover:shadow-black/20 dark:hover:shadow-white/20 hover:-translate-y-0.5 active:scale-95 transition-all duration-200 whitespace-nowrap"
+                    className="text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl bg-ink text-primary-foreground hover:shadow-lg hover:shadow-black/20 dark:hover:shadow-white/20 fine:hover:-translate-y-0.5 active:scale-95 transition duration-200 whitespace-nowrap"
                   >
                     + New Post
                   </Link>
                 </>
               )}
-              <Link href="/tools" className="hidden sm:block text-[15px] font-medium text-[#1d1d1f] dark:text-white px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition-all duration-200">
+              <Link href="/tools" className="hidden sm:block text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200">
                 Calculators
               </Link>
-              <Link href="/" className="hidden sm:block text-[15px] font-medium text-[#1d1d1f] dark:text-white px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition-all duration-200">
+              <Link href="/" className="hidden sm:block text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200">
                 Home
               </Link>
-              <Link href="/dashboard" className="text-[15px] font-medium text-[#1d1d1f] dark:text-white px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition-all duration-200 whitespace-nowrap">
+              <Link href="/dashboard" className="text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200 whitespace-nowrap">
                 Dashboard
               </Link>
             </div>
@@ -112,10 +112,10 @@ export default async function BlogPage({
 
       <main className="max-w-[1200px] mx-auto px-6 lg:px-10 py-16">
         <div className="mb-12">
-          <h1 className="text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-white font-serif">
+          <h1 className="text-4xl font-bold tracking-tight text-ink">
             Blog
           </h1>
-          <p className="mt-3 text-lg text-[#6e6e73] dark:text-[#98989d]">
+          <p className="mt-3 text-lg text-ink-64">
             Financial tips, market insights, and product updates.
           </p>
           <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -127,7 +127,7 @@ export default async function BlogPage({
             <BlogSearchBox initialQuery={q} />
           </div>
           {query && filteredPosts.length > 0 && (
-            <p className="mt-4 text-sm text-[#6e6e73] dark:text-[#98989d]">
+            <p className="mt-4 text-sm text-ink-64">
               {filteredPosts.length} {filteredPosts.length === 1 ? "post" : "posts"} matching
               {" "}&ldquo;{q}&rdquo;
             </p>
@@ -136,7 +136,7 @@ export default async function BlogPage({
 
         {filteredPosts.length === 0 ? (
           <div className="text-center py-20">
-            <p className="text-[#86868b] dark:text-[#98989d] text-lg">
+            <p className="text-ink-44 text-lg">
               {query
                 ? `No posts matching "${q}".`
                 : activeCategory

@@ -34,18 +34,18 @@ export default function NewBlogPost() {
 
   if (!isLoaded) {
     return (
-      <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
-        <p className="text-[#86868b]">Loading...</p>
+      <div className="min-h-screen bg-paper flex items-center justify-center">
+        <p className="text-ink-44">Loading...</p>
       </div>
     )
   }
 
   if (!user || !isAdmin) {
     return (
-      <div className="min-h-screen bg-white dark:bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-paper flex items-center justify-center">
         <div className="text-center">
-          <p className="text-lg font-medium text-[#1d1d1f] dark:text-white mb-2">Access Denied</p>
-          <p className="text-sm text-[#86868b] mb-4">You need admin access to create blog posts.</p>
+          <p className="text-lg font-medium text-ink mb-2">Access Denied</p>
+          <p className="text-sm text-ink-44 mb-4">You need admin access to create blog posts.</p>
           <Link href="/blog" className="text-sm text-accent hover:opacity-80 transition-opacity">
             ← Back to blog
           </Link>
@@ -148,14 +148,14 @@ export default function NewBlogPost() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
+    <div className="min-h-screen bg-paper">
       <header>
         <nav className="sticky top-0 z-50 glass-elevated border-b border-black/[0.04] dark:border-white/[0.06]">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-14 flex items-center justify-between">
-            <Link href="/" className="text-[22px] font-bold tracking-[-0.5px] text-[#1d1d1f] dark:text-white">
+            <Link href="/" className="text-[22px] font-bold tracking-[-0.5px] text-ink">
               FinBoom
             </Link>
-            <Link href="/blog" className="text-[15px] font-medium text-[#1d1d1f] dark:text-white px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition-all duration-200">
+            <Link href="/blog" className="text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200">
               Blog
             </Link>
           </div>
@@ -164,7 +164,7 @@ export default function NewBlogPost() {
 
       <main className="max-w-[720px] mx-auto px-6 py-16">
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-white font-serif">
+          <h1 className="text-3xl font-bold tracking-tight text-ink">
             New Blog Post
           </h1>
         </div>
@@ -172,10 +172,10 @@ export default function NewBlogPost() {
         <div className="space-y-5">
           {/* AI Generate Section */}
           <div className="p-5 rounded-2xl border border-accent/20 bg-accent/[0.03]">
-            <label className="block text-sm font-medium text-[#1d1d1f] dark:text-white mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Generate with AI
             </label>
-            <p className="text-xs text-[#86868b] mb-3">
+            <p className="text-xs text-ink-44 mb-3">
               Enter a topic and the AI will write a complete blog post for you.
             </p>
             <div className="flex gap-3">
@@ -187,7 +187,7 @@ export default function NewBlogPost() {
                   if (e.key === "Enter" && status !== "generating") handleGenerate()
                 }}
                 placeholder="e.g. FIRE Movement for Indian Investors, SIP vs Lumpsum..."
-                className="flex-1 px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-accent/30"
+                className="flex-1 px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-surface/5 text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
                 disabled={status === "generating"}
               />
               <button
@@ -212,7 +212,7 @@ export default function NewBlogPost() {
 
           {/* Title */}
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] dark:text-white mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Title
             </label>
             <input
@@ -220,19 +220,19 @@ export default function NewBlogPost() {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Fundamental Analysis: A Beginner's Guide"
-              className="w-full px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-accent/30"
+              className="w-full px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-surface/5 text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
             />
           </div>
 
           {/* Category */}
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] dark:text-white mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Category
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 text-[#1d1d1f] dark:text-white focus:outline-none focus:ring-2 focus:ring-accent/30"
+              className="w-full px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-surface/5 text-ink focus:outline-none focus:ring-2 focus:ring-accent/30"
             >
               {BLOG_CATEGORIES.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -244,7 +244,7 @@ export default function NewBlogPost() {
 
           {/* Excerpt */}
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] dark:text-white mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Excerpt
             </label>
             <input
@@ -252,7 +252,7 @@ export default function NewBlogPost() {
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
               placeholder="A short summary for the blog card..."
-              className="w-full px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-accent/30"
+              className="w-full px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-surface/5 text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
             />
           </div>
 
@@ -260,7 +260,7 @@ export default function NewBlogPost() {
           {heroImageUrl && (
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-sm font-medium text-[#1d1d1f] dark:text-white">
+                <label className="block text-sm font-medium text-ink">
                   Hero image
                 </label>
                 <button
@@ -269,7 +269,7 @@ export default function NewBlogPost() {
                     setHeroImageUrl("")
                     setHeroImageAlt("")
                   }}
-                  className="text-xs text-red-600 dark:text-red-400 hover:opacity-80"
+                  className="text-xs text-loss hover:opacity-80"
                 >
                   Remove
                 </button>
@@ -280,7 +280,7 @@ export default function NewBlogPost() {
                 alt={heroImageAlt || title}
                 className="w-full max-h-56 object-cover rounded-xl border border-black/10 dark:border-white/10"
               />
-              <p className="mt-1 text-xs text-[#86868b]">
+              <p className="mt-1 text-xs text-ink-44">
                 Uploaded to Sanity as the post&apos;s main image on publish.
               </p>
             </div>
@@ -288,7 +288,7 @@ export default function NewBlogPost() {
 
           {/* Markdown Content */}
           <div>
-            <label className="block text-sm font-medium text-[#1d1d1f] dark:text-white mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Content (Markdown)
             </label>
             <textarea
@@ -296,9 +296,9 @@ export default function NewBlogPost() {
               onChange={(e) => setMarkdown(e.target.value)}
               rows={20}
               placeholder={`## What is Fundamental Analysis?\n\nImagine you're buying a business, not just a stock ticker...\n\n### 1. EPS (Earnings Per Share)\n\nEPS tells you how much profit a company makes **per share**.\n\n> Pro tip: Always compare within the same industry.\n\n- Check EPS growth\n- Compare with peers`}
-              className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-accent/30 font-mono text-sm leading-relaxed resize-y"
+              className="w-full px-4 py-3 rounded-xl border border-black/10 dark:border-white/10 bg-surface/5 text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 font-mono text-sm leading-relaxed resize-y"
             />
-            <p className="mt-1 text-xs text-[#86868b]">
+            <p className="mt-1 text-xs text-ink-44">
               Supports: ## headings, ### subheadings, **bold**, `code`, &gt; blockquotes, - bullet lists, 1. numbered lists, ![alt](image-url), | tables |, ```mermaid (flowcharts, pie, bar, timeline)
             </p>
           </div>
@@ -307,8 +307,8 @@ export default function NewBlogPost() {
           {message && (
             <div className={`px-4 py-3 rounded-xl text-sm ${
               status === "success"
-                ? "bg-black/5 text-[#1d1d1f] dark:bg-white/10 dark:text-white"
-                : "bg-red-500/10 text-red-700 dark:text-red-400"
+                ? "bg-black/5 text-ink dark:bg-white/10 dark:text-white"
+                : "bg-loss/10 text-loss"
             }`}>
               {message}
             </div>
@@ -318,7 +318,7 @@ export default function NewBlogPost() {
           <button
             onClick={handlePublish}
             disabled={status === "publishing" || status === "generating"}
-            className="w-full py-3 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3 rounded-xl bg-ink text-primary-foreground font-semibold text-sm hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {status === "publishing" ? "Publishing..." : "Publish Post"}
           </button>

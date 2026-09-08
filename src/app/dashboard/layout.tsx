@@ -22,10 +22,10 @@ function DashboardShell({ children }: { children: React.ReactNode }) {
   usePushSubscription()
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#e8eaf0] via-[#f0eef5] to-[#eaf4f0] dark:from-[#0a0a0a] dark:via-[#111113] dark:to-[#0d0d0f] mesh-bg">
+    <div className="min-h-screen bg-paper">
       <Sidebar onStartTour={startTour} />
       <div className={cn(
-        "flex flex-col min-h-screen transition-all duration-300 ease-in-out",
+        "flex flex-col min-h-screen transition duration-300 ease-in-out",
         collapsed ? "lg:pl-[72px]" : "lg:pl-[260px]"
       )}>
         <TopBar />

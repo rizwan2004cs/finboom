@@ -40,10 +40,10 @@ import {
 } from "@/lib/finance/parties"
 
 const typeConfig = {
-  lent: { label: "Gave", icon: ArrowUpRight, color: "text-red-600", bg: "bg-red-50 dark:bg-red-500/10" },
-  received_back: { label: "Received Back", icon: ArrowDownLeft, color: "text-green-600", bg: "bg-green-50 dark:bg-green-500/10" },
-  borrowed: { label: "Borrowed", icon: ArrowDownRight, color: "text-orange-600", bg: "bg-orange-50 dark:bg-orange-500/10" },
-  paid_back: { label: "Paid Back", icon: ArrowUpLeft, color: "text-blue-600", bg: "bg-blue-50 dark:bg-blue-500/10" },
+  lent: { label: "Gave", icon: ArrowUpRight, color: "text-loss", bg: "bg-loss-wash" },
+  received_back: { label: "Received Back", icon: ArrowDownLeft, color: "text-gain", bg: "bg-gain-wash" },
+  borrowed: { label: "Borrowed", icon: ArrowDownRight, color: "text-accent", bg: "bg-accent-wash" },
+  paid_back: { label: "Paid Back", icon: ArrowUpLeft, color: "text-ink-64", bg: "bg-ink-06" },
 }
 
 // Filter options for the Transactions tab (by entry type) and the Parties tab
@@ -155,7 +155,7 @@ function PartiesPageInner() {
       if (!handled) {
         window.dispatchEvent(
           new CustomEvent("finboom:write-error", {
-            detail: "Couldn't delete the linked transaction — nothing was deleted. Try again.",
+            detail: "Couldn't delete the linked transaction: nothing was deleted. Try again.",
           }),
         )
         return
@@ -179,7 +179,7 @@ function PartiesPageInner() {
         if (!done) {
           window.dispatchEvent(
             new CustomEvent("finboom:write-error", {
-              detail: "Couldn't delete linked transactions — party not deleted. Try again.",
+              detail: "Couldn't delete linked transactions: party not deleted. Try again.",
             }),
           )
           setDeletingPartyId(null)
@@ -311,20 +311,20 @@ function PartiesPageInner() {
       {/* Header */}
       <div className="flex items-center justify-between" data-tour-el="parties-header">
         <div>
-          <h1 className="text-[24px] font-semibold tracking-[-0.3px] text-[#1d1d1f] dark:text-white">Parties</h1>
-          <p className="text-[14px] text-[#86868b] mt-0.5">Track money given & received</p>
+          <h1 className="text-[24px] font-semibold tracking-[-0.3px] text-ink">Parties</h1>
+          <p className="text-[14px] text-ink-44 mt-0.5">Track money given & received</p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => setShowAddParty(true)}
-            className="p-2.5 rounded-xl bg-white/50 dark:bg-white/[0.06] backdrop-blur-sm border border-white/40 dark:border-white/[0.08] hover:bg-white/70 dark:hover:bg-white/[0.1] transition-all"
+            className="p-2.5 rounded-xl bg-surface/[0.06] border border-white/40 dark:border-white/[0.08] hover:bg-surface dark:hover:bg-white/[0.1] transition"
             title="Add party"
           >
-            <User className="w-5 h-5 text-[#1d1d1f] dark:text-white" />
+            <User className="w-5 h-5 text-ink" />
           </button>
           <button
             onClick={() => { setSettlePartyId(null); setShowAddTransaction(true) }}
-            className="p-2.5 rounded-xl bg-[#1d1d1f] text-white hover:opacity-90 transition-all"
+            className="p-2.5 rounded-xl bg-ink text-primary-foreground hover:opacity-90 transition"
             title="Add transaction"
           >
             <Plus className="w-5 h-5" />
@@ -336,52 +336,52 @@ function PartiesPageInner() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">To Receive</p>
-            <div className="w-9 h-9 rounded-xl bg-green-50 dark:bg-green-500/10 flex items-center justify-center">
-              <ArrowDownLeft className="w-5 h-5 text-green-600" />
+            <p className="text-[14px] text-ink-44 font-medium">To Receive</p>
+            <div className="w-9 h-9 rounded-xl bg-gain-wash flex items-center justify-center">
+              <ArrowDownLeft className="w-5 h-5 text-gain" />
             </div>
           </div>
-          <p className="text-[28px] font-semibold mt-2 text-green-700 dark:text-green-500">{formatCurrency(totalReceivable)}</p>
-          <p className="text-[12px] text-[#86868b] mt-1">
+          <p className="text-[28px] font-semibold mt-2 text-gain">{formatCurrency(totalReceivable)}</p>
+          <p className="text-[12px] text-ink-44 mt-1">
             {partyBalances.filter(p => p.balance > 0).length} parties owe you
           </p>
         </div>
 
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">To Pay</p>
-            <div className="w-9 h-9 rounded-xl bg-red-50 dark:bg-red-500/10 flex items-center justify-center">
-              <ArrowUpRight className="w-5 h-5 text-red-600" />
+            <p className="text-[14px] text-ink-44 font-medium">To Pay</p>
+            <div className="w-9 h-9 rounded-xl bg-loss-wash flex items-center justify-center">
+              <ArrowUpRight className="w-5 h-5 text-loss" />
             </div>
           </div>
-          <p className="text-[28px] font-semibold mt-2 text-red-700 dark:text-red-500">{formatCurrency(totalPayable)}</p>
-          <p className="text-[12px] text-[#86868b] mt-1">
+          <p className="text-[28px] font-semibold mt-2 text-loss">{formatCurrency(totalPayable)}</p>
+          <p className="text-[12px] text-ink-44 mt-1">
             {partyBalances.filter(p => p.balance < 0).length} parties you owe
           </p>
         </div>
 
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">Receivable in 30 Days</p>
-            <div className="w-9 h-9 rounded-xl bg-orange-50 dark:bg-orange-500/10 flex items-center justify-center">
-              <Clock className="w-5 h-5 text-orange-600" />
+            <p className="text-[14px] text-ink-44 font-medium">Receivable in 30 Days</p>
+            <div className="w-9 h-9 rounded-xl bg-accent-wash flex items-center justify-center">
+              <Clock className="w-5 h-5 text-accent" />
             </div>
           </div>
-          <p className="text-[28px] font-semibold mt-2 text-orange-700 dark:text-orange-500">{formatCurrency(dueSoonAmount)}</p>
-          <p className="text-[12px] text-[#86868b] mt-1">{dueSoon.length} {dueSoon.length === 1 ? "entry" : "entries"} due to you</p>
+          <p className="text-[28px] font-semibold mt-2 text-accent">{formatCurrency(dueSoonAmount)}</p>
+          <p className="text-[12px] text-ink-44 mt-1">{dueSoon.length} {dueSoon.length === 1 ? "entry" : "entries"} due to you</p>
         </div>
       </div>
 
       {/* Overdue alerts */}
       {overdue.length > 0 && (
-        <div className="liquid-glass rounded-2xl p-4 border border-red-200/80 dark:border-red-500/20 bg-red-50/40 dark:bg-red-500/5">
+        <div className="liquid-glass rounded-2xl p-4 border border-loss/80 bg-loss-wash/40">
           <div className="flex items-center gap-2 mb-3">
-            <div className="w-8 h-8 rounded-full bg-red-100 dark:bg-red-500/15 flex items-center justify-center">
-              <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400" />
+            <div className="w-8 h-8 rounded-full bg-loss-wash flex items-center justify-center">
+              <AlertCircle className="w-4 h-4 text-loss" />
             </div>
             <div>
-              <p className="text-sm font-semibold text-red-800 dark:text-red-400">Overdue</p>
-              <p className="text-[11px] text-red-600/80 dark:text-red-400/80">{overdue.length} {overdue.length === 1 ? "entry" : "entries"} past due date</p>
+              <p className="text-sm font-semibold text-loss">Overdue</p>
+              <p className="text-[11px] text-loss/80">{overdue.length} {overdue.length === 1 ? "entry" : "entries"} past due date</p>
             </div>
           </div>
           <div className="space-y-2">
@@ -396,26 +396,26 @@ function PartiesPageInner() {
               return (
                 <div
                   key={tx.id}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-white/60 dark:bg-white/[0.04] border border-red-100 dark:border-red-500/10"
+                  className="flex items-center gap-3 p-3 rounded-xl bg-surface/[0.04] border border-loss"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <p className="text-sm font-medium text-[#1d1d1f] dark:text-white truncate">
+                      <p className="text-sm font-medium text-ink truncate">
                         {tx.party?.name ?? "Unknown"}
                       </p>
-                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-red-100 dark:bg-red-500/15 text-red-700 dark:text-red-400">
+                      <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-loss-wash text-loss">
                         {daysLate}d late
                       </span>
                     </div>
-                    <p className="text-[12px] text-[#86868b] mt-0.5">
+                    <p className="text-[12px] text-ink-44 mt-0.5">
                       {isReceivable ? "They owe you" : "You owe"} · due {formatDueDate(tx.due_date!)}
                     </p>
                   </div>
-                  <p className="text-sm font-semibold text-red-700 dark:text-red-400 tabular-nums">
+                  <p className="text-sm font-semibold text-loss tabular-nums">
                     {formatCurrency(entryOutstanding(tx, outstandingByTx))}
                   </p>
                   {/* Direction comes from the entry being settled, not the
-                      party's net balance — with mixed lent+borrowed entries
+                      party's net balance: with mixed lent+borrowed entries
                       the net sign can point the repayment the wrong way. */}
                   <button
                     type="button"
@@ -425,7 +425,7 @@ function PartiesPageInner() {
                         amount: entryOutstanding(tx, outstandingByTx),
                       })
                     }
-                    className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] hover:opacity-90 transition-opacity"
+                    className="shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium bg-ink text-primary-foreground hover:opacity-90 transition-opacity"
                   >
                     Settle
                   </button>
@@ -437,19 +437,19 @@ function PartiesPageInner() {
       )}
 
       {/* Tab switcher */}
-      <div className="flex bg-[#f5f5f7] dark:bg-[#2c2c2e] rounded-xl p-1">
+      <div className="flex bg-surface-sunken rounded-xl p-1">
         <button
           onClick={() => setTab("transactions")}
-          className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
-            tab === "transactions" ? "bg-[#ffffff] dark:bg-[#3a3a3c] text-[#1d1d1f] dark:text-white shadow-sm" : "text-[#86868b] dark:text-[#98989d]"
+          className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition ${
+            tab === "transactions" ? "bg-surface text-ink shadow-sm" : "text-ink-44"
           }`}
         >
           Transactions
         </button>
         <button
           onClick={() => setTab("parties")}
-          className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
-            tab === "parties" ? "bg-[#ffffff] dark:bg-[#3a3a3c] text-[#1d1d1f] dark:text-white shadow-sm" : "text-[#86868b] dark:text-[#98989d]"
+          className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition ${
+            tab === "parties" ? "bg-surface text-ink shadow-sm" : "text-ink-44"
           }`}
         >
           Parties ({parties.length})
@@ -461,12 +461,12 @@ function PartiesPageInner() {
         <div className="space-y-3">
           {transactions.length === 0 ? (
             <div className="liquid-glass rounded-2xl p-8 text-center">
-              <HandCoins className="w-10 h-10 text-[#86868b] mx-auto" />
-              <p className="text-[15px] font-medium text-[#1d1d1f] dark:text-white mt-3">No party transactions yet</p>
-              <p className="text-[13px] text-[#86868b] mt-1">Start tracking money given & received</p>
+              <HandCoins className="w-10 h-10 text-ink-44 mx-auto" />
+              <p className="text-[15px] font-medium text-ink mt-3">No party transactions yet</p>
+              <p className="text-[13px] text-ink-44 mt-1">Start tracking money given & received</p>
               <button
                 onClick={() => setShowAddTransaction(true)}
-                className="mt-4 px-5 py-2.5 rounded-xl bg-[#1d1d1f] text-white text-sm font-medium hover:opacity-90 transition-all"
+                className="mt-4 px-5 py-2.5 rounded-xl bg-ink text-primary-foreground text-sm font-medium hover:opacity-90 transition"
               >
                 Add First Entry
               </button>
@@ -479,10 +479,10 @@ function PartiesPageInner() {
                   <button
                     key={f.id}
                     onClick={() => setTxFilter(f.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
                       txFilter === f.id
-                        ? "bg-[#1d1d1f] text-white"
-                        : "bg-white/50 dark:bg-white/[0.06] text-[#86868b] hover:bg-white/70 dark:hover:bg-white/[0.1]"
+                        ? "bg-ink text-primary-foreground"
+                        : "bg-surface/[0.06] text-ink-44 hover:bg-surface dark:hover:bg-white/[0.1]"
                     }`}
                   >
                     {f.label}
@@ -492,7 +492,7 @@ function PartiesPageInner() {
 
               {filteredTransactions.length === 0 ? (
                 <div className="liquid-glass rounded-2xl p-6 text-center">
-                  <p className="text-[13px] text-[#86868b]">No entries match this filter.</p>
+                  <p className="text-[13px] text-ink-44">No entries match this filter.</p>
                 </div>
               ) : (
                 <div className="space-y-2">
@@ -507,40 +507,40 @@ function PartiesPageInner() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <p className="text-[14px] font-medium text-[#1d1d1f] dark:text-white truncate max-w-[120px] sm:max-w-none">{tx.party?.name}</p>
+                            <p className="text-[14px] font-medium text-ink truncate max-w-[120px] sm:max-w-none">{tx.party?.name}</p>
                             <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md flex-shrink-0 ${config.bg} ${config.color}`}>
                               {config.label}
                             </span>
                             {isOverdue && (
-                              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400 flex-shrink-0">
+                              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-loss-wash text-loss flex-shrink-0">
                                 Overdue
                               </span>
                             )}
                           </div>
                           <div className="flex items-center gap-1.5 mt-0.5 overflow-hidden">
-                            <p className="text-[12px] text-[#86868b] flex-shrink-0">
+                            <p className="text-[12px] text-ink-44 flex-shrink-0">
                               {new Date(tx.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                             </p>
                             {tx.due_date && (
-                              <p className="text-[12px] text-[#86868b] flex-shrink-0">
+                              <p className="text-[12px] text-ink-44 flex-shrink-0">
                                 · Due {formatDueDate(tx.due_date)}
                               </p>
                             )}
                             {tx.notes && (
-                              <p className="text-[12px] text-[#86868b] truncate">· {tx.notes}</p>
+                              <p className="text-[12px] text-ink-44 truncate">· {tx.notes}</p>
                             )}
                           </div>
                         </div>
                         <p className={`text-[15px] font-semibold tabular-nums whitespace-nowrap flex-shrink-0 ${
-                          tx.type === "lent" || tx.type === "paid_back" ? "text-red-600" : "text-green-600"
+                          tx.type === "lent" || tx.type === "paid_back" ? "text-loss" : "text-gain"
                         }`}>
                           {tx.type === "lent" || tx.type === "paid_back" ? "-" : "+"}₹{Number(tx.amount).toLocaleString("en-IN")}
                         </p>
                         <button
                           onClick={() => handleDelete(tx.id)}
-                          className="p-2 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all flex-shrink-0"
+                          className="p-2 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition flex-shrink-0"
                         >
-                          <Trash2 className="w-4 h-4 text-[#86868b]" />
+                          <Trash2 className="w-4 h-4 text-ink-44" />
                         </button>
                       </div>
                     )
@@ -557,12 +557,12 @@ function PartiesPageInner() {
         <div className="space-y-3">
           {partyBalances.length === 0 ? (
             <div className="liquid-glass rounded-2xl p-8 text-center">
-              <User className="w-10 h-10 text-[#86868b] mx-auto" />
-              <p className="text-[15px] font-medium text-[#1d1d1f] dark:text-white mt-3">No parties yet</p>
-              <p className="text-[13px] text-[#86868b] mt-1">Add people you exchange money with</p>
+              <User className="w-10 h-10 text-ink-44 mx-auto" />
+              <p className="text-[15px] font-medium text-ink mt-3">No parties yet</p>
+              <p className="text-[13px] text-ink-44 mt-1">Add people you exchange money with</p>
               <button
                 onClick={() => setShowAddParty(true)}
-                className="mt-4 px-5 py-2.5 rounded-xl bg-[#1d1d1f] text-white text-sm font-medium hover:opacity-90 transition-all"
+                className="mt-4 px-5 py-2.5 rounded-xl bg-ink text-primary-foreground text-sm font-medium hover:opacity-90 transition"
               >
                 Add Party
               </button>
@@ -584,48 +584,48 @@ function PartiesPageInner() {
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => setSelectedPartyId(null)}
-                      className="p-1.5 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all"
+                      className="p-1.5 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition"
                     >
-                      <ChevronLeft className="w-5 h-5 text-[#1d1d1f] dark:text-white" />
+                      <ChevronLeft className="w-5 h-5 text-ink" />
                     </button>
-                    <div className="w-10 h-10 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] flex items-center justify-center flex-shrink-0">
-                      <span className="text-[15px] font-semibold text-[#1d1d1f] dark:text-white">
+                    <div className="w-10 h-10 rounded-xl bg-surface-sunken flex items-center justify-center flex-shrink-0">
+                      <span className="text-[15px] font-semibold text-ink">
                         {party.name.charAt(0).toUpperCase()}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[16px] font-semibold text-[#1d1d1f] dark:text-white">{party.name}</p>
-                      {party.phone && <p className="text-[12px] text-[#86868b]">{party.phone}</p>}
-                      {party.notes && <p className="text-[12px] text-[#86868b]">{party.notes}</p>}
+                      <p className="text-[16px] font-semibold text-ink">{party.name}</p>
+                      {party.phone && <p className="text-[12px] text-ink-44">{party.phone}</p>}
+                      {party.notes && <p className="text-[12px] text-ink-44">{party.notes}</p>}
                     </div>
                     <div className="flex items-center gap-1 mr-2">
                       <button
                         onClick={() => setEditingParty(party)}
-                        className="p-2 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all"
+                        className="p-2 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition"
                         title="Edit party"
                       >
-                        <Pencil className="w-4 h-4 text-[#86868b]" />
+                        <Pencil className="w-4 h-4 text-ink-44" />
                       </button>
                       <button
                         onClick={() => setDeletingPartyId(party.id)}
-                        className="p-2 rounded-lg hover:bg-red-50 dark:hover:bg-red-500/10 transition-all"
+                        className="p-2 rounded-lg hover:bg-loss-wash dark:hover:bg-loss/10 transition"
                         title="Delete party"
                       >
-                        <Trash2 className="w-4 h-4 text-[#86868b] hover:text-red-600" />
+                        <Trash2 className="w-4 h-4 text-ink-44 hover:text-loss" />
                       </button>
                     </div>
                     <div className="text-right">
                       {balance === 0 ? (
                         <div className="flex items-center gap-1">
-                          <CheckCircle2 className="w-4 h-4 text-green-600" />
-                          <span className="text-[13px] font-medium text-green-600">Settled</span>
+                          <CheckCircle2 className="w-4 h-4 text-gain" />
+                          <span className="text-[13px] font-medium text-gain">Settled</span>
                         </div>
                       ) : (
                         <>
-                          <p className={`text-[18px] font-bold tabular-nums ${balance > 0 ? "text-green-600" : "text-red-600"}`}>
+                          <p className={`text-[18px] font-bold tabular-nums ${balance > 0 ? "text-gain" : "text-loss"}`}>
                             {balance > 0 ? "+" : "-"}₹{Math.abs(balance).toLocaleString("en-IN")}
                           </p>
-                          <p className="text-[11px] text-[#86868b]">
+                          <p className="text-[11px] text-ink-44">
                             {balance > 0 ? "will receive" : "you owe"}
                           </p>
                         </>
@@ -637,20 +637,20 @@ function PartiesPageInner() {
                 {/* Summary breakdown */}
                 <div className="grid grid-cols-2 gap-2">
                   <div className="liquid-glass rounded-xl p-3">
-                    <p className="text-[11px] text-[#86868b] font-medium">Gave</p>
-                    <p className="text-[16px] font-semibold text-red-600 tabular-nums">{formatCurrency(totalGave)}</p>
+                    <p className="text-[11px] text-ink-44 font-medium">Gave</p>
+                    <p className="text-[16px] font-semibold text-loss tabular-nums">{formatCurrency(totalGave)}</p>
                   </div>
                   <div className="liquid-glass rounded-xl p-3">
-                    <p className="text-[11px] text-[#86868b] font-medium">Received Back</p>
-                    <p className="text-[16px] font-semibold text-green-600 tabular-nums">{formatCurrency(totalReceivedBack)}</p>
+                    <p className="text-[11px] text-ink-44 font-medium">Received Back</p>
+                    <p className="text-[16px] font-semibold text-gain tabular-nums">{formatCurrency(totalReceivedBack)}</p>
                   </div>
                   <div className="liquid-glass rounded-xl p-3">
-                    <p className="text-[11px] text-[#86868b] font-medium">Borrowed</p>
-                    <p className="text-[16px] font-semibold text-orange-600 tabular-nums">{formatCurrency(totalBorrowed)}</p>
+                    <p className="text-[11px] text-ink-44 font-medium">Borrowed</p>
+                    <p className="text-[16px] font-semibold text-accent tabular-nums">{formatCurrency(totalBorrowed)}</p>
                   </div>
                   <div className="liquid-glass rounded-xl p-3">
-                    <p className="text-[11px] text-[#86868b] font-medium">Paid Back</p>
-                    <p className="text-[16px] font-semibold text-blue-600 tabular-nums">{formatCurrency(totalPaidBack)}</p>
+                    <p className="text-[11px] text-ink-44 font-medium">Paid Back</p>
+                    <p className="text-[16px] font-semibold text-ink-64 tabular-nums">{formatCurrency(totalPaidBack)}</p>
                   </div>
                 </div>
 
@@ -659,24 +659,24 @@ function PartiesPageInner() {
                   {balance !== 0 && (
                     <button
                       onClick={() => handleSettle(party.id, balance)}
-                      className="flex-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[13px] font-medium text-[#1d1d1f] dark:text-white hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all"
+                      className="flex-1 py-2.5 rounded-xl bg-surface-sunken text-[13px] font-medium text-ink hover:bg-ink-06 transition"
                     >
                       {balance > 0 ? "Record Payment Received" : "Record Payment Made"}
                     </button>
                   )}
                   <button
                     onClick={() => { setSettlePartyId(party.id); setShowAddTransaction(true) }}
-                    className="flex-1 py-2.5 rounded-xl bg-[#1d1d1f] text-white text-[13px] font-medium hover:opacity-90 transition-all"
+                    className="flex-1 py-2.5 rounded-xl bg-ink text-primary-foreground text-[13px] font-medium hover:opacity-90 transition"
                   >
                     Add Transaction
                   </button>
                 </div>
 
                 {/* Transaction list */}
-                <p className="text-[13px] font-medium text-[#86868b] pt-1">All Transactions ({partyTxs.length})</p>
+                <p className="text-[13px] font-medium text-ink-44 pt-1">All Transactions ({partyTxs.length})</p>
                 {partyTxs.length === 0 ? (
                   <div className="liquid-glass rounded-2xl p-6 text-center">
-                    <p className="text-[13px] text-[#86868b]">No transactions with {party.name} yet</p>
+                    <p className="text-[13px] text-ink-44">No transactions with {party.name} yet</p>
                   </div>
                 ) : (
                   partyTxs.map(tx => {
@@ -694,35 +694,35 @@ function PartiesPageInner() {
                               {config.label}
                             </span>
                             {isOverdue && (
-                              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-red-100 dark:bg-red-500/10 text-red-700 dark:text-red-400 flex-shrink-0">
+                              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-md bg-loss-wash text-loss flex-shrink-0">
                                 Overdue
                               </span>
                             )}
                           </div>
                           <div className="flex items-center gap-1.5 mt-0.5 overflow-hidden">
-                            <p className="text-[12px] text-[#86868b] flex-shrink-0">
+                            <p className="text-[12px] text-ink-44 flex-shrink-0">
                               {new Date(tx.date).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                             </p>
                             {tx.due_date && (
-                              <p className="text-[12px] text-[#86868b] flex-shrink-0">
+                              <p className="text-[12px] text-ink-44 flex-shrink-0">
                                 · Due {formatDueDate(tx.due_date)}
                               </p>
                             )}
                             {tx.notes && (
-                              <p className="text-[12px] text-[#86868b] truncate">· {tx.notes}</p>
+                              <p className="text-[12px] text-ink-44 truncate">· {tx.notes}</p>
                             )}
                           </div>
                         </div>
                         <p className={`text-[15px] font-semibold tabular-nums whitespace-nowrap flex-shrink-0 ${
-                          tx.type === "lent" || tx.type === "paid_back" ? "text-red-600" : "text-green-600"
+                          tx.type === "lent" || tx.type === "paid_back" ? "text-loss" : "text-gain"
                         }`}>
                           {tx.type === "lent" || tx.type === "paid_back" ? "-" : "+"}₹{Number(tx.amount).toLocaleString("en-IN")}
                         </p>
                         <button
                           onClick={() => handleDelete(tx.id)}
-                          className="p-2 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all flex-shrink-0"
+                          className="p-2 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition flex-shrink-0"
                         >
-                          <Trash2 className="w-4 h-4 text-[#86868b]" />
+                          <Trash2 className="w-4 h-4 text-ink-44" />
                         </button>
                       </div>
                     )
@@ -738,10 +738,10 @@ function PartiesPageInner() {
                   <button
                     key={f.id}
                     onClick={() => setPartyFilter(f.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition whitespace-nowrap ${
                       partyFilter === f.id
-                        ? "bg-[#1d1d1f] text-white"
-                        : "bg-white/50 dark:bg-white/[0.06] text-[#86868b] hover:bg-white/70 dark:hover:bg-white/[0.1]"
+                        ? "bg-ink text-primary-foreground"
+                        : "bg-surface/[0.06] text-ink-44 hover:bg-surface dark:hover:bg-white/[0.1]"
                     }`}
                   >
                     {f.label}
@@ -751,37 +751,37 @@ function PartiesPageInner() {
 
               {filteredPartyBalances.length === 0 ? (
                 <div className="liquid-glass rounded-2xl p-6 text-center">
-                  <p className="text-[13px] text-[#86868b]">No parties match this filter.</p>
+                  <p className="text-[13px] text-ink-44">No parties match this filter.</p>
                 </div>
               ) : (
                 <div className="space-y-2">
                   {filteredPartyBalances.map(({ party, balance, txCount }) => (
                     <div
                       key={party.id}
-                      className="liquid-glass rounded-2xl p-4 flex items-center gap-3 cursor-pointer hover:shadow-md transition-all"
+                      className="liquid-glass rounded-2xl p-4 flex items-center gap-3 cursor-pointer hover:shadow-md transition"
                       onClick={() => setSelectedPartyId(party.id)}
                     >
-                      <div className="w-10 h-10 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] flex items-center justify-center flex-shrink-0">
-                        <span className="text-[15px] font-semibold text-[#1d1d1f] dark:text-white">
+                      <div className="w-10 h-10 rounded-xl bg-surface-sunken flex items-center justify-center flex-shrink-0">
+                        <span className="text-[15px] font-semibold text-ink">
                           {party.name.charAt(0).toUpperCase()}
                         </span>
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-[14px] font-medium text-[#1d1d1f] dark:text-white truncate">{party.name}</p>
-                        <p className="text-[12px] text-[#86868b]">{txCount} transactions</p>
+                        <p className="text-[14px] font-medium text-ink truncate">{party.name}</p>
+                        <p className="text-[12px] text-ink-44">{txCount} transactions</p>
                       </div>
                       <div className="text-right flex-shrink-0">
                         {balance === 0 ? (
                           <div className="flex items-center gap-1">
-                            <CheckCircle2 className="w-4 h-4 text-green-600" />
-                            <span className="text-[13px] font-medium text-green-600">Settled</span>
+                            <CheckCircle2 className="w-4 h-4 text-gain" />
+                            <span className="text-[13px] font-medium text-gain">Settled</span>
                           </div>
                         ) : (
                           <>
-                            <p className={`text-[16px] font-semibold tabular-nums ${balance > 0 ? "text-green-600" : "text-red-600"}`}>
+                            <p className={`text-[16px] font-semibold tabular-nums ${balance > 0 ? "text-gain" : "text-loss"}`}>
                               {balance > 0 ? "+" : "-"}₹{Math.abs(balance).toLocaleString("en-IN")}
                             </p>
-                            <p className="text-[11px] text-[#86868b]">
+                            <p className="text-[11px] text-ink-44">
                               {balance > 0 ? "will receive" : "you owe"}
                             </p>
                           </>
@@ -790,7 +790,7 @@ function PartiesPageInner() {
                       {balance !== 0 && (
                         <button
                           onClick={(e) => { e.stopPropagation(); handleSettle(party.id, balance) }}
-                          className="px-3 py-1.5 rounded-lg bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[12px] font-medium text-[#1d1d1f] dark:text-white hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all flex-shrink-0"
+                          className="px-3 py-1.5 rounded-lg bg-surface-sunken text-[12px] font-medium text-ink hover:bg-ink-06 transition flex-shrink-0"
                         >
                           Settle
                         </button>
@@ -831,20 +831,20 @@ function PartiesPageInner() {
       )}
       {deletingPartyId && (
         <div className="fixed inset-0 z-60 flex items-center justify-center">
-          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setDeletingPartyId(null)} />
-          <div className="relative w-full sm:max-w-sm bg-[#ffffff] dark:bg-[#1c1c1e] rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl p-6 text-center">
-            <p className="text-[16px] font-semibold text-[#1d1d1f] dark:text-white">Delete Party?</p>
-            <p className="text-[13px] text-[#86868b] mt-2">This will also delete all transactions with this party. This cannot be undone.</p>
+          <div className="absolute inset-0 bg-black/40" onClick={() => setDeletingPartyId(null)} />
+          <div className="relative w-full sm:max-w-sm bg-surface rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl p-6 text-center">
+            <p className="text-[16px] font-semibold text-ink">Delete Party?</p>
+            <p className="text-[13px] text-ink-44 mt-2">This will also delete all transactions with this party. This cannot be undone.</p>
             <div className="flex gap-3 mt-5">
               <button
                 onClick={() => setDeletingPartyId(null)}
-                className="flex-1 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[13px] font-medium text-[#1d1d1f] dark:text-white hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all"
+                className="flex-1 py-2.5 rounded-xl bg-surface-sunken text-[13px] font-medium text-ink hover:bg-ink-06 transition"
               >
                 Cancel
               </button>
               <button
                 onClick={() => handleDeleteParty(deletingPartyId)}
-                className="flex-1 py-2.5 rounded-xl bg-red-600 text-white text-[13px] font-medium hover:bg-red-700 transition-all"
+                className="flex-1 py-2.5 rounded-xl bg-loss text-white text-[13px] font-medium hover:bg-loss transition"
               >
                 Delete
               </button>

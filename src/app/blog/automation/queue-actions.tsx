@@ -46,12 +46,12 @@ export function AddTopicForm() {
           onChange={(e) => setTitle(e.target.value)}
           placeholder="e.g. How to ladder fixed deposits for steady income"
           maxLength={200}
-          className="flex-1 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 px-4 py-2.5 text-[15px] text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-accent/40"
+          className="flex-1 rounded-xl border border-black/10 dark:border-white/10 bg-surface/5 px-4 py-2.5 text-[15px] text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/40"
         />
         <button
           type="submit"
           disabled={busy || !title.trim()}
-          className="rounded-xl bg-[#1d1d1f] dark:bg-white px-4 py-2.5 text-[15px] font-medium text-white dark:text-black transition-all duration-200 hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-xl bg-ink px-4 py-2.5 text-[15px] font-medium text-primary-foreground transition duration-200 hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {busy ? "Adding..." : "Add topic"}
         </button>
@@ -60,8 +60,8 @@ export function AddTopicForm() {
         <p
           className={
             message.kind === "ok"
-              ? "text-sm text-[#1d1d1f] dark:text-white"
-              : "text-sm text-red-600 dark:text-red-400"
+              ? "text-sm text-ink"
+              : "text-sm text-loss"
           }
         >
           {message.text}
@@ -104,11 +104,11 @@ export function SkipTopicButton({ topicId }: { topicId: string }) {
       <button
         onClick={skip}
         disabled={busy}
-        className="rounded-xl border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm font-medium text-[#1d1d1f] dark:text-white transition-all duration-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] disabled:opacity-50"
+        className="rounded-xl border border-black/10 dark:border-white/10 px-3 py-1.5 text-sm font-medium text-ink transition duration-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] disabled:opacity-50"
       >
         {busy ? "Skipping..." : "Skip this topic"}
       </button>
-      {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {error && <p className="text-sm text-loss">{error}</p>}
     </div>
   )
 }

@@ -117,7 +117,7 @@ export function AppDialogProvider({ children }: { children: React.ReactNode }) {
           {/* Backdrop */}
           <div
             ref={backdropRef}
-            className="absolute inset-0 bg-black/40 backdrop-blur-sm animate-fade-in"
+            className="absolute inset-0 bg-black/40 animate-fade-in"
             onClick={() => !loading && dismiss(false)}
           />
           {/* Panel */}
@@ -136,11 +136,11 @@ export function AppDialogProvider({ children }: { children: React.ReactNode }) {
             ) : (
               <>
                 {dialog.options.title && (
-                  <h2 className="text-base font-semibold text-[#1d1d1f] dark:text-white mb-2">
+                  <h2 className="text-base font-semibold text-ink mb-2">
                     {dialog.options.title}
                   </h2>
                 )}
-                <p className="text-sm text-[#3a3a3c] dark:text-[#b0b0b8] leading-relaxed">
+                <p className="text-sm text-ink-64 leading-relaxed">
                   {dialog.message}
                 </p>
                 <div className="flex gap-3 mt-5 justify-end">
@@ -157,7 +157,7 @@ export function AppDialogProvider({ children }: { children: React.ReactNode }) {
                     onClick={handleConfirm}
                     className={
                       dialog.options.destructive
-                        ? "px-4 py-2 rounded-xl text-sm font-medium bg-red-500/90 hover:bg-red-500 text-white shadow-sm transition-all active:scale-95 disabled:opacity-60 flex items-center gap-2"
+                        ? "px-4 py-2 rounded-xl text-sm font-medium bg-loss/90 hover:bg-loss text-white shadow-sm transition active:scale-95 disabled:opacity-60 flex items-center gap-2"
                         : "liquid-glass-btn-primary px-4 py-2 rounded-xl text-sm font-medium disabled:opacity-60 flex items-center gap-2"
                     }
                     autoFocus

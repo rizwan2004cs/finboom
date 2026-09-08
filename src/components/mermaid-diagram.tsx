@@ -39,45 +39,45 @@ export default function MermaidDiagram({ code, zoomable = false }: { code: strin
           ...(isDark && {
             themeVariables: {
               // Base colors
-              background: "#1c1c1e",
-              primaryColor: "#48484a",
+              background: "#14171B",
+              primaryColor: "#2A3540",
               primaryBorderColor: "#636366",
-              primaryTextColor: "#e5e5ea",
-              secondaryColor: "#3a3a3c",
+              primaryTextColor: "#E8EDF2",
+              secondaryColor: "#1A1E23",
               secondaryBorderColor: "#545456",
-              secondaryTextColor: "#e5e5ea",
-              tertiaryColor: "#2c2c2e",
-              tertiaryBorderColor: "#48484a",
-              tertiaryTextColor: "#e5e5ea",
+              secondaryTextColor: "#E8EDF2",
+              tertiaryColor: "#1A1E23",
+              tertiaryBorderColor: "#2A3540",
+              tertiaryTextColor: "#E8EDF2",
               lineColor: "#636366",
-              textColor: "#e5e5ea",
-              mainBkg: "#48484a",
+              textColor: "#E8EDF2",
+              mainBkg: "#2A3540",
               nodeBorder: "#636366",
               // Notes
-              noteBkgColor: "#2c2c2e",
-              noteTextColor: "#e5e5ea",
-              noteBorderColor: "#48484a",
+              noteBkgColor: "#1A1E23",
+              noteTextColor: "#E8EDF2",
+              noteBorderColor: "#2A3540",
               // Timeline / journey / gantt section colors
-              cScale0: "#48484a",
+              cScale0: "#2A3540",
               cScale1: "#545456",
               cScale2: "#636366",
-              cScale3: "#48484a",
+              cScale3: "#2A3540",
               cScale4: "#545456",
               cScale5: "#636366",
-              cScale6: "#48484a",
+              cScale6: "#2A3540",
               cScale7: "#545456",
               cScale8: "#636366",
-              cScale9: "#48484a",
+              cScale9: "#2A3540",
               cScale10: "#545456",
               cScale11: "#636366",
-              cScaleLabel0: "#e5e5ea",
-              cScaleLabel1: "#e5e5ea",
-              cScaleLabel2: "#e5e5ea",
-              cScaleLabel3: "#e5e5ea",
-              cScaleLabel4: "#e5e5ea",
-              cScaleLabel5: "#e5e5ea",
+              cScaleLabel0: "#E8EDF2",
+              cScaleLabel1: "#E8EDF2",
+              cScaleLabel2: "#E8EDF2",
+              cScaleLabel3: "#E8EDF2",
+              cScaleLabel4: "#E8EDF2",
+              cScaleLabel5: "#E8EDF2",
               // Pie
-              pie1: "#48484a",
+              pie1: "#2A3540",
               pie2: "#636366",
               pie3: "#8e8e93",
               pie4: "#545456",
@@ -85,15 +85,15 @@ export default function MermaidDiagram({ code, zoomable = false }: { code: strin
               // XY chart
               xyChart: {
                 backgroundColor: "transparent",
-                titleColor: "#e5e5ea",
-                xAxisTitleColor: "#aeaeb2",
-                yAxisTitleColor: "#aeaeb2",
-                xAxisLabelColor: "#aeaeb2",
-                yAxisLabelColor: "#aeaeb2",
-                xAxisTickColor: "#48484a",
-                yAxisTickColor: "#48484a",
-                xAxisLineColor: "#48484a",
-                yAxisLineColor: "#48484a",
+                titleColor: "#E8EDF2",
+                xAxisTitleColor: "#8E97A0",
+                yAxisTitleColor: "#8E97A0",
+                xAxisLabelColor: "#8E97A0",
+                yAxisLabelColor: "#8E97A0",
+                xAxisTickColor: "#2A3540",
+                yAxisTickColor: "#2A3540",
+                xAxisLineColor: "#2A3540",
+                yAxisLineColor: "#2A3540",
                 plotColorPalette: "#8e8e93,#a1a1a6,#636366,#787880,#aeaeb2",
               },
             },
@@ -121,7 +121,7 @@ export default function MermaidDiagram({ code, zoomable = false }: { code: strin
   if (!svg) {
     return (
       <div className="my-6 p-8 rounded-xl border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center">
-        <p className="text-sm text-[#86868b]">Loading diagram...</p>
+        <p className="text-sm text-ink-44">Loading diagram...</p>
       </div>
     )
   }
@@ -130,7 +130,7 @@ export default function MermaidDiagram({ code, zoomable = false }: { code: strin
     <>
       <div
         ref={containerRef}
-        className={`my-6 overflow-x-auto rounded-2xl border border-black/[0.06] dark:border-white/[0.06] p-6 bg-[#fafafa] dark:bg-[#161618] shadow-sm [&_svg]:mx-auto [&_svg]:max-w-full ${zoomable ? "cursor-zoom-in" : ""}`}
+        className={`my-6 overflow-x-auto rounded-2xl border border-black/[0.06] dark:border-white/[0.06] p-6 bg-surface-sunken shadow-sm [&_svg]:mx-auto [&_svg]:max-w-full ${zoomable ? "cursor-zoom-in" : ""}`}
         dangerouslySetInnerHTML={{ __html: svg }}
         onClick={zoomable ? () => { reset(); setZoomed(true) } : undefined}
       />
@@ -249,7 +249,7 @@ function ZoomOverlay({
     >
       <button
         onClick={onClose}
-        className="absolute top-4 right-4 z-[101] w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+        className="absolute top-4 right-4 z-[101] w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
         aria-label="Close"
       >
         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
@@ -260,7 +260,7 @@ function ZoomOverlay({
         Pinch to zoom · Double tap to toggle
       </p>
       <div
-        className="w-[95vw] overflow-visible select-none bg-white dark:bg-[#161618] rounded-xl p-4 [&_svg]:mx-auto [&_svg]:!w-full [&_svg]:!h-auto [&_svg]:!max-w-none"
+        className="w-[95vw] overflow-visible select-none bg-surface rounded-xl p-4 [&_svg]:mx-auto [&_svg]:!w-full [&_svg]:!h-auto [&_svg]:!max-w-none"
         style={{
           transform: `translate(${translate.x}px, ${translate.y}px) scale(${scale})`,
           transition: dragging.current ? "none" : "transform 0.2s ease-out",

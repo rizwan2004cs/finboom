@@ -1,5 +1,6 @@
 "use client"
 
+import { CHART_SERIES, CHART_SERIES_DARK } from "@/lib/chart-palette"
 import { useSyncExternalStore } from "react"
 import { PieChart, Pie, Cell, Tooltip } from "recharts"
 import { useCurrency } from "@/hooks/use-currency"
@@ -15,17 +16,9 @@ interface Props {
   data: AllocationItem[]
 }
 
-const COLORS_LIGHT = [
-  "#1d1d1f", "#6e6e73", "#86868b", "#aeaeb2", "#c7c7cc",
-  "#3a3a3c", "#48484a", "#636366", "#8e8e93", "#b0b0b4",
-  "#2c2c2e", "#d1d1d6",
-]
+const COLORS_LIGHT = CHART_SERIES
 
-const COLORS_DARK = [
-  "#f5f5f7", "#aeaeb2", "#86868b", "#6e6e73", "#48484a",
-  "#d1d1d6", "#c7c7cc", "#98989d", "#8e8e93", "#636366",
-  "#e5e5ea", "#b0b0b4",
-]
+const COLORS_DARK = CHART_SERIES_DARK
 
 // External-store bindings for hydration and the dark-mode class on <html>.
 const subscribeNoop = () => () => {}
@@ -50,7 +43,7 @@ export function AllocationChart({ data }: Props) {
 
   if (data.length === 0) {
     return (
-      <div className="h-48 flex items-center justify-center text-[14px] text-[#86868b]">
+      <div className="h-48 flex items-center justify-center text-[14px] text-ink-44">
         <p>Add assets to see allocation</p>
       </div>
     )
@@ -80,11 +73,11 @@ export function AllocationChart({ data }: Props) {
             </Pie>
             <Tooltip
               contentStyle={{
-                background: isDark ? "#1c1c1e" : "#ffffff",
+                background: "var(--surface)",
                 border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.06)",
                 borderRadius: 12,
                 fontSize: 12,
-                color: isDark ? "#f5f5f7" : "#1d1d1f",
+                color: "var(--ink)",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
               }}
               formatter={(value) => [formatCurrency(Number(value)), ""]}
@@ -99,14 +92,14 @@ export function AllocationChart({ data }: Props) {
               className="w-2.5 h-2.5 rounded-full flex-shrink-0"
               style={{ backgroundColor: COLORS[index % COLORS.length] }}
             />
-            <span className="text-[12px] text-[#6e6e73] dark:text-[#aeaeb2] truncate flex-1">{item.name}</span>
-            <span className="text-[12px] font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">
+            <span className="text-[12px] text-ink-64 truncate flex-1">{item.name}</span>
+            <span className="text-[12px] font-medium text-ink">
               {(total > 0 ? (item.value / total) * 100 : 0).toFixed(0)}%
             </span>
           </div>
         ))}
         {data.length > 6 && (
-          <p className="text-[12px] text-[#86868b]">+{data.length - 6} more</p>
+          <p className="text-[12px] text-ink-44">+{data.length - 6} more</p>
         )}
       </div>
     </div>

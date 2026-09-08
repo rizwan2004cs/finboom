@@ -56,12 +56,12 @@ export default function TourPreviewPage() {
   const [open, setOpen] = useState(true)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#e8eaf0] via-[#f0eef5] to-[#eaf4f0] dark:from-[#0a0a0a] dark:via-[#111113] dark:to-[#0d0d0f] mesh-bg">
+    <div className="min-h-screen bg-paper">
       <div className="flex">
         {/* Mock sidebar (desktop only) */}
         <aside className="hidden lg:flex lg:flex-col lg:w-[260px] lg:fixed lg:inset-y-0 glass-elevated border-r border-black/[0.04] dark:border-white/[0.04] p-3">
           <div className="h-12 flex items-center px-3">
-            <span className="text-[17px] font-semibold tracking-[-0.3px] text-[#1d1d1f] dark:text-white">
+            <span className="text-[17px] font-semibold tracking-[-0.3px] text-ink">
               FinBoom
             </span>
           </div>
@@ -70,7 +70,7 @@ export default function TourPreviewPage() {
               <div
                 key={n.key}
                 data-tour={n.key}
-                className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium text-[#6e6e73] dark:text-[#aeaeb2]"
+                className="flex items-center gap-3 rounded-xl px-3 py-2 text-[14px] font-medium text-ink-64"
               >
                 <n.icon className="w-[18px] h-[18px]" strokeWidth={1.5} />
                 <span>{n.label}</span>
@@ -84,15 +84,15 @@ export default function TourPreviewPage() {
           <div className="p-4 lg:p-8 space-y-6 max-w-5xl">
             <div className="liquid-glass rounded-2xl p-4 flex items-center justify-between gap-4">
               <div>
-                <h1 className="text-[15px] font-bold text-[#1d1d1f] dark:text-white">Tour preview</h1>
-                <p className="text-[12px] text-[#6e6e73] dark:text-[#aeaeb2]">
+                <h1 className="text-[15px] font-bold text-ink">Tour preview</h1>
+                <p className="text-[12px] text-ink-64">
                   Desktop: the spotlight walks through these cards. Resize the window under 1024px to
                   see the dedicated mobile carousel.
                 </p>
               </div>
               <button
                 onClick={() => setOpen(true)}
-                className="flex items-center gap-1.5 shrink-0 text-[12px] font-semibold px-3.5 py-2 rounded-full bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f]"
+                className="flex items-center gap-1.5 shrink-0 text-[12px] font-semibold px-3.5 py-2 rounded-full bg-ink text-primary-foreground"
               >
                 <Play className="w-3.5 h-3.5" /> Restart tour
               </button>
@@ -100,8 +100,8 @@ export default function TourPreviewPage() {
 
             {sections.map((s) => (
               <div key={s.el} data-tour-el={s.el} className="liquid-glass rounded-2xl p-5 min-h-[160px]">
-                <h2 className="text-[15px] font-bold text-[#1d1d1f] dark:text-white mb-1">{s.title}</h2>
-                <p className="text-[13px] text-[#6e6e73] dark:text-[#aeaeb2] mb-4">{s.blurb}</p>
+                <h2 className="text-[15px] font-bold text-ink mb-1">{s.title}</h2>
+                <p className="text-[13px] text-ink-64 mb-4">{s.blurb}</p>
                 <div className="grid grid-cols-3 gap-3">
                   {skeletonCols.map((k) => (
                     <div key={k} className="h-16 rounded-xl bg-black/[0.04] dark:bg-white/[0.04]" />

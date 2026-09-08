@@ -245,13 +245,13 @@ function TransactionsPage() {
       {/* Header */}
       <div className="flex items-center justify-between" data-tour-el="transactions-header">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f] dark:text-white">Transactions</h1>
-          <p className="text-sm text-[#86868b]">Income & Expenses</p>
+          <h1 className="text-xl font-bold text-ink">Transactions</h1>
+          <p className="text-sm text-ink-44">Income & Expenses</p>
         </div>
         <div className="flex gap-2">
           <button
             onClick={() => setShowStatement(true)}
-            className="flex items-center gap-1.5 liquid-glass rounded-full px-3 py-2 text-sm font-medium text-[#1d1d1f] dark:text-white hover:shadow-md transition-all"
+            className="flex items-center gap-1.5 liquid-glass rounded-full px-3 py-2 text-sm font-medium text-ink hover:shadow-md transition"
             aria-label="Download statement"
           >
             <Download className="w-4 h-4" />
@@ -271,26 +271,26 @@ function TransactionsPage() {
       <div className="grid grid-cols-3 gap-3">
         <div className="liquid-glass rounded-2xl p-3">
           <div className="flex items-center gap-1.5 mb-1">
-            <ArrowUpCircle className="w-3.5 h-3.5 text-[#1d1d1f] dark:text-white" />
-            <p className="text-[10px] uppercase tracking-wider text-[#86868b]">Income</p>
+            <ArrowUpCircle className="w-3.5 h-3.5 text-ink" />
+            <p className="text-[10px] uppercase tracking-wider text-ink-44">Income</p>
           </div>
-          <p className="text-lg font-bold text-[#1d1d1f] dark:text-white">{formatCurrency(totalIncome)}</p>
-          <p className="text-[10px] text-[#86868b] mt-0.5">{periodLabel}</p>
+          <p className="text-lg font-bold text-ink">{formatCurrency(totalIncome)}</p>
+          <p className="text-[10px] text-ink-44 mt-0.5">{periodLabel}</p>
         </div>
         <div className="liquid-glass rounded-2xl p-3">
           <div className="flex items-center gap-1.5 mb-1">
-            <ArrowDownCircle className="w-3.5 h-3.5 text-[#6e6e73] dark:text-[#aeaeb2]" />
-            <p className="text-[10px] uppercase tracking-wider text-[#86868b]">Expense</p>
+            <ArrowDownCircle className="w-3.5 h-3.5 text-ink-64" />
+            <p className="text-[10px] uppercase tracking-wider text-ink-44">Expense</p>
           </div>
-          <p className="text-lg font-bold text-[#1d1d1f] dark:text-white">{formatCurrency(totalExpense)}</p>
-          <p className="text-[10px] text-[#86868b] mt-0.5">{periodLabel}</p>
+          <p className="text-lg font-bold text-ink">{formatCurrency(totalExpense)}</p>
+          <p className="text-[10px] text-ink-44 mt-0.5">{periodLabel}</p>
         </div>
         <div className="liquid-glass rounded-2xl p-3">
-          <p className="text-[10px] uppercase tracking-wider text-[#86868b] mb-1">Savings Rate</p>
-          <p className="text-lg font-bold text-[#1d1d1f] dark:text-white">
+          <p className="text-[10px] uppercase tracking-wider text-ink-44 mb-1">Savings Rate</p>
+          <p className="text-lg font-bold text-ink">
             {savingsRate.toFixed(0)}%
           </p>
-          <p className="text-[10px] text-[#86868b] mt-1">
+          <p className="text-[10px] text-ink-44 mt-1">
             {unpaidSipAmount > 0
               ? leftAfterSips >= 0
                 ? `Left ${formatCurrency(leftAfterSips)} after ${formatCurrency(unpaidSipAmount)} SIPs`
@@ -306,7 +306,7 @@ function TransactionsPage() {
           type="month"
           value={monthFilter}
           onChange={(e) => setMonthFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-sm text-[#1d1d1f] dark:text-white border-0 focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+          className="px-3 py-2 rounded-xl bg-surface-sunken text-sm text-ink border-0 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
         />
         {accounts.length > 0 && (
           <CustomSelect
@@ -321,15 +321,15 @@ function TransactionsPage() {
             searchable
           />
         )}
-        <div className="flex bg-[#f5f5f7] dark:bg-[#2c2c2e] rounded-xl p-0.5">
+        <div className="flex bg-surface-sunken rounded-xl p-0.5">
           {(["all", "income", "expense"] as const).map(type => (
             <button
               key={type}
               onClick={() => setTypeFilter(type)}
-              className={`px-3 py-2 rounded-lg text-xs font-medium transition-all ${
+              className={`px-3 py-2 rounded-lg text-xs font-medium transition ${
                 typeFilter === type
-                  ? "bg-[#ffffff] dark:bg-[#3a3a3c] text-[#1d1d1f] dark:text-white shadow-sm"
-                  : "text-[#86868b] dark:text-[#98989d]"
+                  ? "bg-surface text-ink shadow-sm"
+                  : "text-ink-44"
               }`}
             >
               {type.charAt(0).toUpperCase() + type.slice(1)}
@@ -350,11 +350,11 @@ function TransactionsPage() {
       {/* Transaction List */}
       {Object.keys(grouped).length === 0 ? (
         <div className="liquid-glass rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mx-auto mb-3">
-            <Receipt className="w-6 h-6 text-[#86868b]" strokeWidth={1.5} />
+          <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
+            <Receipt className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
           </div>
-          <p className="font-medium text-[#1d1d1f] dark:text-white">No transactions yet</p>
-          <p className="text-sm text-[#86868b] mt-1">Log your income and expenses</p>
+          <p className="font-medium text-ink">No transactions yet</p>
+          <p className="text-sm text-ink-44 mt-1">Log your income and expenses</p>
           <button
             onClick={() => setShowAddModal(true)}
             className="mt-4 liquid-glass-btn-primary"
@@ -366,8 +366,8 @@ function TransactionsPage() {
         <div className="space-y-4">
           {Object.entries(grouped).map(([date, txns]) => (
             <div key={date}>
-              <p className="text-xs font-medium text-[#86868b] mb-2 px-1">
-                {/* "T00:00:00" forces local parsing — a bare date string is UTC
+              <p className="text-xs font-medium text-ink-44 mb-2 px-1">
+                {/* "T00:00:00" forces local parsing: a bare date string is UTC
                     and renders one day early west of UTC. */}
                 {new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })}
               </p>
@@ -382,22 +382,22 @@ function TransactionsPage() {
                   return (
                     <div key={t.id} className="liquid-glass rounded-2xl p-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-                          <CategoryIcon name={cat?.icon || "MoreHorizontal"} className="w-4.5 h-4.5 text-[#1d1d1f] dark:text-white" />
+                        <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center">
+                          <CategoryIcon name={cat?.icon || "MoreHorizontal"} className="w-4.5 h-4.5 text-ink" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="font-medium text-[#1d1d1f] dark:text-white text-sm leading-snug break-words">
+                          <p className="font-medium text-ink text-sm leading-snug break-words">
                             {t.description || cat?.label || t.category}
                           </p>
-                          <p className="text-xs text-[#86868b]">{cat?.label}</p>
+                          <p className="text-xs text-ink-44">{cat?.label}</p>
                           {account && (
-                            <p className="text-xs text-[#86868b] mt-0.5 flex items-center gap-1">
+                            <p className="text-xs text-ink-44 mt-0.5 flex items-center gap-1">
                               <AccountTypeIcon type={account.type} className="w-3 h-3 flex-shrink-0" />
                               <span className="truncate">{account.name}</span>
                             </p>
                           )}
                           {link && (
-                            <p className="text-xs text-[#86868b] mt-0.5 flex items-center gap-1 flex-wrap">
+                            <p className="text-xs text-ink-44 mt-0.5 flex items-center gap-1 flex-wrap">
                               <User className="w-3 h-3 flex-shrink-0" />
                               <span className="truncate">{link.partyName}</span>
                               {link.dueDate && (
@@ -407,29 +407,29 @@ function TransactionsPage() {
                           )}
                         </div>
                         <div className="text-right">
-                          <p className={`font-semibold ${t.type === "income" ? "text-[#1d1d1f] dark:text-white" : "text-[#6e6e73] dark:text-[#aeaeb2]"}`}>
+                          <p className={`font-semibold ${t.type === "income" ? "text-ink" : "text-ink-64"}`}>
                             {t.type === "income" ? "+" : "-"}{formatCurrency(Number(t.amount))}
                           </p>
                         </div>
                         <div className="flex gap-1 ml-1">
-                          {/* Transfer/adjustment entries — and any leg that
+                          {/* Transfer/adjustment entries: and any leg that
                               shares a transfer_group_id, like the card-bill
-                              expense a Transfer creates — are managed from
+                              expense a Transfer creates: are managed from
                               the Cash & Bank page. Free-form edits here would
                               desync the linked leg or the corrected balance. */}
                           {!movement && !t.transfer_group_id && (
                             <button
                               onClick={() => setEditTransaction(t)}
-                              className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                              className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                             >
-                              <Edit2 className="w-3.5 h-3.5 text-[#86868b]" />
+                              <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                             </button>
                           )}
                           <button
                             onClick={() => deleteTransaction(t)}
-                            className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                            className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                           >
-                            <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                            <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                           </button>
                         </div>
                       </div>
@@ -442,8 +442,8 @@ function TransactionsPage() {
         </div>
       )}
 
-      <div className="pt-5 mt-3 border-t border-dashed border-[#d1d1d6]/80 dark:border-white/10">
-        <p className="text-[10px] font-semibold uppercase tracking-widest text-[#86868b] mb-3 px-1">
+      <div className="pt-5 mt-3 border-t border-dashed border-ink-12/80 dark:border-white/10">
+        <p className="text-[10px] font-semibold uppercase tracking-widest text-ink-44 mb-3 px-1">
           Insights
         </p>
         <TransactionCategoryBreakdown

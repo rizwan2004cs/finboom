@@ -40,6 +40,6 @@ describe("formatPct", () => {
   })
 
   it("returns an em dash for non-finite input", () => {
-    expect(formatPct(Number.POSITIVE_INFINITY)).toBe("—")
+    expect(formatPct(Number.POSITIVE_INFINITY)).toBe(",")
   })
 })

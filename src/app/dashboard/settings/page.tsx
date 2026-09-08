@@ -233,13 +233,13 @@ export default function SettingsPage() {
     <div className="space-y-4" data-tour-page="settings">
       {/* Header */}
       <div data-tour-el="settings-header">
-        <h1 className="text-xl font-bold text-[#1d1d1f] dark:text-white">Settings</h1>
-        <p className="text-sm text-[#86868b]">Manage your preferences</p>
+        <h1 className="text-xl font-bold text-ink">Settings</h1>
+        <p className="text-sm text-ink-44">Manage your preferences</p>
       </div>
 
       {/* Account */}
       <div className="liquid-glass rounded-2xl p-5">
-        <h3 className="font-semibold text-[#1d1d1f] dark:text-white mb-3 flex items-center gap-2">
+        <h3 className="font-semibold text-ink mb-3 flex items-center gap-2">
           <Settings className="w-4 h-4" /> Account
         </h3>
         <div className="flex items-center gap-3">
@@ -247,15 +247,15 @@ export default function SettingsPage() {
             <img src={user.imageUrl} alt="" className="w-10 h-10 rounded-full" referrerPolicy="no-referrer" />
           )}
           <div>
-            <p className="text-sm font-medium text-[#1d1d1f] dark:text-white">{user?.fullName || "User"}</p>
-            <p className="text-xs text-[#86868b]">{user?.email}</p>
+            <p className="text-sm font-medium text-ink">{user?.fullName || "User"}</p>
+            <p className="text-xs text-ink-44">{user?.email}</p>
           </div>
         </div>
       </div>
 
       {/* Theme */}
       <div className="liquid-glass rounded-2xl p-5">
-        <h3 className="font-semibold text-[#1d1d1f] dark:text-white mb-3 flex items-center gap-2">
+        <h3 className="font-semibold text-ink mb-3 flex items-center gap-2">
           {theme === "dark" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />} Appearance
         </h3>
         <div className="grid grid-cols-3 gap-2">
@@ -263,10 +263,10 @@ export default function SettingsPage() {
             <button
               key={t}
               onClick={() => setTheme(t)}
-              className={`px-3 py-2.5 rounded-xl text-xs font-medium capitalize transition-all ${
+              className={`px-3 py-2.5 rounded-xl text-xs font-medium capitalize transition ${
                 theme === t
-                  ? "bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f]"
-                  : "bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white"
+                  ? "bg-ink text-primary-foreground"
+                  : "bg-surface-sunken text-ink-44 hover:text-ink dark:hover:text-primary-foreground"
               }`}
             >
               {t}
@@ -277,10 +277,10 @@ export default function SettingsPage() {
 
       {/* PIN Lock */}
       <div className="liquid-glass rounded-2xl p-5">
-        <h3 className="font-semibold text-[#1d1d1f] dark:text-white mb-2 flex items-center gap-2">
+        <h3 className="font-semibold text-ink mb-2 flex items-center gap-2">
           <Lock className="w-4 h-4" /> PIN Lock
         </h3>
-        <p className="text-xs text-[#86868b] mb-3">
+        <p className="text-xs text-ink-44 mb-3">
           Add a 4-digit PIN to lock your dashboard. Works offline.
         </p>
         <PinSetup />
@@ -288,7 +288,7 @@ export default function SettingsPage() {
 
       {/* Currency */}
       <div className="liquid-glass rounded-2xl p-5">
-        <h3 className="font-semibold text-[#1d1d1f] dark:text-white mb-3 flex items-center gap-2">
+        <h3 className="font-semibold text-ink mb-3 flex items-center gap-2">
           <Globe className="w-4 h-4" /> Currency
         </h3>
         <CustomSelect
@@ -297,7 +297,7 @@ export default function SettingsPage() {
           options={CURRENCIES.map(c => ({ value: c.code, label: `${c.symbol} ${c.code} - ${c.name}` }))}
         />
         <div className="flex items-center justify-between mt-3">
-          <p className="text-xs text-[#86868b]">
+          <p className="text-xs text-ink-44">
             {lastUpdated
               ? `Rates updated: ${new Date(lastUpdated).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })}`
               : "No rates fetched yet"}
@@ -308,7 +308,7 @@ export default function SettingsPage() {
               try { await refreshRates() } finally { setFetchingRates(false) }
             }}
             disabled={fetchingRates || ratesLoading || !isOnline}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-xs font-medium text-[#6e6e73] dark:text-[#aeaeb2] hover:text-[#1d1d1f] dark:hover:text-white hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface-sunken text-xs font-medium text-ink-64 hover:text-ink dark:hover:text-primary-foreground hover:bg-ink-06 transition disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${fetchingRates ? "animate-spin" : ""}`} />
             {fetchingRates ? "Fetching…" : "Fetch latest rates"}
@@ -318,10 +318,10 @@ export default function SettingsPage() {
 
       {/* Email Notifications */}
       <div className="liquid-glass rounded-2xl p-5">
-        <h3 className="font-semibold text-[#1d1d1f] dark:text-white mb-1 flex items-center gap-2">
+        <h3 className="font-semibold text-ink mb-1 flex items-center gap-2">
           <Mail className="w-4 h-4" /> Email Notifications
         </h3>
-        <p className="text-xs text-[#86868b] mb-4">Choose which emails FinBoom sends you. You can opt back in any time.</p>
+        <p className="text-xs text-ink-44 mb-4">Choose which emails FinBoom sends you. You can opt back in any time.</p>
         <div className="space-y-1">
           {EMAIL_CHANNELS.map((channel) => {
             const enabled = emailPrefs?.[channel.key] ?? true
@@ -329,8 +329,8 @@ export default function SettingsPage() {
             return (
               <div key={channel.key} className="flex items-center justify-between gap-3 py-2.5">
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#1d1d1f] dark:text-white">{channel.title}</p>
-                  <p className="text-xs text-[#86868b]">{channel.description}</p>
+                  <p className="text-sm font-medium text-ink">{channel.title}</p>
+                  <p className="text-xs text-ink-44">{channel.description}</p>
                 </div>
                 <button
                   type="button"
@@ -340,11 +340,11 @@ export default function SettingsPage() {
                   disabled={disabled}
                   onClick={() => toggleEmailPref(channel.key)}
                   className={`relative shrink-0 w-11 h-6 rounded-full transition-colors disabled:opacity-50 ${
-                    enabled ? "bg-[#34c759]" : "bg-[#d1d1d6] dark:bg-[#3a3a3c]"
+                    enabled ? "bg-gain" : "bg-ink-06"
                   }`}
                 >
                   <span
-                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-white shadow-sm transition-transform ${
+                    className={`absolute top-0.5 left-0.5 w-5 h-5 rounded-full bg-surface shadow-sm transition-transform ${
                       enabled ? "translate-x-5" : "translate-x-0"
                     }`}
                   />
@@ -353,27 +353,27 @@ export default function SettingsPage() {
             )
           })}
         </div>
-        {prefsError && <p className="text-xs text-[#ff3b30] mt-2">{prefsError}</p>}
+        {prefsError && <p className="text-xs text-loss mt-2">{prefsError}</p>}
       </div>
 
       {/* Export Data */}
       <div className="liquid-glass rounded-2xl p-5">
-        <h3 className="font-semibold text-[#1d1d1f] dark:text-white mb-3 flex items-center gap-2">
+        <h3 className="font-semibold text-ink mb-3 flex items-center gap-2">
           <Download className="w-4 h-4" /> Export Data
         </h3>
-        <p className="text-xs text-[#86868b] mb-3">Download all your financial data</p>
+        <p className="text-xs text-ink-44 mb-3">Download all your financial data</p>
         <div className="grid grid-cols-2 gap-2">
           <button
             onClick={() => exportData("json")}
             disabled={exporting}
-            className="px-4 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white text-sm font-medium hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all disabled:opacity-50"
+            className="px-4 py-2.5 rounded-xl bg-surface-sunken text-ink text-sm font-medium hover:bg-ink-06 transition disabled:opacity-50"
           >
             Export JSON
           </button>
           <button
             onClick={() => exportData("csv")}
             disabled={exporting}
-            className="px-4 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white text-sm font-medium hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all disabled:opacity-50"
+            className="px-4 py-2.5 rounded-xl bg-surface-sunken text-ink text-sm font-medium hover:bg-ink-06 transition disabled:opacity-50"
           >
             Export CSV
           </button>
@@ -383,7 +383,7 @@ export default function SettingsPage() {
       {/* Sign Out */}
       <button
         onClick={() => signOut()}
-        className="w-full py-3 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white text-sm font-medium hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all flex items-center justify-center gap-2"
+        className="w-full py-3 rounded-xl bg-surface-sunken text-ink text-sm font-medium hover:bg-ink-06 transition flex items-center justify-center gap-2"
       >
         <LogOut className="w-4 h-4" />
         Sign Out
@@ -391,10 +391,10 @@ export default function SettingsPage() {
 
       {/* Danger Zone */}
       <div className="liquid-glass rounded-2xl p-5">
-        <h3 className="font-semibold text-[#1d1d1f] dark:text-white mb-2 flex items-center gap-2">
+        <h3 className="font-semibold text-ink mb-2 flex items-center gap-2">
           <Trash2 className="w-4 h-4" /> Danger Zone
         </h3>
-        <p className="text-xs text-[#86868b] mb-3">
+        <p className="text-xs text-ink-44 mb-3">
           Permanently delete your account and all data. This cannot be undone.
         </p>
         <button

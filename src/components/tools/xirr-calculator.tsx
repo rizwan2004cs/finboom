@@ -62,8 +62,8 @@ export function XirrCalculator() {
                     value={row.kind}
                     onChange={(e) => update(row.id, { kind: e.target.value as Row["kind"] })}
                     className={cn(
-                      "rounded-lg border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.04] px-2 py-2 text-sm outline-none focus:ring-2 focus:ring-accent/40",
-                      row.kind === "invest" ? "text-rose-600 dark:text-rose-400" : "text-emerald-600 dark:text-emerald-400"
+                      "rounded-lg border border-black/10 dark:border-white/15 bg-surface/[0.04] px-2 py-2 text-sm outline-none focus:ring-2 focus:ring-accent/40",
+                      row.kind === "invest" ? "text-loss" : "text-gain"
                     )}
                   >
                     <option value="invest">Invested</option>
@@ -74,10 +74,10 @@ export function XirrCalculator() {
                     aria-label="Cash flow date"
                     value={row.date}
                     onChange={(e) => update(row.id, { date: e.target.value })}
-                    className="rounded-lg border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.04] px-2 py-2 text-sm text-[#1d1d1f] dark:text-white outline-none focus:ring-2 focus:ring-accent/40"
+                    className="rounded-lg border border-black/10 dark:border-white/15 bg-surface/[0.04] px-2 py-2 text-sm text-ink outline-none focus:ring-2 focus:ring-accent/40"
                   />
-                  <div className="flex flex-1 items-center rounded-lg border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.04] focus-within:ring-2 focus-within:ring-accent/40">
-                    <span className="pl-2 text-[#86868b]">₹</span>
+                  <div className="flex flex-1 items-center rounded-lg border border-black/10 dark:border-white/15 bg-surface/[0.04] focus-within:ring-2 focus-within:ring-accent/40">
+                    <span className="pl-2 text-ink-44">₹</span>
                     <input
                       type="number"
                       inputMode="decimal"
@@ -89,14 +89,14 @@ export function XirrCalculator() {
                           amount: Math.min(MAX_MONEY, Math.max(0, Number.parseFloat(e.target.value) || 0)),
                         })
                       }
-                      className="w-full bg-transparent px-1.5 py-2 text-sm text-[#1d1d1f] dark:text-white outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      className="w-full bg-transparent px-1.5 py-2 text-sm text-ink outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => remove(row.id)}
                     aria-label="Remove cash flow"
-                    className="shrink-0 rounded-lg p-2 text-[#86868b] hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-destructive transition-colors"
+                    className="shrink-0 rounded-lg p-2 text-ink-44 hover:bg-black/[0.05] dark:hover:bg-white/[0.08] hover:text-destructive transition-colors"
                   >
                     <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
                   </button>
@@ -116,7 +116,7 @@ export function XirrCalculator() {
         <>
           <Stat
             label="XIRR (annualised return)"
-            value={rate === null ? "—" : formatPct(rate * 100)}
+            value={rate === null ? "," : formatPct(rate * 100)}
             big
             accent
             sub={rate === null ? "Add at least one investment and one received amount" : "True time-weighted return"}

@@ -234,7 +234,7 @@ function debtDimension(
 
   if (outstanding <= 0) {
     score = 100
-    detail = "No outstanding debt — excellent."
+    detail = "No outstanding debt: excellent."
   } else if (totalEmi > 0 && monthlyIncome > 0) {
     // Only score by EMI ratio when EMIs are actually recorded — otherwise
     // outstanding debt with no EMI data scored a perfect 100 ("EMIs are 0%").

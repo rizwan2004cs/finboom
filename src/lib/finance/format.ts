@@ -21,6 +21,6 @@ export function formatINRCompact(value: number): string {
 }
 
 export function formatPct(value: number, fractionDigits = 1): string {
-  if (!Number.isFinite(value)) return "—"
+  if (!Number.isFinite(value)) return ","
   return `${value.toFixed(fractionDigits)}%`
 }

@@ -148,8 +148,8 @@ export default function ProfilesPage() {
       {/* Header */}
       <div className="flex items-center justify-between" data-tour-el="profiles-header">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f]">Profiles</h1>
-          <p className="text-sm text-[#86868b]">Manage family & business profiles</p>
+          <h1 className="text-xl font-bold text-ink">Profiles</h1>
+          <p className="text-sm text-ink-44">Manage family & business profiles</p>
         </div>
         <button
           onClick={() => setShowForm(true)}
@@ -162,42 +162,42 @@ export default function ProfilesPage() {
 
       {/* Consolidated Net Worth */}
       {profiles.length > 0 && (
-        <div className="bg-[#f5f5f7] rounded-2xl p-5 border border-white/40">
-          <p className="text-xs text-[#86868b]">Consolidated Net Worth</p>
-          <p className="text-2xl font-bold text-[#1d1d1f] mt-1">{formatCurrency(totalNetWorth)}</p>
-          <p className="text-xs text-[#86868b] mt-1">Across {profiles.length} profile{profiles.length !== 1 ? "s" : ""}</p>
+        <div className="bg-surface-sunken rounded-2xl p-5 border border-white/40">
+          <p className="text-xs text-ink-44">Consolidated Net Worth</p>
+          <p className="text-2xl font-bold text-ink mt-1">{formatCurrency(totalNetWorth)}</p>
+          <p className="text-xs text-ink-44 mt-1">Across {profiles.length} profile{profiles.length !== 1 ? "s" : ""}</p>
         </div>
       )}
 
       {/* Create Form */}
       {showForm && (
         <form onSubmit={createProfile} className="liquid-glass rounded-2xl p-5 space-y-3">
-          <h3 className="font-semibold text-[#1d1d1f]">Create New Profile</h3>
+          <h3 className="font-semibold text-ink">Create New Profile</h3>
 
           <div>
-            <label className="text-xs text-[#86868b]">Profile Name</label>
+            <label className="text-xs text-ink-44">Profile Name</label>
             <input
               type="text"
               value={form.name}
               onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
               placeholder="e.g. Spouse, Parents, Business"
-              className="mt-1 w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+              className="mt-1 w-full px-4 py-2.5 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
               autoFocus
             />
           </div>
 
           <div>
-            <label className="text-xs text-[#86868b]">Type</label>
+            <label className="text-xs text-ink-44">Type</label>
             <div className="grid grid-cols-3 gap-2 mt-1">
               {(["spouse", "parent", "child", "personal", "business"] as const).map(type => (
                 <button
                   key={type}
                   type="button"
                   onClick={() => setForm(prev => ({ ...prev, type }))}
-                  className={`px-3 py-2 rounded-xl text-xs font-medium capitalize transition-all ${
+                  className={`px-3 py-2 rounded-xl text-xs font-medium capitalize transition ${
                     form.type === type
-                      ? "bg-[#1d1d1f] text-white"
-                      : "bg-[#f5f5f7] text-[#86868b] hover:bg-[#e8e8ed]"
+                      ? "bg-ink text-primary-foreground"
+                      : "bg-surface-sunken text-ink-44 hover:bg-ink-06"
                   }`}
                 >
                   {type}
@@ -216,7 +216,7 @@ export default function ProfilesPage() {
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="px-4 py-2.5 rounded-xl bg-[#f5f5f7] text-[#86868b] text-sm font-medium hover:bg-[#e8e8ed] transition-all"
+              className="px-4 py-2.5 rounded-xl bg-surface-sunken text-ink-44 text-sm font-medium hover:bg-ink-06 transition"
             >
               Cancel
             </button>
@@ -227,11 +227,11 @@ export default function ProfilesPage() {
       {/* Profile Cards */}
       {profiles.length === 0 ? (
         <div className="liquid-glass rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mx-auto mb-3">
-            <User2 className="w-6 h-6 text-[#86868b]" strokeWidth={1.5} />
+          <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
+            <User2 className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
           </div>
-          <p className="font-medium text-[#1d1d1f]">No profiles yet</p>
-          <p className="text-sm text-[#86868b] mt-1">
+          <p className="font-medium text-ink">No profiles yet</p>
+          <p className="text-sm text-ink-44 mt-1">
             Create profiles to track family or business finances separately
           </p>
         </div>
@@ -242,52 +242,52 @@ export default function ProfilesPage() {
             const netWorth = summary.assets - summary.liabilities
             const isActive = profile.id === activeProfile?.id
             const icon = profile.type === "business" ? (
-              <Building2 className="w-5 h-5 text-[#1d1d1f] dark:text-white" strokeWidth={1.5} />
+              <Building2 className="w-5 h-5 text-ink" strokeWidth={1.5} />
             ) : profile.type === "spouse" || profile.type === "parent" || profile.type === "child" ? (
-              <Users className="w-5 h-5 text-[#1d1d1f] dark:text-white" strokeWidth={1.5} />
+              <Users className="w-5 h-5 text-ink" strokeWidth={1.5} />
             ) : (
-              <User2 className="w-5 h-5 text-[#1d1d1f] dark:text-white" strokeWidth={1.5} />
+              <User2 className="w-5 h-5 text-ink" strokeWidth={1.5} />
             )
 
             return (
               <div
                 key={profile.id}
-                className={`liquid-glass rounded-2xl p-5 transition-all cursor-pointer ${isActive ? "ring-2 ring-[#34c759]" : ""}`}
+                className={`liquid-glass rounded-2xl p-5 transition cursor-pointer ${isActive ? "ring-2 ring-gain" : ""}`}
                 onClick={() => switchProfile(profile.id)}
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/50 dark:bg-white/[0.08] backdrop-blur-sm flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-xl bg-surface/[0.08] flex items-center justify-center">
                     {icon}
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <p className="font-semibold text-[#1d1d1f] dark:text-white">{profile.name}</p>
-                      {isActive && <CheckCircle className="w-4 h-4 text-[#34c759]" />}
+                      <p className="font-semibold text-ink">{profile.name}</p>
+                      {isActive && <CheckCircle className="w-4 h-4 text-gain" />}
                     </div>
-                    <p className="text-xs text-[#86868b] capitalize">{profile.type}{isActive ? " · Active" : ""}</p>
+                    <p className="text-xs text-ink-44 capitalize">{profile.type}{isActive ? " · Active" : ""}</p>
                   </div>
                   {!isActive && (
                     <button
                       onClick={(e) => { e.stopPropagation(); deleteProfile(profile.id) }}
-                      className="p-2 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all"
+                      className="p-2 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition"
                     >
-                      <Trash2 className="w-4 h-4 text-[#86868b]" />
+                      <Trash2 className="w-4 h-4 text-ink-44" />
                     </button>
                   )}
                 </div>
 
                 <div className="grid grid-cols-3 gap-2 mt-4">
-                  <div className="bg-[#f5f5f7] rounded-xl p-2.5 text-center">
-                    <p className="text-[10px] text-[#86868b]">Assets</p>
-                    <p className="text-sm font-semibold text-[#1d1d1f]">{formatCurrency(summary.assets)}</p>
+                  <div className="bg-surface-sunken rounded-xl p-2.5 text-center">
+                    <p className="text-[10px] text-ink-44">Assets</p>
+                    <p className="text-sm font-semibold text-ink">{formatCurrency(summary.assets)}</p>
                   </div>
-                  <div className="bg-[#f5f5f7] rounded-xl p-2.5 text-center">
-                    <p className="text-[10px] text-[#86868b]">Liabilities</p>
-                    <p className="text-sm font-semibold text-[#6e6e73]">{formatCurrency(summary.liabilities)}</p>
+                  <div className="bg-surface-sunken rounded-xl p-2.5 text-center">
+                    <p className="text-[10px] text-ink-44">Liabilities</p>
+                    <p className="text-sm font-semibold text-ink-64">{formatCurrency(summary.liabilities)}</p>
                   </div>
-                  <div className="bg-[#f5f5f7] rounded-xl p-2.5 text-center">
-                    <p className="text-[10px] text-[#86868b]">Net Worth</p>
-                    <p className={`text-sm font-semibold ${netWorth >= 0 ? "text-[#1d1d1f]" : "text-[#6e6e73]"}`}>
+                  <div className="bg-surface-sunken rounded-xl p-2.5 text-center">
+                    <p className="text-[10px] text-ink-44">Net Worth</p>
+                    <p className={`text-sm font-semibold ${netWorth >= 0 ? "text-ink" : "text-ink-64"}`}>
                       {formatCurrency(netWorth)}
                     </p>
                   </div>

@@ -63,7 +63,7 @@ export default async function Image() {
               style={{
                 fontSize: 100,
                 fontWeight: 700,
-                color: "#1d1d1f",
+                color: "#1E2A36",
                 letterSpacing: "-3px",
                 fontFamily: "'Playfair Display', serif",
               }}
@@ -103,7 +103,7 @@ export default async function Image() {
               fontWeight: 700,
               letterSpacing: "-0.02em",
               marginBottom: 20,
-              color: "#1d1d1f",
+              color: "#1E2A36",
               fontFamily: "'Playfair Display', serif",
             }}
           >
@@ -112,7 +112,7 @@ export default async function Image() {
           <div
             style={{
               fontSize: 28,
-              color: "#6e6e73",
+              color: "#5A6570",
               maxWidth: 800,
               lineHeight: 1.5,
               fontWeight: 400,

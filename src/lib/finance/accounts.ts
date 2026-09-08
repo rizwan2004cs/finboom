@@ -179,12 +179,12 @@ export function spendGuardError(
   if (isCreditCard(account)) {
     const available = cardAvailable(account, balance)
     if (available !== null && spend > available) {
-      return `${account.name} has only ${fmt(available)} credit left of its ${fmt(Number(account.credit_limit))} limit — this would exceed it. Pick another account or "Not tracked".`
+      return `${account.name} has only ${fmt(available)} credit left of its ${fmt(Number(account.credit_limit))} limit: this would exceed it. Pick another account or "Not tracked".`
     }
     return null
   }
   if (balance < spend) {
-    return `${account.name} has only ${fmt(balance)} — this would overdraw it. Pick another account or "Not tracked".`
+    return `${account.name} has only ${fmt(balance)}: this would overdraw it. Pick another account or "Not tracked".`
   }
   return null
 }

@@ -25,7 +25,7 @@ describe("parseAmount", () => {
   })
 
   it("returns 0 for blank/placeholder/garbage tokens", () => {
-    for (const v of ["", "-", "—", "NA", "n/a", "nil", "abc"]) {
+    for (const v of ["", "-", ",", "NA", "n/a", "nil", "abc"]) {
       expect(parseAmount(v)).toBe(0)
     }
   })

@@ -37,7 +37,7 @@ export function PwaInstallBanner() {
   if (isInstalled) return null
 
   return (
-    <section className="py-20 bg-gradient-to-b from-[#1d1d1f] to-[#000]">
+    <section className="py-20 bg-ink">
       <div className="max-w-[980px] mx-auto px-6 text-center">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/10 mb-6">
           <Smartphone className="w-4 h-4 text-white/70" />
@@ -56,7 +56,7 @@ export function PwaInstallBanner() {
             { icon: Wifi, title: "Works Offline", desc: "Access your data even without internet" },
             { icon: Download, title: "Zero Storage", desc: "No download from app store required" },
           ].map((item) => (
-            <div key={item.title} className="bg-white/5 backdrop-blur-sm rounded-2xl p-5 border border-white/10">
+            <div key={item.title} className="bg-white/5 rounded-2xl p-5 border border-white/10">
               <item.icon className="w-6 h-6 text-white/80 mx-auto mb-3" strokeWidth={1.5} />
               <h3 className="text-[14px] font-semibold text-white mb-1">{item.title}</h3>
               <p className="text-[12px] text-white/50">{item.desc}</p>
@@ -67,7 +67,7 @@ export function PwaInstallBanner() {
         {deferredPrompt && (
           <button
             onClick={handleInstall}
-            className="px-7 py-3 rounded-full bg-white !text-black text-[17px] font-semibold hover:bg-white/90 transition-all shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+            className="px-7 py-3 rounded-full bg-surface !text-black text-[17px] font-semibold hover:bg-white/90 transition shadow-[0_0_20px_rgba(255,255,255,0.2)]"
           >
             Install FinBoom
           </button>

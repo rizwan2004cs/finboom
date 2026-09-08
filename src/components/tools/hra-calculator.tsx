@@ -46,7 +46,7 @@ export function HraCalculator() {
           <Stat label="HRA exempt from tax" value={formatINR(result.exempt)} big accent />
           <Stat label="Taxable HRA" value={formatINR(result.taxable)} />
           <div className="rounded-xl border border-black/[0.06] dark:border-white/[0.08] p-4 space-y-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-[#86868b] dark:text-[#98989d]">
+            <p className="text-xs font-medium uppercase tracking-wide text-ink-44">
               Exemption is the least of
             </p>
             <Row label="Actual HRA received" value={result.components.actualHra} winner={result.exempt === result.components.actualHra} />
@@ -65,8 +65,8 @@ export function HraCalculator() {
 function Row({ label, value, winner }: { label: string; value: number; winner: boolean }) {
   return (
     <div className="flex items-center justify-between gap-3 text-sm">
-      <span className="text-[#6e6e73] dark:text-[#98989d]">{label}</span>
-      <span className={winner ? "font-semibold text-accent tabular-nums" : "tabular-nums text-[#1d1d1f] dark:text-white"}>
+      <span className="text-ink-64">{label}</span>
+      <span className={winner ? "font-semibold text-accent tabular-nums" : "tabular-nums text-ink"}>
         {formatINR(value)}
       </span>
     </div>

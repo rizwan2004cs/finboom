@@ -2,6 +2,182 @@
 
 @variant dark (&:where(.dark, .dark *));
 
+/* Emil: hover transforms must not fire on touch, where a tap leaves the
+   element stuck in its hover state. Use `fine:` on any hover transform. */
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+
+/* ============================================================
+   FinBoom — The Ledger Instrument
+   Flat paper · one slate ink · mono numerals · hairline rules.
+   See DESIGN.md. Nothing floats, nothing glows, nothing frosts.
+   ============================================================ */
+
+:root {
+  /* Ground */
+  --paper: #fbfcfd;
+  --surface: #ffffff;
+  --surface-sunken: #f4f6f8;
+
+  /* The one ink, as an RGB triplet so every grey is an alpha of it */
+  --ink-rgb: 30, 42, 54;
+  --ink: rgb(var(--ink-rgb));
+  /* Tier names, not literal alphas. The alpha needed to clear WCAG AA is
+     not the same in both themes, so each theme carries its own ramp and the
+     names denote a role: -64 secondary text, -44 the tertiary text floor,
+     -26 non-text (disabled, icon rest), -12 hairline, -06 wash.
+     Light, measured on #FFFFFF: -64 = 7.2:1, -44 = 5.2:1. */
+  --ink-64: rgba(var(--ink-rgb), 0.78);
+  --ink-44: rgba(var(--ink-rgb), 0.68);
+  --ink-26: rgba(var(--ink-rgb), 0.40);
+  --ink-12: rgba(var(--ink-rgb), 0.14);
+  --ink-06: rgba(var(--ink-rgb), 0.05);
+
+  /* Exactly one accent: saffron / burnt terracotta */
+  --accent: #b8560f;
+  --accent-hover: #9a4709;
+  --accent-fg: #ffffff;
+  --accent-wash: rgba(184, 86, 15, 0.09);
+
+  /* Semantic — signed quantities only, never decorative */
+  --gain: #1e7a4d;
+  --loss: #b3243b;
+  --gain-wash: rgba(30, 122, 77, 0.1);
+  --loss-wash: rgba(179, 36, 59, 0.1);
+
+  /* Mapped names kept so existing components resolve */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-sunken);
+  --secondary-foreground: var(--ink-64);
+  --muted: var(--ink-06);
+  --muted-foreground: var(--ink-44);
+  --destructive: var(--loss);
+  --border: var(--ink-12);
+
+  /* One radius scale */
+  --radius: 10px;
+  --radius-control: 8px;
+
+  /* Motion — Emil Kowalski's curves */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 120ms;
+  --dur-fast: 160ms;
+  --dur-base: 200ms;
+  --dur-slow: 260ms;
+
+  /* The only permitted shadow: true overlays, ink-tinted, never black */
+  --shadow-overlay: 0 8px 28px rgba(var(--ink-rgb), 0.14), 0 1px 3px rgba(var(--ink-rgb), 0.08);
+}
+
+.dark {
+  --paper: #0c0e11;
+  --surface: #14171b;
+  --surface-sunken: #1a1e23;
+
+  --ink-rgb: 232, 237, 242;
+
+  /* Dark, measured on --surface #14171B: -64 = 8.8:1, -44 = 5.5:1. */
+  --ink-64: rgba(var(--ink-rgb), 0.74);
+  --ink-44: rgba(var(--ink-rgb), 0.56);
+  --ink-26: rgba(var(--ink-rgb), 0.36);
+  --ink-12: rgba(var(--ink-rgb), 0.18);
+  --ink-06: rgba(var(--ink-rgb), 0.10);
+
+  --accent: #e0873c;
+  --accent-hover: #eb9c58;
+  --accent-fg: #1a1005;
+  --accent-wash: rgba(224, 135, 60, 0.13);
+
+  --gain: #3dbe81;
+  --loss: #f2637e;
+  --gain-wash: rgba(61, 190, 129, 0.13);
+  --loss-wash: rgba(242, 99, 126, 0.13);
+
+  --primary-foreground: #0c0e11;
+
+  --shadow-overlay: 0 8px 28px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-accent-wash: var(--accent-wash);
+  --color-destructive: var(--destructive);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+
+  --color-ink: var(--ink);
+  --color-ink-64: var(--ink-64);
+  --color-ink-44: var(--ink-44);
+  --color-ink-26: var(--ink-26);
+  --color-ink-12: var(--ink-12);
+  --color-ink-06: var(--ink-06);
+  --color-gain: var(--gain);
+  --color-loss: var(--loss);
+  --color-gain-wash: var(--gain-wash);
+  --color-loss-wash: var(--loss-wash);
+
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+
+  /* Radius lock. Retuning the scale here snaps every existing
+     rounded-* utility in the codebase onto the new system. */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 10px;
+  --radius-3xl: 12px;
+
+  /* No elevation system: the ambient card shadows are neutralised
+     so existing shadow-lg / shadow-xl call sites go flat. */
+  --shadow-sm: 0 0 0 0 transparent;
+  --shadow-md: 0 0 0 0 transparent;
+  --shadow-lg: 0 0 0 0 transparent;
+  --shadow-xl: 0 0 0 0 transparent;
+  --shadow-2xl: 0 0 0 0 transparent;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Every numeral in the product is mono and tabular. */
+.tnum,
+.font-mono,
+input[type="number"],
+[data-numeral] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
 /* Hide number input spinners globally */
 input[type="number"]::-webkit-inner-spin-button,
 input[type="number"]::-webkit-outer-spin-button {
@@ -13,124 +189,39 @@ input[type="number"] {
   appearance: textfield;
 }
 
-/* ============================================================
-   iOS 26 Liquid Glass + Huashu-Design Typography System
-   Fonts: Inter (sans) · Source Serif 4 (serif) · JetBrains Mono (mono)
-   ============================================================ */
-
-:root {
-  --background: #f5f5f7;
-  --foreground: #1d1d1f;
-  --card: rgba(255, 255, 255, 0.6);
-  --card-foreground: #1d1d1f;
-  --primary: #1d1d1f;
-  --primary-foreground: #ffffff;
-  --secondary: rgba(245, 245, 247, 0.8);
-  --secondary-foreground: #6e6e73;
-  --accent: #1d1d1f;
-  --accent-foreground: #ffffff;
-  --destructive: #ff3b30;
-  --muted: rgba(245, 245, 247, 0.6);
-  --muted-foreground: #86868b;
-  --border: rgba(255, 255, 255, 0.4);
-  --radius: 1.25rem;
-
-  /* Liquid Glass tokens */
-  --glass-bg: rgba(255, 255, 255, 0.55);
-  --glass-border: rgba(255, 255, 255, 0.8);
-  --glass-blur: 24px;
-  --glass-saturate: 180%;
-  --glass-shadow: 0 2px 16px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  --glass-highlight: rgba(255, 255, 255, 0.9);
-  --glass-inner-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7);
-  --glass-refraction: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.3) 100%);
+/* Mono caps label: column heads, stat captions */
+.label-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-44);
 }
 
-.dark {
-  --background: #000000;
-  --foreground: #f5f5f7;
-  --card: rgba(30, 30, 32, 0.6);
-  --card-foreground: #f5f5f7;
-  --primary: #f5f5f7;
-  --primary-foreground: #000000;
-  --secondary: rgba(44, 44, 46, 0.5);
-  --secondary-foreground: rgba(255, 255, 255, 0.58);
-  --accent: #f5f5f7;
-  --accent-foreground: #000000;
-  --destructive: #ff453a;
-  --muted: rgba(44, 44, 46, 0.4);
-  --muted-foreground: rgba(255, 255, 255, 0.40);
-  --border: rgba(255, 255, 255, 0.12);
-
-  --glass-bg: rgba(38, 38, 40, 0.75);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --glass-shadow: 0 2px 16px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2);
-  --glass-highlight: rgba(255, 255, 255, 0.1);
-  --glass-inner-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.08);
-  --glass-refraction: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 50%, rgba(255, 255, 255, 0.05) 100%);
+/* Focus is always visible */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-border: var(--border);
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
-  --font-mono: var(--font-mono);
-}
-
-* {
-  -webkit-tap-highlight-color: transparent;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), "Inter", -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.dark body {
-  background: #000000;
-}
-
-/* Huashu-Design: subtle film grain overlay */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.018;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  mix-blend-mode: overlay;
-  z-index: 9999;
+::selection {
+  background: var(--accent-wash);
+  color: var(--ink);
 }
 
 /* Minimal scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.12);
+  background: var(--ink-26);
   border-radius: 3px;
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
 }
 
 /* Safe area for mobile */
@@ -141,507 +232,453 @@ body::after {
   padding-top: env(safe-area-inset-top, 0px);
 }
 
-/* Hide scrollbar but keep scroll */
+/* Hides the scrollbar track while keeping the area scrollable by wheel,
+   touch and keyboard. Covers Firefox, legacy Edge, and the Chromium
+   overlay scrollbars that Windows draws by default. */
 .no-scrollbar {
-  -ms-overflow-style: none;
   scrollbar-width: none;
+  -ms-overflow-style: none;
 }
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+.no-scrollbar::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar-thumb,
+.no-scrollbar::-webkit-scrollbar-track {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+  background: transparent !important;
 }
 
-/* Tour spotlight — single morphing cutout (the dim scrim is a huge box-shadow) */
+/* ============================================================
+   SURFACE
+   `.liquid-glass` is retained as the card class name so the
+   existing call sites keep working, but it is now a flat,
+   hairline-ruled surface. No blur, no glow, no lift.
+   ============================================================ */
+/* These class names are combined with Tailwind positioning and radius
+   utilities at call sites, and this file is emitted after Tailwind's
+   utilities. At equal specificity source order wins, so anything declared
+   here silently beats the utility. Declare the minimum each one needs and
+   never `position` — the sidebar is `lg:fixed .glass-elevated`, and adding
+   position here dropped it out of fixed positioning and into normal flow. */
+.liquid-glass,
+.card-3d {
+  background: var(--surface);
+  border: 1px solid var(--ink-12);
+  border-radius: var(--radius);
+  box-shadow: none;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+/* App chrome (sidebar, bottom nav): a ground and one edge, nothing more.
+   No radius, so the call site's own rounding always applies. */
+.glass-elevated {
+  background: var(--surface);
+  box-shadow: none;
+}
+
+/* Nested surfaces sit on the sunken ground rather than stacking borders */
+.liquid-glass .liquid-glass {
+  background: var(--surface-sunken);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a.liquid-glass:hover,
+  button.liquid-glass:hover,
+  .liquid-glass[role="button"]:hover {
+    border-color: var(--ink-26);
+  }
+}
+
+/* Ruled row: the preferred grouping on dense data screens */
+.ruled-list > * + * {
+  border-top: 1px solid var(--ink-12);
+}
+.ruled-row {
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .ruled-row:hover {
+    background: var(--ink-06);
+  }
+}
+
+/* ============================================================
+   CONTROLS
+   ============================================================ */
+.liquid-glass-btn,
+.liquid-glass-btn-primary,
+.liquid-glass-btn-destructive {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+/* Secondary / default */
+.liquid-glass-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink-12);
+}
+
+/* Primary: solid ink */
+.liquid-glass-btn-primary {
+  background: var(--ink);
+  color: var(--primary-foreground);
+  border: 1px solid var(--ink);
+}
+
+/* Destructive */
+.liquid-glass-btn-destructive {
+  background: transparent;
+  color: var(--loss);
+  border: 1px solid var(--loss);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-glass-btn:hover {
+    background: var(--ink-06);
+    border-color: var(--ink-26);
+  }
+  .liquid-glass-btn-primary:hover {
+    background: var(--ink-64);
+    border-color: transparent;
+  }
+  .liquid-glass-btn-destructive:hover {
+    background: var(--loss);
+    color: #fff;
+  }
+}
+
+/* Every pressable answers the press */
+.liquid-glass-btn:active,
+.liquid-glass-btn-primary:active,
+.liquid-glass-btn-destructive:active {
+  transform: scale(0.97);
+}
+
+.liquid-glass-btn:disabled,
+.liquid-glass-btn-primary:disabled,
+.liquid-glass-btn-destructive:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ============================================================
+   INPUTS — label above, never placeholder-as-label
+   ============================================================ */
+.glass-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--ink-12);
+  border-radius: var(--radius-control);
+  font-size: 15px;
+  transition: border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.glass-input::placeholder {
+  color: var(--ink-44);
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-wash);
+}
+
+.glass-input:disabled {
+  background: var(--ink-06);
+  color: var(--ink-44);
+  cursor: not-allowed;
+}
+
+.glass-input[aria-invalid="true"] {
+  border-color: var(--loss);
+}
+
+/* ============================================================
+   OVERLAYS — the only place a shadow is allowed
+   ============================================================ */
+.overlay-panel {
+  background: var(--surface);
+  border: 1px solid var(--ink-12);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-overlay);
+}
+
+/* Popovers scale from their trigger; modals stay centered */
+.popover-pop,
+.tooltip-pop {
+  transform-origin: var(--transform-origin, center);
+  transition: opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.popover-pop[data-closed],
+.tooltip-pop[data-closed] {
+  opacity: 0;
+  transform: scale(0.97);
+}
+/* Once one tooltip is open, neighbours open instantly */
+.tooltip-pop[data-instant] {
+  transition-duration: 0ms;
+}
+
+/* ============================================================
+   UTILITIES
+   ============================================================ */
+.transition-ios {
+  transition: transform var(--dur-base) var(--ease-out),
+    opacity var(--dur-base) var(--ease-out),
+    background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Retired atmosphere. Kept as a no-op so existing call sites
+   render flat instead of breaking. Do not use in new code. */
+.mesh-bg {
+  background-image: none;
+}
+
+.text-secondary {
+  color: var(--ink-64);
+}
+
+/* Signed quantities */
+.val-gain {
+  color: var(--gain);
+}
+.val-loss {
+  color: var(--loss);
+}
+
+/* ============================================================
+   FEATURE TOUR
+   ============================================================ */
 .tour-spot {
-  outline: 2px solid rgba(255, 255, 255, 0.55);
+  outline: 2px solid var(--accent);
   outline-offset: 0;
 }
-/* Pulsing ring drawn on top of the scrim, GPU-friendly */
 .tour-spot-anim::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45);
-  animation: tour-ping 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  box-shadow: 0 0 0 0 rgba(184, 86, 15, 0.4);
+  animation: tour-ping 2.2s var(--ease-out) infinite;
 }
 @keyframes tour-ping {
-  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
-  70%, 100% { box-shadow: 0 0 0 14px rgba(99, 102, 241, 0); }
+  0% {
+    box-shadow: 0 0 0 0 rgba(184, 86, 15, 0.4);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgba(184, 86, 15, 0);
+  }
 }
 
-/* Ensure scrollIntoView clears the sticky top bar */
 [data-tour-el] {
   scroll-margin-top: 80px;
 }
 
+/* ============================================================
+   MOTION
+   Enter from scale(0.97), never scale(0). Nothing over 300ms.
+   ============================================================ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.animate-fade-in {
+  animation: fadeIn var(--dur-base) var(--ease-out) both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
+.animate-shake {
+  animation: shake 0.4s var(--ease-in-out);
+}
+
+/* Skeletons match the final shape and breathe. No shimmer sweep. */
+@keyframes skeleton-breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+.skeleton {
+  background: var(--ink-06);
+  border-radius: var(--radius-control);
+  animation: skeleton-breathe 1.6s var(--ease-in-out) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   .tour-spot-anim::after {
     animation: none;
   }
 }
 
 /* ============================================================
-   LIQUID GLASS CARD
-   Based on einui GlassCard: translucent, real-time blur,
-   specular highlight (before), inner glow (after), deep shadow
+   LEGACY CALL-SITE BRIDGE
+   The old palette is hard-coded across ~200 files. These map
+   those literals onto the ink ramp in BOTH themes, so no screen
+   is left on the retired colours while they are migrated out.
+   Remove a rule here once its call sites are converted.
    ============================================================ */
-.liquid-glass {
-  position: relative;
-  background: var(--glass-bg);
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius);
-  box-shadow:
-    var(--glass-inner-shadow),
-    var(--glass-shadow),
-    0 0 0 1px rgba(0, 0, 0, 0.03);
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  transform: perspective(1200px) translateZ(0);
-  /* Keep composited children (e.g. a hover-scaled card image) clipped by the
-     rounded corners — without this the radius drops for a frame when the
-     browser promotes/demotes the child to its own layer. */
-  isolation: isolate;
-}
+.text-\[\#1d1d1f\] { color: var(--ink) !important; }
+.text-\[\#6e6e73\] { color: var(--ink-64) !important; }
+.text-\[\#86868b\] { color: var(--ink-44) !important; }
 
-/* Ensure card content renders above glass pseudo-elements */
-.liquid-glass > * {
-  position: relative;
-  z-index: 1;
-}
+.bg-white\/80,
+.bg-white\/70,
+.bg-white\/60,
+.bg-white\/50,
+.bg-white\/45,
+.bg-white\/40 { background: var(--surface) !important; }
 
-/* Specular highlight - top refraction layer */
-.liquid-glass::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--glass-refraction);
-  pointer-events: none;
-  z-index: 0;
-}
+.border-white\/55,
+.border-white\/40,
+.border-white\/30,
+.border-white\/20 { border-color: var(--ink-12) !important; }
 
-/* Inner edge glow */
-.liquid-glass::after {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  border-radius: calc(var(--radius) - 1px);
-  box-shadow: inset 0 0.5px 0 var(--glass-highlight);
-  pointer-events: none;
-  z-index: 0;
-}
+.bg-\[\#f5f5f7\] { background: var(--surface-sunken) !important; }
+.bg-\[\#e8e8ed\] { background: var(--ink-06) !important; }
 
-/* Hover: lift + intensify shadow. No translateZ zoom — with the perspective
-   it magnified the card, and tall expanded cards (account ledgers) visually
-   overlapped their neighbours. */
-.liquid-glass:hover {
-  transform: perspective(1200px) translateZ(0) translateY(-2px);
-  box-shadow:
-    var(--glass-inner-shadow),
-    0 8px 32px rgba(0, 0, 0, 0.1),
-    0 2px 8px rgba(0, 0, 0, 0.06);
-}
+.hover\:bg-\[\#f5f5f7\]:hover,
+.hover\:bg-\[\#e8e8ed\]:hover,
+.hover\:bg-white\/60:hover,
+.hover\:bg-white\/50:hover { background: var(--ink-06) !important; }
+.hover\:bg-\[\#2d2d2f\]:hover { background: var(--ink-64) !important; }
 
-.dark .liquid-glass:hover {
-  box-shadow:
-    var(--glass-inner-shadow),
-    0 8px 32px rgba(0, 0, 0, 0.5),
-    0 2px 8px rgba(0, 0, 0, 0.3);
-}
+.placeholder\:text-\[\#86868b\]::placeholder { color: var(--ink-44) !important; }
+.focus\:ring-\[\#1d1d1f\]\/10:focus { --tw-ring-color: var(--accent-wash) !important; }
+
+/* Ambient card shadows are not part of this system */
+.shadow-lg,
+.shadow-xl,
+.hover\:shadow-xl:hover { box-shadow: none !important; }
 
 /* ============================================================
-   LIQUID GLASS BUTTON
-   Based on einui GlassButton: translucent, scale on hover,
-   press down on active, specular highlight
+   CLERK
    ============================================================ */
-.liquid-glass-btn {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  background: var(--glass-bg);
-  backdrop-filter: blur(20px) saturate(var(--glass-saturate));
-  -webkit-backdrop-filter: blur(20px) saturate(var(--glass-saturate));
-  border: 1px solid var(--glass-border);
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: var(--foreground);
-  cursor: pointer;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.5),
-    0 4px 16px rgba(0, 0, 0, 0.08);
-  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  transform: translateZ(0);
-}
-
-.liquid-glass-btn::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 60%);
-  pointer-events: none;
-}
-
-.liquid-glass-btn:hover {
-  transform: scale(1.04) translateY(-1px);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.6),
-    0 8px 24px rgba(0, 0, 0, 0.12);
-  background: rgba(255, 255, 255, 0.55);
-}
-
-.liquid-glass-btn:active {
-  transform: scale(0.97);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.06),
-    0 2px 8px rgba(0, 0, 0, 0.06);
-}
-
-.dark .liquid-glass-btn {
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.06),
-    0 4px 16px rgba(0, 0, 0, 0.4);
-}
-
-.dark .liquid-glass-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.1),
-    0 8px 24px rgba(0, 0, 0, 0.5);
-}
-
-/* Primary button - solid with glass highlight */
-.liquid-glass-btn-primary {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  background: var(--primary);
-  border: none;
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--primary-foreground);
-  cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    0 4px 16px rgba(0, 0, 0, 0.15);
-  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  transform: translateZ(0);
-}
-
-.liquid-glass-btn-primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, transparent 50%);
-  pointer-events: none;
-}
-
-.liquid-glass-btn-primary:hover {
-  transform: scale(1.04) translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
-.liquid-glass-btn-primary:active {
-  transform: scale(0.97);
-}
-
-/* Destructive button - solid red for irreversible actions */
-.liquid-glass-btn-destructive {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1.25rem;
-  background: #ff3b30;
-  border: none;
-  border-radius: 0.75rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #fff;
-  cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 4px 16px rgba(255, 59, 48, 0.28);
-  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  transform: translateZ(0);
-}
-
-.liquid-glass-btn-destructive:hover {
-  background: #e0352b;
-  transform: scale(1.04) translateY(-1px);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 8px 24px rgba(255, 59, 48, 0.36);
-}
-
-.liquid-glass-btn-destructive:active {
-  transform: scale(0.97);
-}
-
-.dark .liquid-glass-btn-destructive {
-  background: #ff453a;
-}
-
-.dark .liquid-glass-btn-destructive:hover {
-  background: #ff5a50;
-}
-
-/* Tooltip fade-in (used by the shared <Tooltip /> component) */
-@keyframes tooltip-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.tooltip-pop {
-  animation: tooltip-fade 0.12s ease-out;
-}
-
-/* ============================================================
-   ELEVATED GLASS - Navigation / Sidebar / Modals
-   Stronger blur, more opaque for readability
-   ============================================================ */
-.glass-elevated {
-  background: rgba(243, 242, 245, 0.95);
-  backdrop-filter: blur(60px) saturate(200%);
-  -webkit-backdrop-filter: blur(60px) saturate(200%);
-  border: none;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
-}
-
-.dark .glass-elevated {
-  background: rgba(19, 19, 21, 0.95);
-  backdrop-filter: blur(60px) saturate(200%);
-  -webkit-backdrop-filter: blur(60px) saturate(200%);
-  border: none;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
-}
-
-/* ============================================================
-   GLASS INPUT
-   ============================================================ */
-.glass-input {
-  background: rgba(255, 255, 255, 0.5);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 0.75rem;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
-}
-
-.glass-input:focus {
-  background: rgba(255, 255, 255, 0.7);
-  border-color: rgba(0, 0, 0, 0.1);
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.04),
-    0 0 0 3px rgba(29, 29, 31, 0.08);
-}
-
-.dark .glass-input {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-.dark .glass-input:focus {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.2),
-    0 0 0 3px rgba(245, 245, 247, 0.06);
-}
-
-/* ============================================================
-   UTILITY CLASSES
-   ============================================================ */
-
-/* Smooth transitions */
-.transition-ios {
-  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-/* Bottom nav safe area */
-.bottom-nav {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-}
-
-/* Mesh gradient background - more colorful so glass translucency shows */
-.mesh-bg {
-  background-image:
-    radial-gradient(at 10% 10%, rgba(0, 113, 227, 0.08) 0px, transparent 50%),
-    radial-gradient(at 90% 20%, rgba(147, 51, 234, 0.06) 0px, transparent 45%),
-    radial-gradient(at 80% 80%, rgba(52, 199, 89, 0.07) 0px, transparent 50%),
-    radial-gradient(at 40% 90%, rgba(255, 149, 0, 0.05) 0px, transparent 45%),
-    radial-gradient(at 50% 50%, rgba(88, 86, 214, 0.04) 0px, transparent 60%);
-}
-
-.dark .mesh-bg {
-  background-image:
-    radial-gradient(at 10% 10%, rgba(10, 132, 255, 0.1) 0px, transparent 50%),
-    radial-gradient(at 90% 20%, rgba(147, 51, 234, 0.07) 0px, transparent 45%),
-    radial-gradient(at 80% 80%, rgba(48, 209, 88, 0.06) 0px, transparent 50%),
-    radial-gradient(at 40% 90%, rgba(255, 159, 10, 0.05) 0px, transparent 45%),
-    radial-gradient(at 50% 50%, rgba(94, 92, 230, 0.06) 0px, transparent 60%);
-}
-
-/* Legacy card-3d (fallback, same as liquid-glass hover) */
-.card-3d {
-  transform: perspective(1200px) translateZ(0);
-  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
-}
-.card-3d:hover {
-  transform: perspective(1200px) translateZ(10px) translateY(-2px);
-}
-
-/* ============================================================
-   TEXT VISIBILITY
-   #86868b and #6e6e73 are Apple's secondary text colors -
-   too light on translucent glass backgrounds, darken them.
-   ============================================================ */
-.text-\[\#86868b\] { color: #48484a !important; }
-.text-\[\#6e6e73\] { color: #3a3a3c !important; }
-.dark .text-\[\#86868b\], .dark .text-\[\#6e6e73\] { color: #aeaeb2 !important; }
-
-/* Secondary text utility - use instead of hardcoded grays */
-.text-secondary {
-  color: #48484a;
-}
-.dark .text-secondary {
-  color: #aeaeb2;
-}
-
-/* ============================================================
-   SKELETON LOADING (Boneyard style)
-   PWA Install Popup animations
-   ============================================================ */
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.95); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.4s ease-out both;
-}
-@keyframes slideUp {
-  from { opacity: 0; transform: translate(-50%, 100%); }
-  to { opacity: 1; transform: translate(-50%, 0); }
-}
-
-/* ============================================================
-   Shimmering skeleton with gradient animation
-   ============================================================ */
-@keyframes skeleton-shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20% { transform: translateX(-6px); }
-  40% { transform: translateX(6px); }
-  60% { transform: translateX(-4px); }
-  80% { transform: translateX(4px); }
-}
-.animate-shake { animation: shake 0.4s ease-in-out; }
-.skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.06) 25%,
-    rgba(0, 0, 0, 0.10) 37%,
-    rgba(0, 0, 0, 0.06) 63%
-  );
-  background-size: 200% 100%;
-  animation: skeleton-shimmer 1.5s ease-in-out infinite;
-  border-radius: 0.75rem;
-}
-.dark .skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.04) 25%,
-    rgba(255, 255, 255, 0.08) 37%,
-    rgba(255, 255, 255, 0.04) 63%
-  );
-  background-size: 200% 100%;
-}
-
-/* ============================================================
-   DARK MODE OVERRIDES
-   For inline Tailwind classes that use hardcoded colors
-   ============================================================ */
-.dark .bg-white\/60 { background: rgba(38, 38, 40, 0.75) !important; }
-.dark .bg-white\/50 { background: rgba(38, 38, 40, 0.65) !important; }
-.dark .bg-white\/45 { background: rgba(38, 38, 40, 0.6) !important; }
-.dark .bg-white\/40 { background: rgba(38, 38, 40, 0.55) !important; }
-.dark .bg-white\/70 { background: rgba(42, 42, 44, 0.8) !important; }
-.dark .bg-white\/80 { background: rgba(42, 42, 44, 0.88) !important; }
-.dark .border-white\/40 { border-color: rgba(255, 255, 255, 0.12) !important; }
-.dark .border-white\/55 { border-color: rgba(255, 255, 255, 0.12) !important; }
-.dark .border-white\/30 { border-color: rgba(255, 255, 255, 0.08) !important; }
-.dark .border-white\/20 { border-color: rgba(255, 255, 255, 0.06) !important; }
-.dark .text-\[\#1d1d1f\] { color: #f5f5f7 !important; }
-.dark .text-\[\#6e6e73\] { color: #c7c7cc !important; }
-.dark .text-\[\#86868b\] { color: #aeaeb2 !important; }
-.dark .bg-\[\#1d1d1f\] { background: #f5f5f7 !important; color: #0a0a0a !important; }
-.dark .bg-\[\#f5f5f7\] { background: rgba(255, 255, 255, 0.06) !important; }
-.dark .bg-\[\#1d1d1f\]\/\[0\.08\] { background: rgba(245, 245, 247, 0.1) !important; }
-.dark .hover\:bg-\[\#f5f5f7\]:hover { background: rgba(255, 255, 255, 0.08) !important; }
-.dark .hover\:bg-white\/60:hover { background: rgba(255, 255, 255, 0.12) !important; }
-.dark .hover\:bg-white\/50:hover { background: rgba(255, 255, 255, 0.1) !important; }
-.dark .shadow-lg { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4) !important; }
-.dark .shadow-black\/\[0\.03\] { --tw-shadow-color: rgba(0, 0, 0, 0.3) !important; }
-.dark .hover\:shadow-xl:hover { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5) !important; }
-.dark .placeholder\:text-\[\#86868b\]::placeholder { color: #636366 !important; }
-.dark .focus\:ring-\[\#1d1d1f\]\/10:focus { --tw-ring-color: rgba(245, 245, 247, 0.12) !important; }
-.dark .bg-\[\#e8e8ed\] { background: rgba(255, 255, 255, 0.08) !important; }
-.dark .hover\:bg-\[\#e8e8ed\]:hover { background: rgba(255, 255, 255, 0.1) !important; }
-.dark .hover\:bg-\[\#2d2d2f\]:hover { background: rgba(220, 220, 225, 0.9) !important; }
-
-/* Hide Clerk built-in footer (toggle link + branding) — we use our own */
 .cl-footer { display: none !important; }
-/* Hide Clerk "Use phone" alternative method toggle */
 .cl-alternativeMethods { display: none !important; }
 [data-localization-key*="use_phone"],
 [data-localization-key*="usePhone"] { display: none !important; }
 
-/* ============================================================
-   CLERK GLASS CARD — frosted card for login/signup
-   ============================================================ */
 .clerk-glass-card {
-  background: rgba(255, 255, 255, 0.55) !important;
-  backdrop-filter: blur(40px) saturate(1.8) !important;
-  -webkit-backdrop-filter: blur(40px) saturate(1.8) !important;
-  border: 1px solid rgba(255, 255, 255, 0.5) !important;
-  box-shadow:
-    0 8px 40px rgba(0, 0, 0, 0.08),
-    0 1px 3px rgba(0, 0, 0, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+  background: var(--surface) !important;
+  border: 1px solid var(--ink-12) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: none !important;
 }
-
-.dark .clerk-glass-card {
-  background: rgba(30, 30, 32, 0.6) !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  box-shadow:
-    0 8px 40px rgba(0, 0, 0, 0.4),
-    0 1px 3px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
-}
-
-/* Hide Clerk's own header since we have our own logo above */
 .clerk-glass-card .cl-header { display: none !important; }
-
-/* Clean up internal Clerk padding */
 .clerk-glass-card .cl-main { padding: 1.5rem !important; }
+
+/* The feature tour owns the screen while it runs; nothing floats over it. */
+body:has([data-tour-active]) [data-hide-during-tour] {
+  display: none !important;
+}
+
+/* Reading progress, driven by the scroll position with no JavaScript.
+   The base transform is scaleX(0), so where scroll-driven animation is
+   unsupported the bar is simply invisible rather than stuck at full width. */
+.read-progress {
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    animation: read-progress-grow linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100%;
+  }
+}
+@keyframes read-progress-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .read-progress { animation: none; }
+}
+
+/* Long-form prose rhythm.
+   `text-wrap: pretty` evens the right rag and prevents a one-word last line;
+   inline code keeps the line box from growing, so leading stays regular. */
+.prose-p {
+  text-wrap: pretty;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.prose-code {
+  line-height: inherit;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

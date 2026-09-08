@@ -132,15 +132,15 @@ export default function HealthPage() {
   )
 
   function getScoreBg(score: number) {
-    if (score >= 80) return "bg-[#1d1d1f]"
-    if (score >= 50) return "bg-[#6e6e73]"
-    return "bg-[#86868b]"
+    if (score >= 80) return "bg-gain"
+    if (score >= 45) return "bg-accent"
+    return "bg-loss"
   }
 
   function getScoreIcon(score: number) {
-    if (score >= 80) return <CheckCircle className="w-5 h-5 text-[#1d1d1f]" />
-    if (score >= 50) return <AlertTriangle className="w-5 h-5 text-[#6e6e73]" />
-    return <AlertTriangle className="w-5 h-5 text-[#86868b]" />
+    if (score >= 80) return <CheckCircle className="w-5 h-5 text-ink" />
+    if (score >= 50) return <AlertTriangle className="w-5 h-5 text-ink-64" />
+    return <AlertTriangle className="w-5 h-5 text-ink-44" />
   }
 
   if (loading || !user || !activeProfile) {
@@ -171,35 +171,40 @@ export default function HealthPage() {
     <div className="space-y-4" data-tour-page="health">
       {/* Header */}
       <div data-tour-el="health-header">
-        <h1 className="text-xl font-bold text-[#1d1d1f]">Financial Health Check</h1>
-        <p className="text-sm text-[#86868b]">Are you financially protected?</p>
+        <h1 className="text-xl font-bold text-ink">Financial Health Check</h1>
+        <p className="text-sm text-ink-44">Are you financially protected?</p>
       </div>
 
       {/* Wealth Check Score */}
       <div className="liquid-glass rounded-2xl p-6">
         <div className="flex items-center gap-5">
-          <div className="relative w-24 h-24 shrink-0">
-            <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#f5f5f7" strokeWidth="8" />
+          {/* The instrument. A hairline track, one ramped arc, and the score
+              set in mono so it reads as a measured value, not a headline. */}
+          <div className="relative w-28 h-28 shrink-0">
+            <svg className="w-28 h-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="var(--ink-12)" strokeWidth="5" />
               <circle
-                cx="50" cy="50" r="40" fill="none"
-                stroke={scoreHex(wealthCheck.score)}
-                strokeWidth="8"
-                strokeDasharray={`${wealthCheck.score * 2.51} 251`}
+                cx="50" cy="50" r="42" fill="none"
+                stroke={scoreVar(wealthCheck.score)}
+                strokeWidth="5"
+                strokeDasharray={`${(wealthCheck.score / 100) * 263.9} 263.9`}
                 strokeLinecap="round"
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold" style={{ color: scoreHex(wealthCheck.score) }}>
+              <span
+                className="font-mono tnum text-[30px] leading-none tracking-tight"
+                style={{ color: scoreVar(wealthCheck.score) }}
+              >
                 {wealthCheck.score}
               </span>
-              <span className="text-[10px] text-[#86868b] -mt-0.5">/ 100</span>
+              <span className="font-mono tnum text-[10px] text-ink-44 mt-1">/ 100</span>
             </div>
           </div>
           <div className="min-w-0">
-            <p className="text-[11px] uppercase tracking-wide text-[#86868b] font-semibold">Wealth Check</p>
-            <p className="text-xl font-bold text-[#1d1d1f] dark:text-white">{wealthCheck.grade}</p>
-            <p className="text-xs text-[#86868b] mt-0.5">Allocation, protection, tax, debt, savings &amp; goals</p>
+            <p className="label-mono">Wealth Check</p>
+            <p className="text-[24px] font-semibold tracking-tight text-ink mt-1">{wealthCheck.grade}</p>
+            <p className="text-xs text-ink-44 mt-0.5">Allocation, protection, tax, debt, savings &amp; goals</p>
           </div>
         </div>
 
@@ -215,12 +220,12 @@ export default function HealthPage() {
         {/* Term Insurance */}
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <Shield className="w-5 h-5 text-[#1d1d1f]" strokeWidth={1.5} />
+            <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center">
+              <Shield className="w-5 h-5 text-ink" strokeWidth={1.5} />
             </div>
             <div className="flex-1">
-              <p className="font-semibold text-[#1d1d1f]">Term Insurance</p>
-              <p className="text-xs text-[#86868b]">Recommended: 10x annual income</p>
+              <p className="font-semibold text-ink">Term Insurance</p>
+              <p className="text-xs text-ink-44">Recommended: 10x annual income</p>
             </div>
             {getScoreIcon(termScore)}
           </div>
@@ -231,30 +236,30 @@ export default function HealthPage() {
                 type="checkbox"
                 checked={health.has_term_insurance}
                 onChange={(e) => setHealth(prev => ({ ...prev, has_term_insurance: e.target.checked }))}
-                className="w-5 h-5 rounded-lg border-black/[0.08] text-[#1d1d1f] focus:ring-[#1d1d1f]/10"
+                className="w-5 h-5 rounded-lg border-black/[0.08] text-ink focus:ring-accent/30"
               />
-              <span className="text-sm text-[#1d1d1f]">I have term insurance</span>
+              <span className="text-sm text-ink">I have term insurance</span>
             </label>
 
             {health.has_term_insurance && (
               <div>
-                <label className="text-xs text-[#86868b]">Cover Amount ({currencySymbol})</label>
+                <label className="text-xs text-ink-44">Cover Amount ({currencySymbol})</label>
                 <input
                   type="number"
                   value={displayAmount(health.term_insurance_cover)}
                   onChange={(e) => setHealth(prev => ({ ...prev, term_insurance_cover: toINR(Number(e.target.value), currency) }))}
                   placeholder="e.g. 10000000"
-                  className="mt-1 w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+                  className="mt-1 w-full px-4 py-2.5 rounded-xl bg-ink-06 border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
                 />
                 {idealTermCover > 0 && (
-                  <p className="text-xs text-[#86868b] mt-1">
+                  <p className="text-xs text-ink-44 mt-1">
                     Ideal: {formatCompact(idealTermCover)} (10x your estimated income)
                   </p>
                 )}
               </div>
             )}
 
-            <div className="h-2 bg-[#f5f5f7] rounded-full overflow-hidden">
+            <div className="h-2 bg-ink-06 rounded-full overflow-hidden">
               <div className={`h-full rounded-full ${getScoreBg(termScore)}`} style={{ width: `${termScore}%` }} />
             </div>
           </div>
@@ -263,12 +268,12 @@ export default function HealthPage() {
         {/* Health Insurance */}
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <Heart className="w-5 h-5 text-[#1d1d1f]" strokeWidth={1.5} />
+            <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center">
+              <Heart className="w-5 h-5 text-ink" strokeWidth={1.5} />
             </div>
             <div className="flex-1">
-              <p className="font-semibold text-[#1d1d1f]">Health Insurance</p>
-              <p className="text-xs text-[#86868b]">Min {formatCompact(500000)} or 50% of annual income</p>
+              <p className="font-semibold text-ink">Health Insurance</p>
+              <p className="text-xs text-ink-44">Min {formatCompact(500000)} or 50% of annual income</p>
             </div>
             {getScoreIcon(healthScore)}
           </div>
@@ -279,25 +284,25 @@ export default function HealthPage() {
                 type="checkbox"
                 checked={health.has_health_insurance}
                 onChange={(e) => setHealth(prev => ({ ...prev, has_health_insurance: e.target.checked }))}
-                className="w-5 h-5 rounded-lg border-black/[0.08] text-[#1d1d1f] focus:ring-[#1d1d1f]/10"
+                className="w-5 h-5 rounded-lg border-black/[0.08] text-ink focus:ring-accent/30"
               />
-              <span className="text-sm text-[#1d1d1f]">I have health insurance</span>
+              <span className="text-sm text-ink">I have health insurance</span>
             </label>
 
             {health.has_health_insurance && (
               <div>
-                <label className="text-xs text-[#86868b]">Cover Amount ({currencySymbol})</label>
+                <label className="text-xs text-ink-44">Cover Amount ({currencySymbol})</label>
                 <input
                   type="number"
                   value={displayAmount(health.health_insurance_cover)}
                   onChange={(e) => setHealth(prev => ({ ...prev, health_insurance_cover: toINR(Number(e.target.value), currency) }))}
                   placeholder="e.g. 500000"
-                  className="mt-1 w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+                  className="mt-1 w-full px-4 py-2.5 rounded-xl bg-ink-06 border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
                 />
               </div>
             )}
 
-            <div className="h-2 bg-[#f5f5f7] rounded-full overflow-hidden">
+            <div className="h-2 bg-ink-06 rounded-full overflow-hidden">
               <div className={`h-full rounded-full ${getScoreBg(healthScore)}`} style={{ width: `${healthScore}%` }} />
             </div>
           </div>
@@ -306,12 +311,12 @@ export default function HealthPage() {
         {/* Emergency Fund */}
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <AlertTriangle className="w-5 h-5 text-[#1d1d1f]" strokeWidth={1.5} />
+            <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center">
+              <AlertTriangle className="w-5 h-5 text-ink" strokeWidth={1.5} />
             </div>
             <div className="flex-1">
-              <p className="font-semibold text-[#1d1d1f]">Emergency Fund</p>
-              <p className="text-xs text-[#86868b]">Recommended: 6 months of expenses</p>
+              <p className="font-semibold text-ink">Emergency Fund</p>
+              <p className="text-xs text-ink-44">Recommended: 6 months of expenses</p>
             </div>
             {getScoreIcon(emergencyScore)}
           </div>
@@ -319,17 +324,17 @@ export default function HealthPage() {
           <div className="space-y-3">
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs text-[#86868b]">Monthly Expenses ({currencySymbol})</label>
+                <label className="text-xs text-ink-44">Monthly Expenses ({currencySymbol})</label>
                 <input
                   type="number"
                   value={displayAmount(health.monthly_expenses)}
                   onChange={(e) => setHealth(prev => ({ ...prev, monthly_expenses: toINR(Number(e.target.value), currency) }))}
                   placeholder="e.g. 50000"
-                  className="mt-1 w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+                  className="mt-1 w-full px-4 py-2.5 rounded-xl bg-ink-06 border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
                 />
               </div>
               <div>
-                <label className="text-xs text-[#86868b]">
+                <label className="text-xs text-ink-44">
                   {fundDerived ? "Months Saved (from Cash & Bank)" : "Months Saved"}
                 </label>
                 <input
@@ -342,25 +347,25 @@ export default function HealthPage() {
                     setHealth(prev => ({ ...prev, emergency_fund_months: Number(e.target.value) }))
                   }}
                   placeholder="e.g. 3"
-                  className={`mt-1 w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 ${fundDerived ? "opacity-70 cursor-default" : ""}`}
+                  className={`mt-1 w-full px-4 py-2.5 rounded-xl bg-ink-06 border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 ${fundDerived ? "opacity-70 cursor-default" : ""}`}
                 />
               </div>
             </div>
 
             {fundDerived ? (
-              <p className="text-xs text-[#86868b] flex items-center gap-1">
+              <p className="text-xs text-ink-44 flex items-center gap-1">
                 <Info className="w-3 h-3" />
                 Cash &amp; bank {formatCompact(fund.cashAndBank)} ÷ {formatCompact(fund.monthlyExpense)}/month
-                {!health.monthly_expenses && " (6-month average)"} — you need {formatCompact(fund.monthlyExpense * EMERGENCY_FUND_TARGET_MONTHS)} for {EMERGENCY_FUND_TARGET_MONTHS} months
+                {!health.monthly_expenses && " (6-month average)"}: you need {formatCompact(fund.monthlyExpense * EMERGENCY_FUND_TARGET_MONTHS)} for {EMERGENCY_FUND_TARGET_MONTHS} months
               </p>
             ) : health.monthly_expenses > 0 && (
-              <p className="text-xs text-[#86868b] flex items-center gap-1">
+              <p className="text-xs text-ink-44 flex items-center gap-1">
                 <Info className="w-3 h-3" />
                 You need {formatCompact(health.monthly_expenses * EMERGENCY_FUND_TARGET_MONTHS)} for {EMERGENCY_FUND_TARGET_MONTHS} months
               </p>
             )}
 
-            <div className="h-2 bg-[#f5f5f7] rounded-full overflow-hidden">
+            <div className="h-2 bg-ink-06 rounded-full overflow-hidden">
               <div className={`h-full rounded-full ${getScoreBg(emergencyScore)}`} style={{ width: `${emergencyScore}%` }} />
             </div>
           </div>
@@ -379,12 +384,12 @@ export default function HealthPage() {
       {/* Wealth Check actions */}
       {wealthCheckActions.length > 0 && (
         <div className="liquid-glass rounded-2xl p-5">
-          <h3 className="font-semibold text-[#1d1d1f] dark:text-white mb-3">Top actions to raise your score</h3>
+          <h3 className="font-semibold text-ink mb-3">Top actions to raise your score</h3>
           <ul className="space-y-2.5">
             {wealthCheckActions.map((a) => (
-              <li key={a.key} className="flex items-start gap-2 text-sm text-[#6e6e73] dark:text-[#98989d]">
-                <span className="text-[#86868b] mt-0.5">•</span>
-                <span><span className="font-medium text-[#1d1d1f] dark:text-white">{a.label}:</span> {a.action}</span>
+              <li key={a.key} className="flex items-start gap-2 text-sm text-ink-64">
+                <span className="text-ink-44 mt-0.5">•</span>
+                <span><span className="font-medium text-ink">{a.label}:</span> {a.action}</span>
               </li>
             ))}
           </ul>
@@ -393,37 +398,37 @@ export default function HealthPage() {
 
       {/* Recommendations */}
       <div className="liquid-glass rounded-2xl p-5">
-        <h3 className="font-semibold text-[#1d1d1f] mb-3 flex items-center gap-2">
+        <h3 className="font-semibold text-ink mb-3 flex items-center gap-2">
           Recommendations
         </h3>
         <ul className="space-y-2.5">
           {!health.has_term_insurance && (
-            <li className="flex items-start gap-2 text-sm text-[#6e6e73]">
-              <span className="text-[#86868b] mt-0.5">•</span>
+            <li className="flex items-start gap-2 text-sm text-ink-64">
+              <span className="text-ink-44 mt-0.5">•</span>
               Get term insurance immediately. Cover should be at least 10x your annual income.
             </li>
           )}
           {health.has_term_insurance && termScore < 80 && (
-            <li className="flex items-start gap-2 text-sm text-[#6e6e73]">
-              <span className="text-[#86868b] mt-0.5">•</span>
+            <li className="flex items-start gap-2 text-sm text-ink-64">
+              <span className="text-ink-44 mt-0.5">•</span>
               Consider increasing your term cover to at least {formatCompact(idealTermCover)}.
             </li>
           )}
           {!health.has_health_insurance && (
-            <li className="flex items-start gap-2 text-sm text-[#6e6e73]">
-              <span className="text-[#86868b] mt-0.5">•</span>
+            <li className="flex items-start gap-2 text-sm text-ink-64">
+              <span className="text-ink-44 mt-0.5">•</span>
               Get health insurance with at least {formatCompact(500000)} cover. Medical costs are rising rapidly.
             </li>
           )}
           {emergencyDim?.action && (
-            <li className="flex items-start gap-2 text-sm text-[#6e6e73]">
-              <span className="text-[#86868b] mt-0.5">•</span>
+            <li className="flex items-start gap-2 text-sm text-ink-64">
+              <span className="text-ink-44 mt-0.5">•</span>
               {emergencyDim.action}
             </li>
           )}
           {overallScore >= 80 && (
-            <li className="flex items-start gap-2 text-sm text-[#6e6e73]">
-              <span className="text-[#1d1d1f] mt-0.5">•</span>
+            <li className="flex items-start gap-2 text-sm text-ink-64">
+              <span className="text-ink mt-0.5">•</span>
               You&apos;re doing great! Consider reviewing your coverage annually.
             </li>
           )}
@@ -433,35 +438,37 @@ export default function HealthPage() {
   )
 }
 
-function scoreHex(score: number): string {
-  if (score >= 80) return "#10b981"
-  if (score >= 45) return "#f59e0b"
-  return "#f43f5e"
+// DESIGN.md §2 status ramp. Reads the live CSS custom properties so the
+// gauge tracks the theme instead of pinning a light-mode hex.
+function scoreVar(score: number): string {
+  if (score >= 80) return "var(--gain)"
+  if (score >= 45) return "var(--accent)"
+  return "var(--loss)"
 }
 
 const STATUS_BAR: Record<WealthDimension["status"], string> = {
-  strong: "bg-emerald-500",
-  fair: "bg-amber-500",
-  weak: "bg-rose-500",
+  strong: "bg-gain",
+  fair: "bg-accent",
+  weak: "bg-loss",
 }
 
 const STATUS_TEXT: Record<WealthDimension["status"], string> = {
-  strong: "text-emerald-600 dark:text-emerald-400",
-  fair: "text-amber-600 dark:text-amber-400",
-  weak: "text-rose-600 dark:text-rose-400",
+  strong: "text-gain",
+  fair: "text-accent",
+  weak: "text-loss",
 }
 
 function WealthDimensionRow({ dim }: Readonly<{ dim: WealthDimension }>) {
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <span className="text-sm font-medium text-[#1d1d1f] dark:text-white">{dim.label}</span>
-        <span className={`text-xs font-semibold tabular-nums ${STATUS_TEXT[dim.status]}`}>{dim.score}</span>
+        <span className="text-sm font-medium text-ink">{dim.label}</span>
+        <span className={`font-mono tnum text-[13px] ${STATUS_TEXT[dim.status]}`}>{dim.score}</span>
       </div>
-      <div className="mt-1.5 h-1.5 bg-[#f5f5f7] dark:bg-white/[0.08] rounded-full overflow-hidden">
+      <div className="mt-1.5 h-1.5 bg-ink-06 rounded-full overflow-hidden">
         <div className={`h-full rounded-full ${STATUS_BAR[dim.status]}`} style={{ width: `${dim.score}%` }} />
       </div>
-      <p className="mt-1 text-xs text-[#86868b]">{dim.detail}</p>
+      <p className="mt-1 text-xs text-ink-44">{dim.detail}</p>
     </div>
   )
 }

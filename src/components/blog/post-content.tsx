@@ -1,4 +1,5 @@
 import { sanityClient, urlFor } from "@/lib/sanity"
+import { headingSlug, nodeText } from "@/lib/blog/slug"
 import { PortableText } from "@portabletext/react"
 import Image from "next/image"
 import MermaidDiagram from "@/components/mermaid-diagram"
@@ -79,7 +80,7 @@ export const portableTextComponents = {
       const src = urlFor(value).width(1200).url()
       return (
         <ZoomableImage src={src} alt={value.alt || ""}>
-          <div className="my-8 rounded-xl overflow-hidden">
+          <div className="my-10 -mx-4 sm:mx-0 sm:-mx-8 rounded-xl overflow-hidden border border-ink-12">
             <Image
               src={src}
               alt={value.alt || ""}
@@ -101,13 +102,13 @@ export const portableTextComponents = {
       const items = value.items ?? []
       if (items.length === 0) return null
       return (
-        <aside className="my-8 rounded-2xl border border-accent/20 bg-accent/[0.05] p-5 md:p-6">
-          <p className="text-xs font-semibold uppercase tracking-wider text-accent mb-3">
+        <aside className="my-10 rounded-xl border border-ink-12 bg-surface-sunken p-5 md:p-6">
+          <p className="label-mono !text-accent mb-3">
             Key takeaways
           </p>
           <ul className="space-y-2.5">
             {items.map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-[#1d1d1f] dark:text-white">
+              <li key={item} className="flex items-start gap-2.5 text-[15px] leading-relaxed text-ink">
                 <svg className="w-5 h-5 mt-0.5 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -124,9 +125,9 @@ export const portableTextComponents = {
           {value.rows.filter(r => r.isHeader).length > 0 && (
             <thead>
               {value.rows.filter(r => r.isHeader).map((row, ri) => (
-                <tr key={ri} className="bg-[#f5f5f7] dark:bg-[#1c1c1e]">
+                <tr key={ri} className="bg-surface-sunken">
                   {row.cells.map((cell, ci) => (
-                    <th key={ci} className="px-4 py-2.5 text-left font-semibold text-[#1d1d1f] dark:text-white border-b border-black/[0.08] dark:border-white/[0.08]">
+                    <th key={ci} className="px-4 py-2.5 text-left font-semibold text-ink border-b border-black/[0.08] dark:border-white/[0.08]">
                       {cell.text}
                     </th>
                   ))}
@@ -138,7 +139,7 @@ export const portableTextComponents = {
             {value.rows.filter(r => !r.isHeader).map((row, ri) => (
               <tr key={ri} className="border-b last:border-b-0 border-black/[0.06] dark:border-white/[0.06]">
                 {row.cells.map((cell, ci) => (
-                  <td key={ci} className="px-4 py-2.5 text-[#1d1d1f]/80 dark:text-[#f5f5f7]/80">
+                  <td key={ci} className="px-4 py-2.5 text-ink-64">
                     {cell.text}
                   </td>
                 ))}
@@ -151,23 +152,31 @@ export const portableTextComponents = {
   },
   block: {
     h2: ({ children }: { children?: React.ReactNode }) => (
-      <h2 className="text-2xl font-bold mt-10 mb-4 text-[#1d1d1f] dark:text-white font-serif">
+      <h2
+        id={headingSlug(nodeText(children))}
+        className="font-sans text-[26px] font-semibold tracking-tight text-ink mt-14 mb-4 pt-6 border-t border-ink-12 scroll-mt-24"
+      >
         {children}
       </h2>
     ),
     h3: ({ children }: { children?: React.ReactNode }) => (
-      <h3 className="text-xl font-semibold mt-8 mb-3 text-[#1d1d1f] dark:text-white">
+      <h3
+        id={headingSlug(nodeText(children))}
+        className="font-sans text-[19px] font-semibold tracking-tight text-ink mt-9 mb-2.5 scroll-mt-24"
+      >
         {children}
       </h3>
     ),
     normal: ({ children }: { children?: React.ReactNode }) => (
-      <p className="mb-4 text-[#1d1d1f]/80 dark:text-[#f5f5f7]/80 leading-relaxed">
+      <p className="mb-4 text-ink-64 leading-relaxed">
         {children}
       </p>
     ),
     blockquote: ({ children }: { children?: React.ReactNode }) => (
-      <blockquote className="border-l-3 border-accent pl-4 my-6 text-[#6e6e73] dark:text-[#98989d] italic">
-        {children}
+      <blockquote className="my-10 border-y border-ink-12 py-6">
+        <p className="font-sans text-[22px] leading-snug tracking-tight text-ink max-w-[46ch]">
+          {children}
+        </p>
       </blockquote>
     ),
   },
@@ -189,19 +198,19 @@ export const portableTextComponents = {
       </a>
     ),
     code: ({ children }: { children?: React.ReactNode }) => (
-      <code className="px-1.5 py-0.5 rounded bg-[#f5f5f7] dark:bg-[#1c1c1e] font-mono text-sm">
+      <code className="prose-code font-mono text-[0.85em] tracking-tight text-ink bg-ink-06 rounded-[3px] px-[0.28em] py-0">
         {children}
       </code>
     ),
   },
   list: {
     bullet: ({ children }: { children?: React.ReactNode }) => (
-      <ul className="pl-0 mb-4 space-y-2 text-[#1d1d1f]/80 dark:text-[#f5f5f7]/80 list-none">
+      <ul className="pl-0 mb-4 space-y-2 text-ink-64 list-none">
         {children}
       </ul>
     ),
     number: ({ children }: { children?: React.ReactNode }) => (
-      <ol className="list-decimal pl-6 mb-4 space-y-1 text-[#1d1d1f]/80 dark:text-[#f5f5f7]/80">
+      <ol className="list-decimal pl-6 mb-4 space-y-1 text-ink-64">
         {children}
       </ol>
     ),
@@ -227,7 +236,9 @@ export const portableTextComponents = {
 
 export function PostBody({ body }: { body: Array<Record<string, unknown>> }) {
   return (
-    <div className="mt-10 prose-lg">
+    // DESIGN.md §3: Source Serif 4 is the reading face, and this is the
+    // only surface in the product allowed to use it. Measure caps at 68ch.
+    <div className="mt-10 prose-lg font-serif text-[17px] leading-[1.7] [&_p]:max-w-[68ch] [&_li]:max-w-[68ch]">
       {/* @ts-expect-error - PortableText component typing is complex */}
       <PortableText value={body} components={portableTextComponents} />
     </div>

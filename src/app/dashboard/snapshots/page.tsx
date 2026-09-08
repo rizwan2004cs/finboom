@@ -14,6 +14,7 @@ import { snapshotNetWorthComparableTo } from "@/lib/finance/net-worth-baseline"
 import { ASSET_CLASSES } from "@/lib/constants"
 import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts"
 import { useAppDialog } from "@/components/app-dialog"
+import { CHART_SERIES } from "@/lib/chart-palette"
 import { useCurrency } from "@/hooks/use-currency"
 import { subMonths, subYears, todayLocalISO } from "@/lib/utils"
 import {
@@ -24,7 +25,7 @@ import {
 type TimeRange = "1M" | "6M" | "1Y" | "3Y" | "5Y" | "All"
 type ChartSeries = "net_worth" | "assets" | "liabilities" | string
 
-const CHART_COLORS = ["#1d1d1f", "#0071e3", "#34c759", "#ff9500", "#af52de", "#ff2d55", "#5856d6"]
+const CHART_COLORS = CHART_SERIES
 
 // total_assets = investments + cash & bank (see lib/finance/net-worth.ts), but
 // cash & bank lives under a meta key the asset-class loops skip. Surface it as
@@ -259,8 +260,8 @@ export default function SnapshotsPage() {
       {/* Header */}
       <div className="flex items-center justify-between" data-tour-el="snapshots-header">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f]">Net Worth Snapshots</h1>
-          <p className="text-sm text-[#86868b]">Track your wealth over time</p>
+          <h1 className="text-xl font-bold text-ink">Net Worth Snapshots</h1>
+          <p className="text-sm text-ink-44">Track your wealth over time</p>
         </div>
         <button
           onClick={takeSnapshot}
@@ -277,16 +278,16 @@ export default function SnapshotsPage() {
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex flex-col gap-3 mb-4">
             <div className="flex items-center justify-between gap-2">
-              <h3 className="font-semibold text-[#1d1d1f]">{activeChartLabel} over time</h3>
+              <h3 className="font-semibold text-ink">{activeChartLabel} over time</h3>
               <div className="flex gap-1 flex-shrink-0">
                 {(["1M", "6M", "1Y", "3Y", "5Y", "All"] as TimeRange[]).map(range => (
                   <button
                     key={range}
                     onClick={() => setTimeRange(range)}
-                    className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
+                    className={`px-2.5 py-1 rounded-lg text-xs font-medium transition ${
                       timeRange === range
-                        ? "bg-[#1d1d1f] text-white"
-                        : "text-[#86868b] hover:bg-[#f5f5f7]"
+                        ? "bg-ink text-primary-foreground"
+                        : "text-ink-44 hover:bg-surface-sunken"
                     }`}
                   >
                     {range}
@@ -299,10 +300,10 @@ export default function SnapshotsPage() {
                 <button
                   key={opt.id}
                   onClick={() => setChartSeries(opt.id)}
-                  className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+                  className={`px-2.5 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition ${
                     effectiveSeries === opt.id
-                      ? "bg-[#f5f5f7] text-[#1d1d1f] ring-1 ring-black/[0.06]"
-                      : "text-[#86868b] hover:bg-[#f5f5f7]"
+                      ? "bg-surface-sunken text-ink ring-1 ring-black/[0.06]"
+                      : "text-ink-44 hover:bg-surface-sunken"
                   }`}
                 >
                   {opt.label}
@@ -363,11 +364,11 @@ export default function SnapshotsPage() {
       {/* Snapshot List */}
       {snapshots.length === 0 ? (
         <div className="liquid-glass rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mx-auto mb-3">
-            <Camera className="w-6 h-6 text-[#86868b]" strokeWidth={1.5} />
+          <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
+            <Camera className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
           </div>
-          <p className="font-medium text-[#1d1d1f]">No snapshots yet</p>
-          <p className="text-sm text-[#86868b] mt-1">
+          <p className="font-medium text-ink">No snapshots yet</p>
+          <p className="text-sm text-ink-44 mt-1">
             Take a snapshot to freeze your current financial state
           </p>
           <button
@@ -407,7 +408,7 @@ export default function SnapshotsPage() {
               <div key={snapshot.id} className="liquid-glass rounded-2xl p-5">
                 <div className="flex items-start justify-between mb-3">
                   <div>
-                    <p className="text-xs text-[#86868b]">
+                    <p className="text-xs text-ink-44">
                       {new Date(snapshot.snapshot_date).toLocaleDateString("en-IN", {
                         weekday: "short",
                         day: "numeric",
@@ -415,18 +416,18 @@ export default function SnapshotsPage() {
                         year: "numeric",
                       })}
                     </p>
-                    <p className="text-xl font-bold text-[#1d1d1f] mt-1">
+                    <p className="text-xl font-bold text-ink mt-1">
                       {formatCurrency(Number(snapshot.net_worth))}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
                     {change !== 0 && prev && (
                       <div className={`flex items-center gap-0.5 px-2 py-1 rounded-lg text-xs font-medium ${
-                        change >= 0 ? "bg-[#f5f5f7] text-[#1d1d1f]" : "bg-[#f5f5f7] text-[#6e6e73]"
+                        change >= 0 ? "bg-surface-sunken text-ink" : "bg-surface-sunken text-ink-64"
                       }`}>
                         {change >= 0 ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
                         {/* A zero/negative baseline makes a percentage
-                            meaningless — show the absolute change instead
+                            meaningless: show the absolute change instead
                             of a bogus "0.0%". */}
                         {Number(prev.net_worth) > 0
                           ? `${Math.abs(changePercent).toFixed(1)}%`
@@ -435,33 +436,33 @@ export default function SnapshotsPage() {
                     )}
                     <button
                       onClick={() => deleteSnapshot(snapshot.id)}
-                      className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                      className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >
-                      <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                      <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3 mb-3">
-                  <div className="bg-[#f5f5f7] rounded-xl p-2.5">
-                    <p className="text-[10px] text-[#86868b]">Assets</p>
-                    <p className="text-sm font-semibold text-[#1d1d1f]">{formatCurrency(Number(snapshot.total_assets))}</p>
+                  <div className="bg-surface-sunken rounded-xl p-2.5">
+                    <p className="text-[10px] text-ink-44">Assets</p>
+                    <p className="text-sm font-semibold text-ink">{formatCurrency(Number(snapshot.total_assets))}</p>
                     {usesCurrentFormula && cashAndBank !== 0 && (
-                      <p className="text-[10px] text-[#86868b] mt-0.5">
+                      <p className="text-[10px] text-ink-44 mt-0.5">
                         {formatCurrency(investments)} investments · {formatCurrency(cashAndBank)} cash &amp; bank
                       </p>
                     )}
                   </div>
-                  <div className="bg-[#f5f5f7] rounded-xl p-2.5">
-                    <p className="text-[10px] text-[#86868b]">Liabilities</p>
-                    <p className="text-sm font-semibold text-[#6e6e73]">{formatCurrency(Number(snapshot.total_liabilities))}</p>
+                  <div className="bg-surface-sunken rounded-xl p-2.5">
+                    <p className="text-[10px] text-ink-44">Liabilities</p>
+                    <p className="text-sm font-semibold text-ink-64">{formatCurrency(Number(snapshot.total_liabilities))}</p>
                   </div>
                 </div>
 
                 {splitEntries.length > 0 && (
                   <div className="space-y-2">
-                    <p className="text-[10px] text-[#86868b] font-medium uppercase tracking-wide">Asset split</p>
-                    <div className="flex h-2 rounded-full overflow-hidden bg-[#f5f5f7]">
+                    <p className="text-[10px] text-ink-44 font-medium uppercase tracking-wide">Asset split</p>
+                    <div className="flex h-2 rounded-full overflow-hidden bg-surface-sunken">
                       {splitEntries.map(([classId, value], i) => (
                         <div
                           key={classId}
@@ -476,7 +477,7 @@ export default function SnapshotsPage() {
                     </div>
                     <div className="flex gap-2 flex-wrap">
                       {splitEntries.map(([classId, value], i) => (
-                        <span key={classId} className="text-[11px] px-2 py-0.5 bg-[#f5f5f7] rounded-lg text-[#6e6e73] inline-flex items-center gap-1.5">
+                        <span key={classId} className="text-[11px] px-2 py-0.5 bg-surface-sunken rounded-lg text-ink-64 inline-flex items-center gap-1.5">
                           <span
                             className="w-1.5 h-1.5 rounded-full flex-shrink-0"
                             style={{ backgroundColor: CHART_COLORS[i % CHART_COLORS.length] }}

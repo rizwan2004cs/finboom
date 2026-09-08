@@ -3,7 +3,7 @@
 import { useUser } from "@/hooks/use-auth"
 import { useProfile } from "@/hooks/use-profile"
 import { useOfflineQuery } from "@/hooks/use-offline-query"
-import { TrendingUp, Wallet, CreditCard, Target, ArrowUpRight, Plus, Receipt, Camera, Download, HandCoins, Clock, Repeat, Banknote, Landmark } from "lucide-react"
+import { TrendingUp, TrendingDown, Wallet, CreditCard, Target, ArrowUpRight, Plus, Receipt, Camera, Download, HandCoins, Clock, Repeat, Banknote, Landmark } from "lucide-react"
 import Link from "next/link"
 import { NetWorthChart } from "@/components/charts/net-worth-chart"
 import { AllocationChart } from "@/components/charts/allocation-chart"
@@ -172,87 +172,93 @@ export default function DashboardPage() {
     <div className="space-y-6" data-tour-page="dashboard">
       {/* Greeting - hidden on mobile since it's in the top bar */}
       <div className="hidden lg:block">
-        <h1 className="text-[28px] font-semibold tracking-[-0.3px] text-[#1d1d1f]">
+        <h1 className="text-[28px] font-semibold tracking-[-0.3px] text-ink">
           Hi, {user?.firstName || "there"}
         </h1>
-        <p className="text-[14px] text-[#86868b] mt-1">
+        <p className="text-[14px] text-ink-44 mt-1">
           Here&apos;s your financial overview
         </p>
       </div>
 
-      {/* Summary Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4" data-tour-el="dashboard-summary">
-        {/* Net Worth Card */}
-        <div className="liquid-glass rounded-2xl p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">Net Worth</p>
-            <div className="w-9 h-9 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-[#1d1d1f]" />
-            </div>
-          </div>
-          <p className="text-[28px] font-semibold mt-2 text-[#1d1d1f]">{formatCurrency(netWorth)}</p>
+      {/* Summary. DESIGN.md §1: net worth is the one honest number, so it
+          takes hero rank rather than sitting in a row of three equal cards.
+          Assets and liabilities are the evidence beneath it. */}
+      <div className="liquid-glass overflow-hidden" data-tour-el="dashboard-summary">
+        <div className="p-5 sm:p-6">
+          <p className="label-mono">Net worth</p>
+          <p className="font-mono tnum text-[40px] sm:text-[52px] leading-none tracking-tight text-ink mt-2">
+            {formatCurrency(netWorth)}
+          </p>
           {netWorthChange !== 0 && (
-            <p className={`text-[12px] mt-1 font-medium ${netWorthChange >= 0 ? "text-[#1d1d1f]" : "text-[#86868b]"}`}>
-              {netWorthChange >= 0 ? "+" : ""}{netWorthChange.toFixed(1)}% from last month
+            <p
+              className={`font-mono tnum text-[13px] mt-3 inline-flex items-center gap-1.5 ${
+                netWorthChange >= 0 ? "val-gain" : "val-loss"
+              }`}
+            >
+              {/* Never signal by colour alone: the arrow and sign carry it too. */}
+              {netWorthChange >= 0 ? (
+                <TrendingUp className="w-3.5 h-3.5" aria-hidden="true" />
+              ) : (
+                <TrendingDown className="w-3.5 h-3.5" aria-hidden="true" />
+              )}
+              {netWorthChange >= 0 ? "+" : "−"}
+              {Math.abs(netWorthChange).toFixed(1)}%
+              <span className="text-ink-44">from last month</span>
             </p>
           )}
         </div>
 
-        {/* Total Assets */}
-        <div className="liquid-glass rounded-2xl p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">Total Assets</p>
-            <div className="w-9 h-9 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <Wallet className="w-5 h-5 text-[#1d1d1f]" />
+        <div className="grid grid-cols-1 sm:grid-cols-2 border-t border-ink-12">
+          <div className="p-5 border-b sm:border-b-0 sm:border-r border-ink-12">
+            <div className="flex items-center gap-2">
+              <Wallet className="w-3.5 h-3.5 text-ink-44" aria-hidden="true" />
+              <p className="label-mono">Total assets</p>
             </div>
+            <p className="font-mono tnum text-[22px] mt-1.5 text-ink">{formatCurrency(totalAssets)}</p>
+            <p className="text-[12px] text-ink-44 mt-1">
+              {formatCurrency(wealth.investments)} in {assets.length} investment{assets.length === 1 ? "" : "s"}
+              {wealth.cashAndBank !== 0 && ` · ${formatCurrency(wealth.cashAndBank)} cash & bank`}
+            </p>
           </div>
-          <p className="text-[28px] font-semibold mt-2 text-[#1d1d1f]">{formatCurrency(totalAssets)}</p>
-          <p className="text-[12px] text-[#86868b] mt-1">
-            {formatCurrency(wealth.investments)} in {assets.length} investment{assets.length === 1 ? "" : "s"}
-            {wealth.cashAndBank !== 0 && ` · ${formatCurrency(wealth.cashAndBank)} cash & bank`}
-          </p>
-        </div>
 
-        {/* Total Liabilities */}
-        <div className="liquid-glass rounded-2xl p-5">
-          <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">Liabilities</p>
-            <div className="w-9 h-9 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <CreditCard className="w-5 h-5 text-[#1d1d1f]" />
+          <div className="p-5">
+            <div className="flex items-center gap-2">
+              <CreditCard className="w-3.5 h-3.5 text-ink-44" aria-hidden="true" />
+              <p className="label-mono">Liabilities</p>
             </div>
+            <p className="font-mono tnum text-[22px] mt-1.5 text-ink">{formatCurrency(totalLiabilities)}</p>
+            <p className="text-[12px] text-ink-44 mt-1">
+              {loanCount} active loan{loanCount === 1 ? "" : "s"}
+              {cardDuesShown > 0 && ` · ${formatCurrency(cardDuesShown)} card dues`}
+            </p>
           </div>
-          <p className="text-[28px] font-semibold mt-2 text-[#1d1d1f]">{formatCurrency(totalLiabilities)}</p>
-          <p className="text-[12px] text-[#86868b] mt-1">
-            {loanCount} active loan{loanCount === 1 ? "" : "s"}
-            {cardDuesShown > 0 && ` · ${formatCurrency(cardDuesShown)} card dues`}
-          </p>
         </div>
       </div>
 
       {/* Cash & Bank balances */}
       {cashAndBank.length > 0 && (
-        <Link href="/dashboard/accounts" className="block liquid-glass rounded-2xl p-5 transition-all hover:shadow-md">
+        <Link href="/dashboard/accounts" className="block liquid-glass rounded-2xl p-5 transition hover:shadow-md">
           <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">Cash &amp; Bank</p>
-            <div className="w-9 h-9 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <Landmark className="w-5 h-5 text-[#1d1d1f]" />
+            <p className="text-[14px] text-ink-44 font-medium">Cash &amp; Bank</p>
+            <div className="w-9 h-9 rounded-xl bg-surface flex items-center justify-center">
+              <Landmark className="w-5 h-5 text-ink" />
             </div>
           </div>
-          <p className="text-[28px] font-semibold mt-2 text-[#1d1d1f]">{formatCurrency(totalAccountBalance)}</p>
+          <p className="text-[28px] font-semibold mt-2 text-ink">{formatCurrency(totalAccountBalance)}</p>
           <div className="mt-2 space-y-1">
             {accountBalances.slice(0, 3).map(({ account, balance }) => (
               <div key={account.id} className="flex items-center justify-between text-[12px]">
-                <span className="flex items-center gap-1.5 text-[#86868b] min-w-0">
+                <span className="flex items-center gap-1.5 text-ink-44 min-w-0">
                   {account.type === "cash"
                     ? <Banknote className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
                     : <Landmark className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />}
                   <span className="truncate">{account.name}</span>
                 </span>
-                <span className="font-medium text-[#1d1d1f] tabular-nums">{formatCurrency(balance)}</span>
+                <span className="font-medium text-ink tabular-nums">{formatCurrency(balance)}</span>
               </div>
             ))}
             {cashAndBank.length > 3 && (
-              <p className="text-[11px] text-[#86868b]">+{cashAndBank.length - 3} more</p>
+              <p className="text-[11px] text-ink-44">+{cashAndBank.length - 3} more</p>
             )}
           </div>
         </Link>
@@ -260,18 +266,18 @@ export default function DashboardPage() {
 
       {/* Credit card bills */}
       {cardSummary.cards.length > 0 && (
-        <Link href="/dashboard/accounts" className="block liquid-glass rounded-2xl p-5 transition-all hover:shadow-md">
+        <Link href="/dashboard/accounts" className="block liquid-glass rounded-2xl p-5 transition hover:shadow-md">
           <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">Credit Card Bills</p>
-            <div className="w-9 h-9 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <CreditCard className="w-5 h-5 text-[#1d1d1f]" />
+            <p className="text-[14px] text-ink-44 font-medium">Credit Card Bills</p>
+            <div className="w-9 h-9 rounded-xl bg-surface flex items-center justify-center">
+              <CreditCard className="w-5 h-5 text-ink" />
             </div>
           </div>
-          <p className={`text-[28px] font-semibold mt-2 ${cardSummary.totalOutstanding > 0 ? "text-red-600 dark:text-red-400" : "text-[#1d1d1f]"}`}>
+          <p className={`text-[28px] font-semibold mt-2 ${cardSummary.totalOutstanding > 0 ? "text-loss" : "text-ink"}`}>
             {cardSummary.totalOutstanding > 0 ? formatCurrency(cardSummary.totalOutstanding) : "No dues"}
           </p>
           {cardSummary.nextDue && cardSummary.nextDue.dueDate && (
-            <p className={`text-[12px] mt-1 font-medium ${(cardSummary.nextDue.daysToDue ?? 99) <= 3 ? "text-red-600 dark:text-red-400" : "text-[#86868b]"}`}>
+            <p className={`text-[12px] mt-1 font-medium ${(cardSummary.nextDue.daysToDue ?? 99) <= 3 ? "text-loss" : "text-ink-44"}`}>
               {cardSummary.nextDue.account.name} due{" "}
               {new Date(`${cardSummary.nextDue.dueDate}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
               {cardSummary.nextDue.daysToDue === 0 ? " · today" : cardSummary.nextDue.daysToDue ? ` · in ${cardSummary.nextDue.daysToDue}d` : ""}
@@ -280,12 +286,12 @@ export default function DashboardPage() {
           <div className="mt-2 space-y-1">
             {cardSummary.cards.slice(0, 3).map(({ account, outstanding, available }) => (
               <div key={account.id} className="flex items-center justify-between text-[12px]">
-                <span className="flex items-center gap-1.5 text-[#86868b] min-w-0">
+                <span className="flex items-center gap-1.5 text-ink-44 min-w-0">
                   <CreditCard className="w-3.5 h-3.5 flex-shrink-0" strokeWidth={1.5} />
                   <span className="truncate">{account.name}</span>
                   {available !== null && <span className="text-[11px] hidden sm:inline">· {formatCurrency(available)} left</span>}
                 </span>
-                <span className="font-medium text-[#1d1d1f] tabular-nums">{outstanding > 0 ? formatCurrency(outstanding) : "Paid"}</span>
+                <span className="font-medium text-ink tabular-nums">{outstanding > 0 ? formatCurrency(outstanding) : "Paid"}</span>
               </div>
             ))}
           </div>
@@ -295,28 +301,24 @@ export default function DashboardPage() {
       {/* Party Receivable Cards */}
       {(totalReceivable > 0 || receivableIn30 > 0) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <Link href="/dashboard/parties" className="liquid-glass rounded-2xl p-5 transition-all hover:shadow-md">
+          <Link href="/dashboard/parties" className="liquid-glass rounded-2xl p-5 transition hover:shadow-md">
             <div className="flex items-center justify-between">
-              <p className="text-[14px] text-[#86868b] font-medium">Total Receivable</p>
-              <div className="w-9 h-9 rounded-xl bg-green-50 flex items-center justify-center">
-                <HandCoins className="w-5 h-5 text-green-600" />
-              </div>
+              <p className="label-mono">Total receivable</p>
+              <HandCoins className="w-4 h-4 text-ink-44" aria-hidden="true" />
             </div>
-            <p className="text-[28px] font-semibold mt-2 text-green-700">{formatCurrency(totalReceivable)}</p>
-            <p className="text-[12px] text-[#86868b] mt-1">
+            <p className="font-mono tnum text-[26px] mt-2 text-ink">{formatCurrency(totalReceivable)}</p>
+            <p className="text-[12px] text-ink-44 mt-1">
               {hasUnscopedPartyRows ? "from parties · includes entries across all profiles" : "from parties"}
             </p>
           </Link>
 
-          <Link href="/dashboard/parties" className="liquid-glass rounded-2xl p-5 transition-all hover:shadow-md">
+          <Link href="/dashboard/parties" className="liquid-glass rounded-2xl p-5 transition hover:shadow-md">
             <div className="flex items-center justify-between">
-              <p className="text-[14px] text-[#86868b] font-medium">Receivable in 30 Days</p>
-              <div className="w-9 h-9 rounded-xl bg-orange-50 flex items-center justify-center">
-                <Clock className="w-5 h-5 text-orange-600" />
-              </div>
+              <p className="label-mono">Receivable in 30 days</p>
+              <Clock className="w-4 h-4 text-ink-44" aria-hidden="true" />
             </div>
-            <p className="text-[28px] font-semibold mt-2 text-orange-700">{formatCurrency(receivableIn30)}</p>
-            <p className="text-[12px] text-[#86868b] mt-1">
+            <p className="font-mono tnum text-[26px] mt-2 text-ink">{formatCurrency(receivableIn30)}</p>
+            <p className="text-[12px] text-ink-44 mt-1">
               {hasUnscopedPartyRows ? "upcoming dues · across all profiles" : "upcoming dues"}
             </p>
           </Link>
@@ -325,15 +327,15 @@ export default function DashboardPage() {
 
       {/* SIPs due this month */}
       {sipsDue.count > 0 && (
-        <Link href="/dashboard/sips" className="block liquid-glass rounded-2xl p-5 transition-all hover:shadow-md">
+        <Link href="/dashboard/sips" className="block liquid-glass rounded-2xl p-5 transition hover:shadow-md">
           <div className="flex items-center justify-between">
-            <p className="text-[14px] text-[#86868b] font-medium">SIPs due this month</p>
-            <div className="w-9 h-9 rounded-xl bg-indigo-50 flex items-center justify-center">
-              <Repeat className="w-5 h-5 text-indigo-600" />
+            <p className="text-[14px] text-ink-44 font-medium">SIPs due this month</p>
+            <div className="w-9 h-9 rounded-xl bg-ink-06 flex items-center justify-center">
+              <Repeat className="w-5 h-5 text-ink-64" />
             </div>
           </div>
-          <p className="text-[28px] font-semibold mt-2 text-[#1d1d1f]">{formatCurrency(sipsDue.amount)}</p>
-          <p className="text-[12px] text-[#86868b] mt-1">
+          <p className="text-[28px] font-semibold mt-2 text-ink">{formatCurrency(sipsDue.amount)}</p>
+          <p className="text-[12px] text-ink-44 mt-1">
             {sipsDue.count} SIP{sipsDue.count > 1 ? "s" : ""} remaining · next on day {sipsDue.nextDay}
           </p>
         </Link>
@@ -344,8 +346,8 @@ export default function DashboardPage() {
         {/* Net Worth Trend */}
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[17px] font-semibold text-[#1d1d1f]">Net Worth Trend</h3>
-            <Link href="/dashboard/snapshots" className="text-[12px] text-[#86868b] flex items-center gap-1 hover:text-[#1d1d1f] transition-colors">
+            <h3 className="text-[17px] font-semibold text-ink">Net Worth Trend</h3>
+            <Link href="/dashboard/snapshots" className="text-[12px] text-ink-44 flex items-center gap-1 hover:text-ink transition-colors">
               View all <ArrowUpRight className="w-3 h-3" />
             </Link>
           </div>
@@ -355,8 +357,8 @@ export default function DashboardPage() {
         {/* Asset Allocation */}
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[17px] font-semibold text-[#1d1d1f]">Asset Allocation</h3>
-            <Link href="/dashboard/assets" className="text-[12px] text-[#86868b] flex items-center gap-1 hover:text-[#1d1d1f] transition-colors">
+            <h3 className="text-[17px] font-semibold text-ink">Asset Allocation</h3>
+            <Link href="/dashboard/assets" className="text-[12px] text-ink-44 flex items-center gap-1 hover:text-ink transition-colors">
               Manage <ArrowUpRight className="w-3 h-3" />
             </Link>
           </div>
@@ -367,8 +369,8 @@ export default function DashboardPage() {
       {/* Spending This Month */}
       <div className="liquid-glass rounded-2xl p-5">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-[17px] font-semibold text-[#1d1d1f] dark:text-white">Spending This Month</h3>
-          <Link href="/dashboard/transactions" className="text-[12px] text-[#86868b] flex items-center gap-1 hover:text-[#1d1d1f] dark:hover:text-white transition-colors">
+          <h3 className="text-[17px] font-semibold text-ink">Spending This Month</h3>
+          <Link href="/dashboard/transactions" className="text-[12px] text-ink-44 flex items-center gap-1 hover:text-ink dark:hover:text-white transition-colors">
             All transactions <ArrowUpRight className="w-3 h-3" />
           </Link>
         </div>
@@ -379,8 +381,8 @@ export default function DashboardPage() {
       {goals.length > 0 && (
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-[17px] font-semibold text-[#1d1d1f]">Goals Progress</h3>
-            <Link href="/dashboard/goals" className="text-[12px] text-[#86868b] flex items-center gap-1 hover:text-[#1d1d1f] transition-colors">
+            <h3 className="text-[17px] font-semibold text-ink">Goals Progress</h3>
+            <Link href="/dashboard/goals" className="text-[12px] text-ink-44 flex items-center gap-1 hover:text-ink transition-colors">
               View all <ArrowUpRight className="w-3 h-3" />
             </Link>
           </div>
@@ -389,17 +391,17 @@ export default function DashboardPage() {
               const progress = goalProgressPct(goal, assets)
               return (
                 <div key={goal.id} className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-                    <Target className="w-5 h-5 text-[#1d1d1f]" />
+                  <div className="w-9 h-9 rounded-xl bg-surface flex items-center justify-center">
+                    <Target className="w-5 h-5 text-ink" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <p className="text-sm font-medium text-[#1d1d1f] truncate">{goal.name}</p>
-                      <p className="text-[12px] text-[#86868b]">{progress.toFixed(0)}%</p>
+                      <p className="text-sm font-medium text-ink truncate">{goal.name}</p>
+                      <p className="text-[12px] text-ink-44">{progress.toFixed(0)}%</p>
                     </div>
-                    <div className="mt-1.5 h-2 bg-[#f5f5f7] rounded-full overflow-hidden">
+                    <div className="mt-1.5 h-2 bg-surface-sunken rounded-full overflow-hidden">
                       <div
-                        className="h-full bg-[#1d1d1f] rounded-full transition-all duration-500"
+                        className="h-full bg-ink rounded-full transition duration-300"
                         style={{ width: `${Math.min(progress, 100)}%` }}
                       />
                     </div>
@@ -422,12 +424,12 @@ export default function DashboardPage() {
           <Link
             key={action.href}
             href={action.href}
-            className="liquid-glass rounded-2xl p-4 transition-all duration-300 text-center flex flex-col items-center"
+            className="liquid-glass rounded-2xl p-4 transition duration-300 text-center flex flex-col items-center"
           >
-            <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-              <action.Icon className="w-5 h-5 text-[#1d1d1f]" strokeWidth={1.5} />
+            <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center">
+              <action.Icon className="w-5 h-5 text-ink" strokeWidth={1.5} />
             </div>
-            <p className="text-[12px] font-medium text-[#86868b] mt-2">{action.label}</p>
+            <p className="text-[12px] font-medium text-ink-44 mt-2">{action.label}</p>
           </Link>
         ))}
       </div>

@@ -60,7 +60,7 @@ describe("transactionDateError", () => {
   it("rejects dates before the account's opening date", () => {
     const err = transactionDateError("2026-01-09", acc(), TODAY)
     expect(err).toBe(
-      'HDFC tracks its balance from 2026-01-10 — pick a later date or "Not tracked".',
+      'HDFC tracks its balance from 2026-01-10: pick a later date or "Not tracked".',
     )
   })
 
@@ -93,7 +93,7 @@ describe("spendGuardFor", () => {
   it("rejects a spend that would overdraw a cash/bank account", () => {
     const all = [tx({ amount: 300 })]
     expect(spendGuardFor(acc(), all, 701)).toBe(
-      'HDFC has only ₹700 — this would overdraw it. Pick another account or "Not tracked".',
+      'HDFC has only ₹700: this would overdraw it. Pick another account or "Not tracked".',
     )
   })
 

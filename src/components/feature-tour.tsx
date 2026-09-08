@@ -437,7 +437,7 @@ function DesktopTour({ onClose, navigate }: { onClose: () => void; navigate: boo
           }}
         />
       ) : (
-        <div aria-hidden className="fixed inset-0 z-[200] bg-black/55" />
+        <div aria-hidden data-tour-active="" className="fixed inset-0 z-[200] bg-black/55" />
       )}
 
       {/* Catch clicks so the dimmed page can't be interacted with mid-tour */}
@@ -530,10 +530,10 @@ function DesktopCard({
       )}
       style={pos ? { top: pos.top, left: pos.left } : { top: 0, left: 0 }}
     >
-      <div className="liquid-glass backdrop-blur-2xl rounded-2xl p-4 shadow-xl shadow-black/10">
+      <div className="liquid-glass rounded-2xl p-4 shadow-xl shadow-black/10">
         {/* Counter + close */}
         <div className="flex items-center justify-between mb-2.5">
-          <span className="text-[10px] font-semibold tracking-widest uppercase text-[#86868b] dark:text-[#636366]">
+          <span className="text-[10px] font-semibold tracking-widest uppercase text-ink-44">
             {step + 1} / {total}
           </span>
           <button
@@ -541,18 +541,18 @@ function DesktopCard({
             className="p-1.5 -mr-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
             aria-label="Close tour"
           >
-            <X className="w-4 h-4 text-[#86868b]" strokeWidth={2.5} />
+            <X className="w-4 h-4 text-ink-44" strokeWidth={2.5} />
           </button>
         </div>
 
         {/* Icon + title */}
         <div className="flex items-center gap-2.5 mb-1.5">
-          <div className="w-8 h-8 rounded-xl bg-[#1d1d1f] dark:bg-white flex items-center justify-center shrink-0">
-            <Icon className="w-4 h-4 text-white dark:text-[#1d1d1f]" strokeWidth={2} />
+          <div className="w-8 h-8 rounded-xl bg-ink flex items-center justify-center shrink-0">
+            <Icon className="w-4 h-4 text-primary-foreground" strokeWidth={2} />
           </div>
           <h2
             id="tour-card-title"
-            className="text-[15px] font-bold tracking-tight text-[#1d1d1f] dark:text-white leading-tight"
+            className="text-[15px] font-bold tracking-tight text-ink leading-tight"
           >
             {current.title}
           </h2>
@@ -560,7 +560,7 @@ function DesktopCard({
 
         <p
           id="tour-card-desc"
-          className="text-[12px] leading-relaxed text-[#6e6e73] dark:text-[#aeaeb2] mb-3"
+          className="text-[12px] leading-relaxed text-ink-64 mb-3"
         >
           {current.description}
         </p>
@@ -568,7 +568,7 @@ function DesktopCard({
         {/* Progress */}
         <div className="h-1 w-full bg-black/[0.06] dark:bg-white/[0.08] rounded-full mb-3 overflow-hidden">
           <div
-            className="h-full rounded-full bg-[#1d1d1f] dark:bg-white transition-all duration-500 ease-out"
+            className="h-full rounded-full bg-ink transition duration-300 ease-out"
             style={{ width: `${((step + 1) / total) * 100}%` }}
           />
         </div>
@@ -578,21 +578,21 @@ function DesktopCard({
           {step === 0 ? (
             <button
               onClick={onClose}
-              className="text-[12px] font-medium text-[#aeaeb2] hover:text-[#1d1d1f] dark:hover:text-white transition-colors px-2 py-2"
+              className="text-[12px] font-medium text-ink-44 hover:text-ink dark:hover:text-white transition-colors px-2 py-2"
             >
               Skip
             </button>
           ) : (
             <button
               onClick={onPrev}
-              className="flex items-center gap-1 text-[12px] font-medium text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white transition-colors px-2 py-2"
+              className="flex items-center gap-1 text-[12px] font-medium text-ink-44 hover:text-ink dark:hover:text-white transition-colors px-2 py-2"
             >
               <ChevronLeft className="w-3.5 h-3.5" /> Back
             </button>
           )}
           <button
             onClick={isLast ? onClose : onNext}
-            className="flex items-center gap-1 text-[12px] font-semibold px-4 py-2 rounded-full shadow-sm transition-all active:scale-95 bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f]"
+            className="flex items-center gap-1 text-[12px] font-semibold px-4 py-2 rounded-full shadow-sm transition active:scale-95 bg-ink text-primary-foreground"
           >
             {isLast ? "Get Started" : "Next"}
             {!isLast && <ChevronRight className="w-3.5 h-3.5" />}
@@ -681,7 +681,8 @@ function MobileTour({ onClose }: { onClose: () => void }) {
       aria-modal="true"
       aria-label="App tour"
       tabIndex={-1}
-      className="fixed inset-0 z-[200] flex flex-col outline-none bg-gradient-to-br from-[#e8eaf0] via-[#f0eef5] to-[#eaf4f0] dark:from-[#0a0a0a] dark:via-[#111113] dark:to-[#0d0d0f]"
+      data-tour-active=""
+      className="fixed inset-0 z-[200] flex flex-col outline-none bg-paper"
       style={{
         paddingTop: "env(safe-area-inset-top)",
         paddingBottom: "env(safe-area-inset-bottom)",
@@ -689,13 +690,13 @@ function MobileTour({ onClose }: { onClose: () => void }) {
     >
       {/* Top bar */}
       <div className="flex items-center justify-between h-12 px-5 shrink-0">
-        <span className="text-[15px] font-semibold tracking-[-0.3px] text-[#1d1d1f] dark:text-white">
+        <span className="text-[15px] font-semibold tracking-[-0.3px] text-ink">
           FinBoom
         </span>
         {!isLast && (
           <button
             onClick={onClose}
-            className="text-[13px] font-medium text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white px-3 py-2 -mr-2"
+            className="text-[13px] font-medium text-ink-44 hover:text-ink dark:hover:text-white px-3 py-2 -mr-2"
           >
             Skip
           </button>
@@ -716,19 +717,19 @@ function MobileTour({ onClose }: { onClose: () => void }) {
               <div
                 key={s.title}
                 aria-hidden={i !== step}
-                className="h-full shrink-0 flex flex-col items-center justify-center px-10 text-center select-none"
+                className="h-full shrink-0 flex flex-col items-center justify-start px-8 pt-[12vh] text-center select-none"
                 style={{ width: `${100 / total}%` }}
               >
-                <div className="w-20 h-20 rounded-[1.75rem] liquid-glass backdrop-blur-2xl flex items-center justify-center mb-7 shadow-lg shadow-black/5">
-                  <Icon className="w-9 h-9 text-[#1d1d1f] dark:text-white" strokeWidth={1.5} />
+                <div className="w-16 h-16 rounded-xl border border-ink-12 bg-surface flex items-center justify-center mb-6">
+                  <Icon className="w-9 h-9 text-ink" strokeWidth={1.5} />
                 </div>
-                <span className="text-[11px] font-semibold tracking-widest uppercase text-[#86868b] dark:text-[#636366] mb-3">
+                <span className="label-mono mb-3">
                   {i + 1} / {total}
                 </span>
-                <h2 className="text-[26px] font-bold tracking-tight text-[#1d1d1f] dark:text-white leading-tight mb-3">
+                <h2 className="text-[26px] font-bold tracking-tight text-ink leading-tight mb-3">
                   {s.title}
                 </h2>
-                <p className="text-[15px] leading-relaxed text-[#6e6e73] dark:text-[#aeaeb2] max-w-[300px]">
+                <p className="text-[15px] leading-relaxed text-ink-64 max-w-[300px]">
                   {s.description}
                 </p>
               </div>
@@ -748,8 +749,8 @@ function MobileTour({ onClose }: { onClose: () => void }) {
               aria-label={`Go to step ${i + 1}`}
               aria-current={i === step}
               className={cn(
-                "h-1.5 rounded-full transition-all duration-300",
-                i === step ? "w-7 bg-[#1d1d1f] dark:bg-white" : "w-1.5 bg-black/15 dark:bg-white/20"
+                "h-1.5 rounded-full transition duration-300",
+                i === step ? "w-7 bg-ink" : "w-1.5 bg-ink-26"
               )}
             />
           ))}
@@ -759,7 +760,7 @@ function MobileTour({ onClose }: { onClose: () => void }) {
           {step > 0 && (
             <button
               onClick={goPrev}
-              className="flex-1 h-12 rounded-2xl border border-black/10 dark:border-white/15 text-[15px] font-medium text-[#1d1d1f] dark:text-white flex items-center justify-center active:scale-[0.98] transition-transform"
+              className="flex-1 h-12 rounded-lg border border-ink-12 text-[15px] font-medium text-ink flex items-center justify-center active:scale-[0.97] transition-transform"
             >
               Back
             </button>
@@ -767,7 +768,7 @@ function MobileTour({ onClose }: { onClose: () => void }) {
           <button
             onClick={isLast ? onClose : goNext}
             className={cn(
-              "h-12 rounded-2xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] text-[15px] font-semibold flex items-center justify-center active:scale-[0.98] transition-transform",
+              "h-12 rounded-lg bg-ink text-primary-foreground text-[15px] font-semibold flex items-center justify-center active:scale-[0.97] transition-transform",
               step > 0 ? "flex-[1.6]" : "flex-1"
             )}
           >

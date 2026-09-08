@@ -141,7 +141,7 @@ export function StatementModal({ onClose, accounts, initialAccountId }: Props) {
         // reconcile opening → closing. Only the category analysis skips them.
         const card = isCreditCard(account)
         downloadStatementPdf({
-          heading: `${account.name} — ${card ? "Card" : "Account"} Statement`,
+          heading: `${account.name} , ${card ? "Card" : "Account"} Statement`,
           profileName: activeProfile.name,
           periodLabel,
           rows,
@@ -185,18 +185,18 @@ export function StatementModal({ onClose, accounts, initialAccountId }: Props) {
 
   return (
     <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center">
-      <button aria-label="Close" className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+      <button aria-label="Close" className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className="relative w-full sm:max-w-sm glass-elevated rounded-t-3xl sm:rounded-2xl shadow-xl">
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
-          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">Download Statement</h2>
-          <button onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all">
-            <X className="w-5 h-5 text-[#86868b]" />
+          <h2 className="text-lg font-bold text-ink">Download Statement</h2>
+          <button onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
+            <X className="w-5 h-5 text-ink-44" />
           </button>
         </div>
 
         <div className="p-5 pb-8 sm:pb-5 space-y-4">
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Account</label>
+            <label className="text-sm font-medium text-ink">Account</label>
             <CustomSelect
               value={accountId}
               onChange={setAccountId}
@@ -210,17 +210,17 @@ export function StatementModal({ onClose, accounts, initialAccountId }: Props) {
           </div>
 
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Duration</label>
+            <label className="text-sm font-medium text-ink">Duration</label>
             <div className="mt-1.5 flex flex-wrap gap-2">
               {PRESETS.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => setPreset(p.id)}
-                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${
+                  className={`px-3 py-1.5 rounded-full text-sm font-medium transition ${
                     preset === p.id
-                      ? "bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f]"
-                      : "bg-black/[0.04] dark:bg-white/[0.06] text-[#6e6e73] dark:text-[#98989d] hover:bg-black/[0.08] dark:hover:bg-white/[0.1]"
+                      ? "bg-ink text-primary-foreground"
+                      : "bg-black/[0.04] dark:bg-white/[0.06] text-ink-64 hover:bg-black/[0.08] dark:hover:bg-white/[0.1]"
                   }`}
                 >
                   {p.label}
@@ -232,33 +232,33 @@ export function StatementModal({ onClose, accounts, initialAccountId }: Props) {
           {preset === "custom" && (
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-xs text-[#86868b]">From</label>
+                <label className="text-xs text-ink-44">From</label>
                 <input
                   type="date"
                   value={customFrom}
                   max={customTo}
                   onChange={(e) => setCustomFrom(e.target.value)}
-                  className="mt-1 w-full px-3 py-2.5 rounded-xl bg-white/60 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 text-sm text-[#1d1d1f] dark:text-white outline-none focus:ring-2 focus:ring-accent/40"
+                  className="mt-1 w-full px-3 py-2.5 rounded-xl bg-surface/[0.06] border border-black/10 dark:border-white/10 text-sm text-ink outline-none focus:ring-2 focus:ring-accent/40"
                 />
               </div>
               <div>
-                <label className="text-xs text-[#86868b]">To</label>
+                <label className="text-xs text-ink-44">To</label>
                 <input
                   type="date"
                   value={customTo}
                   onChange={(e) => setCustomTo(e.target.value)}
-                  className="mt-1 w-full px-3 py-2.5 rounded-xl bg-white/60 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 text-sm text-[#1d1d1f] dark:text-white outline-none focus:ring-2 focus:ring-accent/40"
+                  className="mt-1 w-full px-3 py-2.5 rounded-xl bg-surface/[0.06] border border-black/10 dark:border-white/10 text-sm text-ink outline-none focus:ring-2 focus:ring-accent/40"
                 />
               </div>
             </div>
           )}
 
-          {error && <p className="text-xs text-red-600 dark:text-red-400">{error}</p>}
+          {error && <p className="text-xs text-loss">{error}</p>}
 
           <button
             onClick={download}
             disabled={working}
-            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-medium hover:opacity-90 transition-all disabled:opacity-50"
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-ink text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
           >
             {working ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
             Download PDF

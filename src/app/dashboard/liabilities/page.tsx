@@ -91,8 +91,8 @@ export default function LiabilitiesPage() {
       {/* Header */}
       <div className="flex items-center justify-between" data-tour-el="liabilities-header">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f] dark:text-white">Liabilities</h1>
-          <p className="text-sm text-[#86868b]">
+          <h1 className="text-xl font-bold text-ink">Liabilities</h1>
+          <p className="text-sm text-ink-44">
             {loanCount} active loan{loanCount === 1 ? "" : "s"}
             {hasCardAccount && ` · ${cards.length} card${cards.length === 1 ? "" : "s"}`}
           </p>
@@ -109,13 +109,13 @@ export default function LiabilitiesPage() {
       {/* Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="liquid-glass rounded-2xl p-4">
-          <p className="text-xs text-[#86868b] font-medium">Loans Outstanding</p>
-          <p className="text-xl font-bold text-[#1d1d1f] dark:text-white mt-1">{formatCurrency(totalOutstanding)}</p>
+          <p className="text-xs text-ink-44 font-medium">Loans Outstanding</p>
+          <p className="text-xl font-bold text-ink mt-1">{formatCurrency(totalOutstanding)}</p>
         </div>
         <div className="liquid-glass rounded-2xl p-4">
-          <p className="text-xs text-[#86868b] font-medium">Card Dues</p>
-          <p className="text-xl font-bold text-[#1d1d1f] dark:text-white mt-1">{formatCurrency(cardDues)}</p>
-          <p className="text-[11px] text-[#86868b] mt-1">
+          <p className="text-xs text-ink-44 font-medium">Card Dues</p>
+          <p className="text-xl font-bold text-ink mt-1">{formatCurrency(cardDues)}</p>
+          <p className="text-[11px] text-ink-44 mt-1">
             {hasCardAccount ? (
               `across ${cards.length} card${cards.length === 1 ? "" : "s"}${legacyCardRows.length ? ` + ${legacyCardRows.length} legacy entr${legacyCardRows.length === 1 ? "y" : "ies"}` : ""}`
             ) : legacyCardRows.length ? (
@@ -126,16 +126,16 @@ export default function LiabilitiesPage() {
           </p>
         </div>
         <div className="liquid-glass rounded-2xl p-4">
-          <p className="text-xs text-[#86868b] font-medium">Monthly EMI</p>
-          <p className="text-xl font-bold text-[#1d1d1f] dark:text-white mt-1">{formatCurrency(totalEmi)}</p>
+          <p className="text-xs text-ink-44 font-medium">Monthly EMI</p>
+          <p className="text-xl font-bold text-ink mt-1">{formatCurrency(totalEmi)}</p>
         </div>
         <div className="liquid-glass rounded-2xl p-4">
-          <p className="text-xs text-[#86868b] font-medium">Paid Off</p>
-          <p className="text-xl font-bold text-[#1d1d1f] dark:text-white mt-1">{formatCurrency(paidOff)}</p>
+          <p className="text-xs text-ink-44 font-medium">Paid Off</p>
+          <p className="text-xl font-bold text-ink mt-1">{formatCurrency(paidOff)}</p>
           {totalOriginal > 0 && (
-            <div className="mt-2 h-1.5 bg-white/50 dark:bg-white/[0.08] rounded-full overflow-hidden">
+            <div className="mt-2 h-1.5 bg-surface/[0.08] rounded-full overflow-hidden">
               <div
-                className="h-full bg-[#1d1d1f] dark:bg-white rounded-full transition-all"
+                className="h-full bg-ink rounded-full transition"
                 style={{ width: `${Math.min((paidOff / totalOriginal) * 100, 100)}%` }}
               />
             </div>
@@ -155,11 +155,11 @@ export default function LiabilitiesPage() {
       {/* Liability List */}
       {liabilities.length === 0 ? (
         <div className="liquid-glass rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mx-auto mb-3">
-            <CreditCard className="w-6 h-6 text-[#86868b]" strokeWidth={1.5} />
+          <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
+            <CreditCard className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
           </div>
-          <p className="font-medium text-[#1d1d1f] dark:text-white">No liabilities</p>
-          <p className="text-sm text-[#86868b] mt-1">Track your loans and EMIs</p>
+          <p className="font-medium text-ink">No liabilities</p>
+          <p className="text-sm text-ink-44 mt-1">Track your loans and EMIs</p>
           <button
             onClick={() => setShowAddModal(true)}
             className="mt-4 liquid-glass-btn-primary"
@@ -175,19 +175,19 @@ export default function LiabilitiesPage() {
               ? ((Number(liability.original_amount) - Number(liability.outstanding_amount)) / Number(liability.original_amount)) * 100
               : 0
             return (
-              <div key={liability.id} className="liquid-glass rounded-2xl p-4 transition-all">
+              <div key={liability.id} className="liquid-glass rounded-2xl p-4 transition">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/50 dark:bg-white/[0.06] backdrop-blur-sm flex items-center justify-center">
-                    <CategoryIcon name={type?.icon || "MoreHorizontal"} className="w-4.5 h-4.5 text-[#1d1d1f] dark:text-white" />
+                  <div className="w-10 h-10 rounded-xl bg-surface/[0.06] flex items-center justify-center">
+                    <CategoryIcon name={type?.icon || "MoreHorizontal"} className="w-4.5 h-4.5 text-ink" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-[#1d1d1f] dark:text-white truncate">{liability.name}</p>
-                    <p className="text-xs text-[#86868b]">
+                    <p className="font-medium text-ink truncate">{liability.name}</p>
+                    <p className="text-xs text-ink-44">
                       {type?.label || liability.liability_type}
                       {liability.liability_type === LEGACY_CARD_LIABILITY && hasCardAccount && (
                         <span
-                          className="ml-1.5 inline-flex items-center gap-1 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400"
-                          title="Card dues are already counted from your credit card accounts — this entry may double-count them"
+                          className="ml-1.5 inline-flex items-center gap-1 align-middle text-[10px] font-semibold px-1.5 py-0.5 rounded-full bg-accent/15 text-accent"
+                          title="Card dues are already counted from your credit card accounts: this entry may double-count them"
                         >
                           <AlertTriangle className="w-3 h-3" />
                           Also tracked under Accounts
@@ -196,8 +196,8 @@ export default function LiabilitiesPage() {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold text-[#1d1d1f] dark:text-white">{formatCurrency(Number(liability.outstanding_amount))}</p>
-                    <p className="text-xs text-[#86868b]">
+                    <p className="font-semibold text-ink">{formatCurrency(Number(liability.outstanding_amount))}</p>
+                    <p className="text-xs text-ink-44">
                       {liability.interest_rate}% p.a.
                       {liability.emi_amount ? ` · ${formatCurrency(Number(liability.emi_amount))}/mo` : ""}
                     </p>
@@ -205,29 +205,29 @@ export default function LiabilitiesPage() {
                   <div className="flex gap-1 ml-2">
                     <button
                       onClick={() => { setEditLiability(liability); setShowAddModal(true) }}
-                      className="p-1.5 rounded-lg hover:bg-white/60 dark:hover:bg-white/[0.08] transition-all"
+                      className="p-1.5 rounded-lg hover:bg-surface dark:hover:bg-white/[0.08] transition"
                     >
-                      <Edit2 className="w-3.5 h-3.5 text-[#86868b]" />
+                      <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
                     <button
                       onClick={() => deleteLiability(liability.id)}
-                      className="p-1.5 rounded-lg hover:bg-white/60 dark:hover:bg-white/[0.08] transition-all"
+                      className="p-1.5 rounded-lg hover:bg-surface dark:hover:bg-white/[0.08] transition"
                     >
-                      <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                      <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
                   </div>
                 </div>
                 {/* Progress bar */}
-                <div className="mt-3 h-1.5 bg-white/50 rounded-full overflow-hidden">
+                <div className="mt-3 h-1.5 bg-surface rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-[#1d1d1f] rounded-full transition-all"
+                    className="h-full bg-ink rounded-full transition"
                     style={{ width: `${Math.min(progress, 100)}%` }}
                   />
                 </div>
                 <div className="flex justify-between mt-1">
-                  <span className="text-[10px] text-[#86868b]">{progress.toFixed(0)}% paid</span>
-                  <span className="text-[10px] text-[#86868b]">
-                    {/* Local parse — a bare date string is UTC and shifts the
+                  <span className="text-[10px] text-ink-44">{progress.toFixed(0)}% paid</span>
+                  <span className="text-[10px] text-ink-44">
+                    {/* Local parse: a bare date string is UTC and shifts the
                         due month back a day/month for users behind UTC. */}
                     {liability.end_date ? `Due ${new Date(`${liability.end_date}T00:00:00`).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}` : ""}
                   </span>
@@ -251,9 +251,9 @@ export default function LiabilitiesPage() {
 }
 
 function emiRatioStatus(ratio: number) {
-  if (ratio > 40) return { label: "Stretched", cls: "text-rose-600 dark:text-rose-400", bar: "bg-rose-500" }
-  if (ratio > 30) return { label: "Manageable", cls: "text-amber-600 dark:text-amber-400", bar: "bg-amber-500" }
-  return { label: "Comfortable", cls: "text-emerald-600 dark:text-emerald-400", bar: "bg-emerald-500" }
+  if (ratio > 40) return { label: "Stretched", cls: "text-loss", bar: "bg-loss" }
+  if (ratio > 30) return { label: "Manageable", cls: "text-accent", bar: "bg-accent" }
+  return { label: "Comfortable", cls: "text-gain", bar: "bg-gain" }
 }
 
 function LoanInsights({
@@ -293,17 +293,17 @@ function LoanInsights({
       {emiRatio !== null && status && (
         <div className="liquid-glass rounded-2xl p-4">
           <div className="flex items-center justify-between">
-            <p className="text-xs text-[#86868b] font-medium">EMI-to-income</p>
+            <p className="text-xs text-ink-44 font-medium">EMI-to-income</p>
             <span className={`text-xs font-semibold ${status.cls}`}>{status.label}</span>
           </div>
-          <p className="text-2xl font-bold text-[#1d1d1f] dark:text-white mt-1">{emiRatio.toFixed(0)}%</p>
-          <p className="text-xs text-[#86868b] mt-0.5">
+          <p className="text-2xl font-bold text-ink mt-1">{emiRatio.toFixed(0)}%</p>
+          <p className="text-xs text-ink-44 mt-0.5">
             {formatCurrency(totalEmi)}/mo of ~{formatCurrency(avgMonthlyIncome)} income
           </p>
-          <div className="mt-2 h-1.5 bg-white/50 dark:bg-white/[0.08] rounded-full overflow-hidden">
-            <div className={`h-full ${status.bar} rounded-full transition-all`} style={{ width: `${Math.min(emiRatio, 100)}%` }} />
+          <div className="mt-2 h-1.5 bg-surface/[0.08] rounded-full overflow-hidden">
+            <div className={`h-full ${status.bar} rounded-full transition`} style={{ width: `${Math.min(emiRatio, 100)}%` }} />
           </div>
-          <p className="text-[11px] text-[#86868b] mt-2 leading-relaxed">
+          <p className="text-[11px] text-ink-44 mt-2 leading-relaxed">
             Lenders generally prefer total EMIs under 40% of income.{" "}
             {emiRatio > 40
               ? "Consider prepaying or refinancing to free up cash flow."
@@ -315,20 +315,20 @@ function LoanInsights({
       {payoffOrder.length >= 2 && (
         <div className="liquid-glass rounded-2xl p-4">
           <div className="flex items-center gap-2">
-            <TrendingDown className="w-4 h-4 text-[#1d1d1f] dark:text-white" />
-            <p className="text-xs text-[#86868b] font-medium">Smart payoff order</p>
+            <TrendingDown className="w-4 h-4 text-ink" />
+            <p className="text-xs text-ink-44 font-medium">Smart payoff order</p>
           </div>
-          <p className="text-[11px] text-[#86868b] mt-1 leading-relaxed">
+          <p className="text-[11px] text-ink-44 mt-1 leading-relaxed">
             Clear the highest interest rate first (avalanche) to save the most on interest.
           </p>
           <ol className="mt-2 space-y-1.5">
             {payoffOrder.slice(0, 4).map((l, i) => (
               <li key={l.id} className="flex items-center gap-2.5">
-                <span className={`flex items-center justify-center w-5 h-5 rounded-md text-[11px] font-bold ${i === 0 ? "bg-[#1d1d1f] text-white dark:bg-white dark:text-[#1d1d1f]" : "bg-white/60 dark:bg-white/[0.08] text-[#86868b]"}`}>
+                <span className={`flex items-center justify-center w-5 h-5 rounded-md text-[11px] font-bold ${i === 0 ? "bg-ink text-primary-foreground dark:bg-ink" : "bg-surface/[0.08] text-ink-44"}`}>
                   {i + 1}
                 </span>
-                <span className="flex-1 min-w-0 truncate text-sm text-[#1d1d1f] dark:text-white">{l.name}</span>
-                <span className="text-xs font-semibold text-[#1d1d1f] dark:text-white">{Number(l.interest_rate)}%</span>
+                <span className="flex-1 min-w-0 truncate text-sm text-ink">{l.name}</span>
+                <span className="text-xs font-semibold text-ink">{Number(l.interest_rate)}%</span>
                 {i === 0 && <span className="text-[10px] font-semibold text-accent">Pay first</span>}
               </li>
             ))}
@@ -400,29 +400,29 @@ function AddLiabilityModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/20 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/20" onClick={onClose} />
       <form
         onSubmit={handleSubmit}
-        className="relative w-full max-w-md bg-white/80 dark:bg-[#1c1c1e]/95 backdrop-blur-2xl rounded-2xl p-6 border border-white/40 dark:border-white/[0.08] shadow-2xl shadow-black/[0.08] space-y-4 max-h-[90vh] overflow-y-auto"
+        className="relative w-full max-w-md bg-surface/95 rounded-2xl p-6 border border-white/40 dark:border-white/[0.08] shadow-2xl shadow-black/[0.08] space-y-4 max-h-[90vh] overflow-y-auto"
       >
-        <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">
+        <h2 className="text-lg font-bold text-ink">
           {liability ? "Edit Liability" : "Add Liability"}
         </h2>
 
         <div>
-          <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Name</label>
+          <label className="text-sm font-medium text-ink">Name</label>
           <input
             type="text"
             value={form.name}
             onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
             placeholder="e.g. Home Loan - SBI"
-            className="mt-1 w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+            className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             required
           />
         </div>
 
         <div>
-          <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Type</label>
+          <label className="text-sm font-medium text-ink">Type</label>
           <div className="grid grid-cols-3 gap-2 mt-2">
             {/* Legacy types stay pickable only on rows that already use them. */}
             {LIABILITY_TYPES.filter(type => !isLegacyType(type) || type.id === form.liability_type).map(type => (
@@ -430,108 +430,108 @@ function AddLiabilityModal({
                 key={type.id}
                 type="button"
                 onClick={() => setForm(prev => ({ ...prev, liability_type: type.id }))}
-                className={`flex flex-col items-center gap-1 p-2.5 rounded-xl text-center transition-all ${
+                className={`flex flex-col items-center gap-1 p-2.5 rounded-xl text-center transition ${
                   form.liability_type === type.id
-                    ? "bg-[#1d1d1f]/[0.08] dark:bg-white/[0.12] border-2 border-[#1d1d1f] dark:border-white"
-                    : "bg-white/50 dark:bg-[#2c2c2e] border-2 border-transparent"
+                    ? "bg-ink-06 dark:bg-white/[0.12] border-2 border-ink dark:border-white"
+                    : "bg-surface border-2 border-transparent"
                 }`}
               >
-                <CategoryIcon name={type.icon} className="w-4 h-4 text-[#1d1d1f] dark:text-white" />
-                <span className="text-[10px] text-[#86868b] leading-tight">{type.label}</span>
+                <CategoryIcon name={type.icon} className="w-4 h-4 text-ink" />
+                <span className="text-[10px] text-ink-44 leading-tight">{type.label}</span>
               </button>
             ))}
           </div>
-          <p className="text-[11px] text-[#86868b] mt-2">
+          <p className="text-[11px] text-ink-44 mt-2">
             Credit cards are tracked under{" "}
             <Link href="/dashboard/accounts" className="underline underline-offset-2">Accounts</Link>
-            {" "}— their dues count as liabilities automatically.
+            {" "}, their dues count as liabilities automatically.
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Outstanding Amount</label>
+            <label className="text-sm font-medium text-ink">Outstanding Amount</label>
             <input
               type="number"
               value={form.outstanding_amount}
               onChange={(e) => setForm(prev => ({ ...prev, outstanding_amount: e.target.value }))}
               placeholder="₹"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
               required
             />
           </div>
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Original Amount</label>
+            <label className="text-sm font-medium text-ink">Original Amount</label>
             <input
               type="number"
               value={form.original_amount}
               onChange={(e) => setForm(prev => ({ ...prev, original_amount: e.target.value }))}
               placeholder="₹"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Interest Rate (%)</label>
+            <label className="text-sm font-medium text-ink">Interest Rate (%)</label>
             <input
               type="number"
               step="0.01"
               value={form.interest_rate}
               onChange={(e) => setForm(prev => ({ ...prev, interest_rate: e.target.value }))}
               placeholder="8.5"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">EMI Amount</label>
+            <label className="text-sm font-medium text-ink">EMI Amount</label>
             <input
               type="number"
               value={form.emi_amount}
               onChange={(e) => setForm(prev => ({ ...prev, emi_amount: e.target.value }))}
               placeholder="₹/month"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Start Date</label>
+            <label className="text-sm font-medium text-ink">Start Date</label>
             <input
               type="date"
               value={form.start_date}
               onChange={(e) => setForm(prev => ({ ...prev, start_date: e.target.value }))}
               onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] text-sm text-[#1d1d1f] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 dark:[color-scheme:dark]"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
             />
           </div>
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">End Date</label>
+            <label className="text-sm font-medium text-ink">End Date</label>
             <input
               type="date"
               value={form.end_date}
               onChange={(e) => setForm(prev => ({ ...prev, end_date: e.target.value }))}
               onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] text-sm text-[#1d1d1f] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 dark:[color-scheme:dark]"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
             />
           </div>
         </div>
 
         <div>
-          <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Notes (optional)</label>
+          <label className="text-sm font-medium text-ink">Notes (optional)</label>
           <textarea
             value={form.notes}
             onChange={(e) => setForm(prev => ({ ...prev, notes: e.target.value }))}
             placeholder="Any additional details..."
             rows={2}
-            className="mt-1 w-full px-4 py-3 rounded-xl bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 resize-none"
+            className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 resize-none"
           />
         </div>
 
         {error && (
-          <p className="text-sm text-rose-600 dark:text-rose-400 bg-rose-500/10 rounded-xl px-4 py-2.5">
+          <p className="text-sm text-loss bg-loss/10 rounded-xl px-4 py-2.5">
             {error}
           </p>
         )}
@@ -540,14 +540,14 @@ function AddLiabilityModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-3 rounded-xl text-sm font-medium text-[#1d1d1f] dark:text-white bg-white/50 dark:bg-[#2c2c2e] border border-white/40 dark:border-white/[0.06] hover:bg-white/70 dark:hover:bg-[#3a3a3c] transition-all"
+            className="flex-1 py-3 rounded-xl text-sm font-medium text-ink bg-surface border border-white/40 dark:border-white/[0.06] hover:bg-surface transition"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving || !form.name || !form.outstanding_amount}
-            className="flex-1 py-3 rounded-xl text-sm font-medium text-white bg-[#1d1d1f] hover:bg-[#2d2d2f] disabled:opacity-50 transition-all"
+            className="flex-1 py-3 rounded-xl text-sm font-medium text-primary-foreground bg-ink hover:bg-ink disabled:opacity-50 transition"
           >
             {saving ? "Saving..." : liability ? "Update" : "Add Liability"}
           </button>

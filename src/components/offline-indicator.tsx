@@ -20,7 +20,7 @@ export function OfflineIndicator() {
         <div className="fixed top-16 left-1/2 -translate-x-1/2 z-[101] animate-in slide-in-from-top">
           <button
             onClick={applyUpdate}
-            className="flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/90 text-white text-sm font-medium shadow-lg backdrop-blur-xl hover:bg-indigo-600/90 transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-primary-foreground text-sm font-medium shadow-lg hover:bg-ink transition-colors cursor-pointer"
           >
             <Download size={16} />
             <span>New version available · Tap to update</span>
@@ -30,7 +30,7 @@ export function OfflineIndicator() {
 
       {storageWarning && !storageDismissed && (
         <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] animate-in slide-in-from-bottom">
-          <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/90 text-white text-sm font-medium shadow-lg backdrop-blur-xl">
+          <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-accent/90 text-white text-sm font-medium shadow-lg">
             <HardDrive size={16} />
             <span>Storage {storageUsage}% full</span>
             <button
@@ -68,10 +68,10 @@ export function SyncButton({ onSync }: { onSync: () => void }) {
   const isOffline = status === "offline"
   const hasError = status === "error"
 
-  let color = "text-[#1d1d1f] dark:text-white"
-  if (spinning) color = "text-[#1d1d1f] dark:text-white"
-  else if (isOffline) color = "text-amber-500"
-  else if (hasError) color = "text-red-500"
+  let color = "text-ink"
+  if (spinning) color = "text-ink"
+  else if (isOffline) color = "text-accent"
+  else if (hasError) color = "text-loss"
 
   const title = isOffline
     ? `Offline${pending > 0 ? ` · ${pending} pending` : ""}`
@@ -89,7 +89,7 @@ export function SyncButton({ onSync }: { onSync: () => void }) {
       disabled={spinning || isOffline}
       title={title}
       suppressHydrationWarning
-      className={`relative p-2 rounded-xl transition-all duration-200 hover:bg-white/60 dark:hover:bg-white/[0.06] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${color}`}
+      className={`relative p-2 rounded-xl transition duration-200 hover:bg-surface dark:hover:bg-white/[0.06] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer ${color}`}
     >
       {isOffline ? (
         <WifiOff className="w-[18px] h-[18px]" strokeWidth={1.5} />
@@ -100,7 +100,7 @@ export function SyncButton({ onSync }: { onSync: () => void }) {
         />
       )}
       {pending > 0 && !spinning && (
-        <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-amber-500 text-white text-[10px] font-bold leading-none">
+        <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-accent text-white text-[10px] font-bold leading-none">
           {pending}
         </span>
       )}

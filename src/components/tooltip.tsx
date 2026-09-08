@@ -123,7 +123,7 @@ export function Tooltip({ label, children, side = "top", delay = 450 }: Readonly
             id={tooltipId}
             role="tooltip"
             style={{ position: "fixed", top: coords.top, left: coords.left, transform: TRANSLATE[side] }}
-            className="tooltip-pop pointer-events-none z-[100] max-w-xs whitespace-nowrap rounded-lg border border-white/10 bg-[#1d1d1f]/95 px-2.5 py-1.5 text-xs font-medium text-white shadow-lg shadow-black/25 backdrop-blur-sm dark:bg-[#3a3a3c]/95"
+            className="tooltip-pop pointer-events-none z-[100] max-w-xs whitespace-nowrap rounded-lg border border-white/10 bg-ink/95 px-2.5 py-1.5 text-xs font-medium text-primary-foreground shadow-lg shadow-black/25/95"
           >
             {label}
           </span>,

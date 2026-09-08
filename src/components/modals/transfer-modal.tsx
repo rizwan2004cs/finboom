@@ -81,7 +81,7 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
       return
     }
     if (!isValidISODate(form.date) || isFutureISODate(form.date)) {
-      setError("Pick a valid date — it cannot be in the future.")
+      setError("Pick a valid date: it cannot be in the future.")
       return
     }
     // Both legs must fall on/after their account's opening as-of date, or the
@@ -89,7 +89,7 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
     const fromAcc = accounts.find(a => a.id === form.from_id)
     const toAcc = accounts.find(a => a.id === form.to_id)
     if (!fromAcc || !toAcc) {
-      setError("One of these accounts no longer exists — pick again.")
+      setError("One of these accounts no longer exists: pick again.")
       return
     }
     const floor = [fromAcc, toAcc]
@@ -97,7 +97,7 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
       .sort()
       .pop()!
     if (form.date < floor) {
-      setError(`These accounts track balances from ${floor} — pick a date on or after it.`)
+      setError(`These accounts track balances from ${floor}: pick a date on or after it.`)
       return
     }
     setError(null)
@@ -183,23 +183,23 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
 
   return (
     <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full sm:max-w-md bg-[#ffffff] dark:bg-[#1c1c1e] rounded-t-3xl sm:rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative w-full sm:max-w-md bg-surface rounded-t-3xl sm:rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl max-h-[90vh] overflow-y-auto no-scrollbar">
         <div className="sm:hidden flex justify-center pt-3">
           <div className="w-10 h-1 rounded-full bg-black/[0.08] dark:bg-white/[0.12]" />
         </div>
 
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
-          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">{payingCard ? "Pay Card Bill" : "Transfer Money"}</h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all">
-            <X className="w-5 h-5 text-[#86868b]" />
+          <h2 className="text-lg font-bold text-ink">{payingCard ? "Pay Card Bill" : "Transfer Money"}</h2>
+          <button onClick={onClose} className="p-2 rounded-full hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition">
+            <X className="w-5 h-5 text-ink-44" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 pb-8 sm:pb-5 space-y-4">
           {/* From / To */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">From</label>
+            <label className="text-sm font-medium text-ink">From</label>
             <CustomSelect
               value={form.from_id}
               onChange={(val) => { setForm(prev => ({ ...prev, from_id: val })); setError(null) }}
@@ -210,10 +210,10 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
             />
           </div>
           <div className="flex justify-center -my-1">
-            <ArrowDown className="w-4 h-4 text-[#86868b]" />
+            <ArrowDown className="w-4 h-4 text-ink-44" />
           </div>
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">To</label>
+            <label className="text-sm font-medium text-ink">To</label>
             <CustomSelect
               value={form.to_id}
               onChange={(val) => { setForm(prev => ({ ...prev, to_id: val })); setError(null) }}
@@ -226,7 +226,7 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
 
           {/* Amount */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Amount ({symbol})</label>
+            <label className="text-sm font-medium text-ink">Amount ({symbol})</label>
             <input
               type="number"
               required
@@ -236,21 +236,21 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
               value={form.amount}
               onChange={(e) => { setForm(prev => ({ ...prev, amount: e.target.value })); setError(null) }}
               placeholder="0"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-2xl font-bold text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 text-center"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-2xl font-bold text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 text-center"
             />
           </div>
 
           {payingCard && expensePortion > 0 && (
-            <p className="text-[11px] text-[#86868b] bg-[#f5f5f7] dark:bg-white/[0.06] rounded-xl px-3 py-2">
+            <p className="text-[11px] text-ink-44 bg-surface-sunken dark:bg-white/[0.06] rounded-xl px-3 py-2">
               {formatCurrency(expensePortion)} of this clears dues from before you started tracking this card, so it is
-              recorded as a <span className="font-medium text-[#1d1d1f] dark:text-white">Credit Card Bill</span> expense
+              recorded as a <span className="font-medium text-ink">Credit Card Bill</span> expense
               {enteredInr > expensePortion ? "; the rest was already logged when you spent it, so it moves as a transfer." : "."}
             </p>
           )}
 
           {/* Date */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Date</label>
+            <label className="text-sm font-medium text-ink">Date</label>
             <input
               type="date"
               required
@@ -258,24 +258,24 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
               value={form.date}
               onChange={(e) => { setForm(prev => ({ ...prev, date: e.target.value })); setError(null) }}
               onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 dark:[color-scheme:dark]"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
             />
           </div>
 
           {/* Note */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Note (optional)</label>
+            <label className="text-sm font-medium text-ink">Note (optional)</label>
             <input
               type="text"
               value={form.note}
               onChange={(e) => setForm(prev => ({ ...prev, note: e.target.value }))}
               placeholder={payingCard ? "e.g. August statement" : "e.g. ATM withdrawal"}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
 
           {error && (
-            <p className="text-sm text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-500/10 rounded-xl px-4 py-3">
+            <p className="text-sm text-loss bg-loss-wash rounded-xl px-4 py-3">
               Couldn&apos;t {payingCard ? "pay" : "transfer"}: {error}
             </p>
           )}
@@ -283,7 +283,7 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
           <button
             type="submit"
             disabled={saving || !form.amount || !form.from_id || !form.to_id || form.from_id === form.to_id}
-            className="w-full py-3 rounded-xl bg-[#1d1d1f] dark:bg-white/[0.12] text-white font-medium hover:opacity-90 transition-all disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-ink/[0.12] text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
           >
             {saving && <><Loader2 className="w-4 h-4 animate-spin inline mr-2" />{payingCard ? "Paying..." : "Transferring..."}</>}
             {!saving && (payingCard ? "Pay Bill" : "Transfer")}

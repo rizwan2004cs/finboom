@@ -17,12 +17,12 @@ const TYPE_ICONS: Record<string, typeof Bell> = {
 }
 
 const TYPE_COLORS: Record<string, string> = {
-  overdue_payment: "text-red-500",
-  due_approaching: "text-amber-500",
-  goal_milestone: "text-green-500",
-  large_transaction: "text-blue-500",
-  sip_reminder: "text-indigo-500",
-  budget_exceeded: "text-red-500",
+  overdue_payment: "text-loss",
+  due_approaching: "text-accent",
+  goal_milestone: "text-gain",
+  large_transaction: "text-ink-64",
+  sip_reminder: "text-ink-64",
+  budget_exceeded: "text-loss",
 }
 
 export function NotificationBell() {
@@ -146,11 +146,11 @@ export function NotificationBell() {
         <button
           onClick={toggleOpen}
           aria-label="Notifications"
-          className="relative p-2 rounded-full hover:bg-white/60 dark:hover:bg-white/[0.08] transition-all duration-200"
+          className="relative p-2 rounded-full hover:bg-surface dark:hover:bg-white/[0.08] transition duration-200"
         >
-          <Bell className="w-[18px] h-[18px] text-[#86868b]" strokeWidth={1.5} />
+          <Bell className="w-[18px] h-[18px] text-ink-44" strokeWidth={1.5} />
           {unreadCount > 0 && (
-            <span className="absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+            <span className="absolute top-1 right-1 w-4 h-4 bg-loss text-white text-[10px] font-bold rounded-full flex items-center justify-center">
               {unreadCount > 9 ? "9+" : unreadCount}
             </span>
           )}
@@ -158,27 +158,27 @@ export function NotificationBell() {
       </Tooltip>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-72 sm:w-72 max-h-[360px] rounded-2xl bg-white/95 dark:bg-[#1c1c1e]/95 backdrop-blur-xl shadow-2xl shadow-black/[0.12] border border-black/[0.06] dark:border-white/[0.08] overflow-hidden z-50">
+        <div className="absolute right-0 top-full mt-2 w-72 sm:w-72 max-h-[360px] overlay-panel overflow-hidden z-50">
           {/* Header */}
           <div className="flex items-center justify-between px-3 py-2.5 border-b border-black/[0.04] dark:border-white/[0.06]">
-            <h3 className="text-[13px] font-semibold text-[#1d1d1f] dark:text-white">Notifications</h3>
+            <h3 className="text-[13px] font-semibold text-ink">Notifications</h3>
             <div className="flex items-center gap-1">
               {unreadCount > 0 && (
                 <button
                   onClick={markAllRead}
-                  className="p-1.5 rounded-lg hover:bg-white/60 dark:hover:bg-white/[0.08] transition-all"
+                  className="p-1.5 rounded-lg hover:bg-surface dark:hover:bg-white/[0.08] transition"
                   title="Mark all read"
                 >
-                  <Check className="w-3.5 h-3.5 text-[#86868b]" />
+                  <Check className="w-3.5 h-3.5 text-ink-44" />
                 </button>
               )}
               {notifications.length > 0 && (
                 <button
                   onClick={clearAll}
-                  className="p-1.5 rounded-lg hover:bg-white/60 dark:hover:bg-white/[0.08] transition-all"
+                  className="p-1.5 rounded-lg hover:bg-surface dark:hover:bg-white/[0.08] transition"
                   title="Clear all"
                 >
-                  <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                  <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                 </button>
               )}
             </div>
@@ -188,34 +188,34 @@ export function NotificationBell() {
           <div className="overflow-y-auto max-h-[300px]">
             {notifications.length === 0 ? (
               <div className="py-8 text-center">
-                <Bell className="w-6 h-6 text-[#86868b]/40 mx-auto mb-2" />
-                <p className="text-[11px] text-[#86868b]">No notifications yet</p>
+                <Bell className="w-6 h-6 text-ink-44/40 mx-auto mb-2" />
+                <p className="text-[11px] text-ink-44">No notifications yet</p>
               </div>
             ) : (
               notifications.map((n) => {
                 const Icon = TYPE_ICONS[n.type] || Bell
-                const color = TYPE_COLORS[n.type] || "text-[#86868b]"
+                const color = TYPE_COLORS[n.type] || "text-ink-44"
                 return (
                   <button
                     key={n.id}
                     onClick={() => markRead(n.id)}
-                    className={`w-full flex items-start gap-2.5 px-3 py-2.5 text-left hover:bg-white/40 dark:hover:bg-white/[0.04] transition-all ${
-                      !n.read ? "bg-blue-50/50 dark:bg-blue-500/[0.05]" : ""
+                    className={`w-full flex items-start gap-2.5 px-3 py-2.5 text-left hover:bg-surface dark:hover:bg-white/[0.04] transition ${
+                      !n.read ? "bg-ink-06/50" : ""
                     }`}
                   >
-                    <div className={`mt-0.5 p-1.5 rounded-full bg-[#f5f5f7] dark:bg-white/[0.06] ${color}`}>
+                    <div className={`mt-0.5 p-1.5 rounded-full bg-surface-sunken dark:bg-white/[0.06] ${color}`}>
                       <Icon className="w-3.5 h-3.5" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[13px] font-medium text-[#1d1d1f] dark:text-white leading-tight">
+                      <p className="text-[13px] font-medium text-ink leading-tight">
                         {n.title}
                       </p>
-                      <p className="text-[12px] text-[#86868b] leading-tight mt-0.5 line-clamp-2">
+                      <p className="text-[12px] text-ink-44 leading-tight mt-0.5 line-clamp-2">
                         {n.body}
                       </p>
-                      <p className="text-[11px] text-[#86868b]/60 mt-1">{timeAgo(n.created_at)}</p>
+                      <p className="text-[11px] text-ink-44/60 mt-1">{timeAgo(n.created_at)}</p>
                     </div>
-                    {!n.read && <span className="mt-2 w-2 h-2 rounded-full bg-blue-500 flex-shrink-0" />}
+                    {!n.read && <span className="mt-2 w-2 h-2 rounded-full bg-ink-64 flex-shrink-0" />}
                   </button>
                 )
               })

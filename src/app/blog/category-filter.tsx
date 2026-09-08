@@ -19,10 +19,10 @@ export function BlogCategoryFilter({
     <div className="flex flex-wrap gap-2">
       <Link
         href={basePath}
-        className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+        className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition duration-200 ${
           !active
-            ? "bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f]"
-            : "bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#6e6e73] dark:text-[#98989d] hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c]"
+            ? "bg-ink text-primary-foreground"
+            : "bg-surface-sunken text-ink-64 hover:bg-ink-06"
         }`}
       >
         All
@@ -31,10 +31,10 @@ export function BlogCategoryFilter({
         <Link
           key={cat}
           href={`${basePath}?category=${cat}`}
-          className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition-all duration-200 ${
+          className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition duration-200 ${
             active === cat
-              ? "bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f]"
-              : "bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#6e6e73] dark:text-[#98989d] hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c]"
+              ? "bg-ink text-primary-foreground"
+              : "bg-surface-sunken text-ink-64 hover:bg-ink-06"
           }`}
         >
           {labels[cat] || cat}

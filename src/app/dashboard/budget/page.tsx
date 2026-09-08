@@ -264,8 +264,8 @@ export default function BudgetPage() {
       {/* Header */}
       <div className="flex items-center justify-between" data-tour-el="budget-header">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f] dark:text-white">Budget</h1>
-          <p className="text-sm text-[#86868b]">Plan your monthly spending</p>
+          <h1 className="text-xl font-bold text-ink">Budget</h1>
+          <p className="text-sm text-ink-44">Plan your monthly spending</p>
         </div>
         <button
           onClick={() => { setShowAddCategory(!showAddCategory); setSelectedCategory(null); setNewAmount("") }}
@@ -278,14 +278,14 @@ export default function BudgetPage() {
 
       {/* Month Picker */}
       <div className="flex items-center justify-center gap-4">
-        <button onClick={() => navigateMonth(-1)} className="p-2 rounded-xl hover:bg-[#f5f5f7] dark:hover:bg-[#2c2c2e] transition-all">
-          <ChevronLeft className="w-5 h-5 text-[#1d1d1f] dark:text-white" />
+        <button onClick={() => navigateMonth(-1)} className="p-2 rounded-xl hover:bg-surface-sunken transition">
+          <ChevronLeft className="w-5 h-5 text-ink" />
         </button>
-        <span className="text-sm font-semibold text-[#1d1d1f] dark:text-white min-w-[140px] text-center">
+        <span className="text-sm font-semibold text-ink min-w-[140px] text-center">
           {monthLabel}
         </span>
-        <button onClick={() => navigateMonth(1)} className="p-2 rounded-xl hover:bg-[#f5f5f7] dark:hover:bg-[#2c2c2e] transition-all">
-          <ChevronRight className="w-5 h-5 text-[#1d1d1f] dark:text-white" />
+        <button onClick={() => navigateMonth(1)} className="p-2 rounded-xl hover:bg-surface-sunken transition">
+          <ChevronRight className="w-5 h-5 text-ink" />
         </button>
       </div>
 
@@ -294,31 +294,31 @@ export default function BudgetPage() {
         <div className="liquid-glass rounded-2xl p-5">
           <div className="flex items-center justify-between mb-2">
             <div>
-              <p className="text-sm text-[#86868b]">
+              <p className="text-sm text-ink-44">
                 Spent this month
               </p>
-              <p className="text-lg font-bold text-[#1d1d1f] dark:text-white">
+              <p className="text-lg font-bold text-ink">
                 {formatCurrency(budgetedSpent)}{" "}
-                <span className="text-sm font-normal text-[#86868b]">
+                <span className="text-sm font-normal text-ink-44">
                   of {formatCurrency(totalBudget)} planned
                 </span>
               </p>
             </div>
-            <span className="text-xs text-[#86868b]">
+            <span className="text-xs text-ink-44">
               Day {currentDay} of {daysInMonth}
             </span>
           </div>
           {/* Progress bar */}
-          <div className="w-full h-2 bg-[#f5f5f7] dark:bg-[#2c2c2e] rounded-full overflow-hidden">
+          <div className="w-full h-2 bg-surface-sunken rounded-full overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${
-                overallPct > 90 ? "bg-red-500" : overallPct > 70 ? "bg-amber-500" : "bg-[#1d1d1f] dark:bg-white"
+              className={`h-full rounded-full transition duration-300 ${
+                overallPct > 90 ? "bg-loss" : overallPct > 70 ? "bg-accent" : "bg-ink"
               }`}
               style={{ width: `${overallPct}%` }}
             />
           </div>
           {totalBudget > 0 && (
-            <p className="text-xs text-[#86868b] mt-2">
+            <p className="text-xs text-ink-44 mt-2">
               {formatCurrency(Math.max(totalBudget - budgetedSpent, 0))} remaining
             </p>
           )}
@@ -328,11 +328,11 @@ export default function BudgetPage() {
       {/* Empty State */}
       {budgets.length === 0 && (
         <div className="liquid-glass rounded-2xl p-6">
-          <div className="flex items-start gap-3 bg-blue-50 dark:bg-blue-500/10 rounded-xl p-4 mb-4">
-            <Info className="w-5 h-5 text-blue-500 mt-0.5 shrink-0" />
+          <div className="flex items-start gap-3 bg-ink-06 rounded-xl p-4 mb-4">
+            <Info className="w-5 h-5 text-ink-64 mt-0.5 shrink-0" />
             <div>
-              <p className="text-sm font-medium text-[#1d1d1f] dark:text-white">No budget for {monthLabel}</p>
-              <p className="text-xs text-[#86868b] mt-0.5">
+              <p className="text-sm font-medium text-ink">No budget for {monthLabel}</p>
+              <p className="text-xs text-ink-44 mt-0.5">
                 Set spending limits per category to track where your money goes.
               </p>
             </div>
@@ -342,7 +342,7 @@ export default function BudgetPage() {
             <button
               onClick={autoSuggest}
               disabled={loadingAction === "suggest"}
-              className="flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white text-sm font-medium hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all disabled:opacity-50"
+              className="flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-surface-sunken text-ink text-sm font-medium hover:bg-ink-06 transition disabled:opacity-50"
             >
               <Sparkles className="w-4 h-4" />
               {loadingAction === "suggest" ? "Analyzing..." : "Auto-suggest"}
@@ -350,7 +350,7 @@ export default function BudgetPage() {
             <button
               onClick={copyFromLastMonth}
               disabled={loadingAction === "copy"}
-              className="flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#1d1d1f] dark:text-white text-sm font-medium hover:bg-[#e8e8ed] dark:hover:bg-[#3a3a3c] transition-all disabled:opacity-50"
+              className="flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl bg-surface-sunken text-ink text-sm font-medium hover:bg-ink-06 transition disabled:opacity-50"
             >
               <Copy className="w-4 h-4" />
               {loadingAction === "copy" ? "Copying..." : "Copy last month"}
@@ -362,7 +362,7 @@ export default function BudgetPage() {
       {/* Add Category Panel */}
       {showAddCategory && (
         <div className="liquid-glass rounded-2xl p-5 space-y-3">
-          <h3 className="text-sm font-semibold text-[#1d1d1f] dark:text-white">Add budget category</h3>
+          <h3 className="text-sm font-semibold text-ink">Add budget category</h3>
 
           {/* Category chips */}
           <div className="flex flex-wrap gap-2">
@@ -372,10 +372,10 @@ export default function BudgetPage() {
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition ${
                     selectedCategory === cat.id
-                      ? "bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f]"
-                      : "bg-[#f5f5f7] dark:bg-[#2c2c2e] text-[#6e6e73] dark:text-[#aeaeb2] hover:text-[#1d1d1f] dark:hover:text-white"
+                      ? "bg-ink text-primary-foreground"
+                      : "bg-surface-sunken text-ink-64 hover:text-ink dark:hover:text-primary-foreground"
                   }`}
                 >
                   {catDef && <CategoryIcon name={catDef.icon} size="sm" />}
@@ -386,7 +386,7 @@ export default function BudgetPage() {
           </div>
 
           {availableCategories.length === 0 && (
-            <p className="text-xs text-[#86868b]">All categories have budgets already.</p>
+            <p className="text-xs text-ink-44">All categories have budgets already.</p>
           )}
 
           {/* Amount input */}
@@ -397,14 +397,14 @@ export default function BudgetPage() {
                 placeholder="Amount"
                 value={newAmount}
                 onChange={e => setNewAmount(e.target.value)}
-                className="flex-1 px-3 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-sm text-[#1d1d1f] dark:text-white border-0 focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                className="flex-1 px-3 py-2.5 rounded-xl bg-surface-sunken text-sm text-ink border-0 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
                 onKeyDown={e => e.key === "Enter" && addBudget()}
                 autoFocus
               />
               <button
                 onClick={addBudget}
                 disabled={!newAmount || insertBudget.isPending}
-                className="px-4 py-2.5 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] text-sm font-medium disabled:opacity-50"
+                className="px-4 py-2.5 rounded-xl bg-ink text-primary-foreground text-sm font-medium disabled:opacity-50"
               >
                 Add
               </button>
@@ -419,7 +419,7 @@ export default function BudgetPage() {
           <button
             onClick={autoSuggest}
             disabled={!!loadingAction}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-xs font-medium text-[#6e6e73] dark:text-[#aeaeb2] hover:text-[#1d1d1f] dark:hover:text-white transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken text-xs font-medium text-ink-64 hover:text-ink dark:hover:text-white transition disabled:opacity-50"
           >
             <Sparkles className="w-3.5 h-3.5" />
             Auto-suggest
@@ -427,7 +427,7 @@ export default function BudgetPage() {
           <button
             onClick={copyFromLastMonth}
             disabled={!!loadingAction}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#f5f5f7] dark:bg-[#2c2c2e] text-xs font-medium text-[#6e6e73] dark:text-[#aeaeb2] hover:text-[#1d1d1f] dark:hover:text-white transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-surface-sunken text-xs font-medium text-ink-64 hover:text-ink dark:hover:text-white transition disabled:opacity-50"
           >
             <Copy className="w-3.5 h-3.5" />
             Copy last month
@@ -456,14 +456,14 @@ export default function BudgetPage() {
             <div key={budget.id} className="liquid-glass rounded-2xl p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#f5f5f7] dark:bg-[#2c2c2e] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-lg bg-surface-sunken flex items-center justify-center">
                     {cat && <CategoryIcon name={cat.icon} size="sm" />}
                   </div>
                   <div>
-                    <p className="text-sm font-medium text-[#1d1d1f] dark:text-white">
+                    <p className="text-sm font-medium text-ink">
                       {cat?.label || budget.category}
                     </p>
-                    <p className="text-xs text-[#86868b]">{pct.toFixed(0)}% used</p>
+                    <p className="text-xs text-ink-44">{pct.toFixed(0)}% used</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
@@ -473,19 +473,19 @@ export default function BudgetPage() {
                         type="number"
                         value={editAmount}
                         onChange={e => setEditAmount(e.target.value)}
-                        className="w-20 px-2 py-1 rounded-lg bg-[#f5f5f7] dark:bg-[#2c2c2e] text-xs text-[#1d1d1f] dark:text-white border-0 focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                        className="w-20 px-2 py-1 rounded-lg bg-surface-sunken text-xs text-ink border-0 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
                         onKeyDown={e => e.key === "Enter" && saveEdit(budget.id)}
                         autoFocus
                       />
                       <button
                         onClick={() => saveEdit(budget.id)}
-                        className="px-2 py-1 rounded-lg bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] text-xs font-medium"
+                        className="px-2 py-1 rounded-lg bg-ink text-primary-foreground text-xs font-medium"
                       >
                         Save
                       </button>
                       <button
                         onClick={() => { setEditingId(null); setEditAmount("") }}
-                        className="px-2 py-1 rounded-lg text-xs text-[#86868b]"
+                        className="px-2 py-1 rounded-lg text-xs text-ink-44"
                       >
                         Cancel
                       </button>
@@ -496,18 +496,18 @@ export default function BudgetPage() {
                         <button
                           onClick={() => { setEditingId(budget.id); setEditAmount(String(budget.amount)) }}
                           aria-label="Edit budget"
-                          className="p-1.5 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-[#2c2c2e] transition-all"
+                          className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                         >
-                          <Pencil className="w-3.5 h-3.5 text-[#86868b]" />
+                          <Pencil className="w-3.5 h-3.5 text-ink-44" />
                         </button>
                       </Tooltip>
                       <Tooltip label="Delete budget" side="top">
                         <button
                           onClick={() => removeBudget(budget.id)}
                           aria-label="Delete budget"
-                          className="p-1.5 rounded-lg hover:bg-[#f5f5f7] dark:hover:bg-[#2c2c2e] transition-all"
+                          className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                         >
-                          <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                          <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                         </button>
                       </Tooltip>
                     </>
@@ -516,20 +516,20 @@ export default function BudgetPage() {
               </div>
 
               {/* Progress bar */}
-              <div className="w-full h-1.5 bg-[#f5f5f7] dark:bg-[#2c2c2e] rounded-full overflow-hidden mb-2">
+              <div className="w-full h-1.5 bg-surface-sunken rounded-full overflow-hidden mb-2">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${
-                    isOver ? "bg-red-500" : pct > 70 ? "bg-amber-500" : "bg-[#1d1d1f] dark:bg-white"
+                  className={`h-full rounded-full transition duration-300 ${
+                    isOver ? "bg-loss" : pct > 70 ? "bg-accent" : "bg-ink"
                   }`}
                   style={{ width: `${pct}%` }}
                 />
               </div>
 
-              <div className="flex justify-between text-xs text-[#86868b]">
+              <div className="flex justify-between text-xs text-ink-44">
                 <span>
                   {formatCurrency(spent)} / {formatCurrency(budgetAmt)}
                 </span>
-                <span className={isOver ? "text-red-500 font-medium" : ""}>
+                <span className={isOver ? "text-loss font-medium" : ""}>
                   {isOver
                     ? `${formatCurrency(spent - budgetAmt)} over`
                     : `${formatCurrency(remaining)} left`}

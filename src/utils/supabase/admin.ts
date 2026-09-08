@@ -26,7 +26,7 @@ export function createAdminClient() {
   if (!url || !secretKey) {
     throw new Error(
       "Missing NEXT_PUBLIC_SUPABASE_URL or a Supabase secret key " +
-        "(set SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY) — required for cross-user server jobs."
+        "(set SUPABASE_SECRET_KEY or SUPABASE_SERVICE_ROLE_KEY): required for cross-user server jobs."
     );
   }
 

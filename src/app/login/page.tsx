@@ -13,18 +13,18 @@ export default function LoginPage() {
       rootBox: "w-full !max-w-[360px] mx-auto",
       cardBox: "shadow-none w-full",
       card: "clerk-glass-card !rounded-3xl !shadow-none w-full !border-0 !bg-transparent !p-6",
-      headerTitle: "!text-[#1d1d1f] dark:!text-white !font-semibold !text-lg",
-      headerSubtitle: "!text-[#86868b] !text-sm",
+      headerTitle: "!text-ink dark:!text-white !font-semibold !text-lg",
+      headerSubtitle: "!text-ink-44 !text-sm",
       socialButtonsBlockButton:
-        "!rounded-xl !bg-white/60 dark:!bg-white/[0.08] !border !border-black/[0.06] dark:!border-white/[0.1] !backdrop-blur-md !shadow-sm hover:!shadow-md !transition-all hover:!scale-[1.02] hover:!bg-white/80 dark:hover:!bg-white/[0.12] !h-11",
-      socialButtonsBlockButtonText: "!text-[#1d1d1f] dark:!text-white !font-medium !text-sm",
+        "!rounded-xl !bg-surface dark:!bg-white/[0.08] !border !border-black/[0.06] dark:!border-white/[0.1] ! !shadow-sm hover:!shadow-md !transition hover:!scale-[1.02] hover:!bg-surface dark:hover:!bg-white/[0.12] !h-11",
+      socialButtonsBlockButtonText: "!text-ink dark:!text-white !font-medium !text-sm",
       dividerLine: "!bg-black/[0.08] dark:!bg-white/[0.1]",
-      dividerText: "!text-[#86868b] !text-xs",
-      formFieldLabel: "!text-[#1d1d1f] dark:!text-[#e5e5e7] !font-medium !text-sm",
+      dividerText: "!text-ink-44 !text-xs",
+      formFieldLabel: "!text-ink !font-medium !text-sm",
       formFieldInput:
-        "!rounded-xl !bg-white/60 dark:!bg-white/[0.06] !border !border-black/[0.08] dark:!border-white/[0.1] !backdrop-blur-sm !text-[#1d1d1f] dark:!text-white placeholder:!text-[#86868b]/60 focus:!ring-2 focus:!ring-black/[0.08] dark:focus:!ring-white/[0.15] focus:!border-transparent !transition-all !shadow-sm !h-11 !text-sm",
+        "!rounded-xl !bg-surface dark:!bg-white/[0.06] !border !border-black/[0.08] dark:!border-white/[0.1] ! !text-ink dark:!text-white placeholder:!text-ink-44/60 focus:!ring-2 focus:!ring-black/[0.08] dark:focus:!ring-white/[0.15] focus:!border-transparent !transition !shadow-sm !h-11 !text-sm",
       formButtonPrimary:
-        "!rounded-xl !bg-[#1d1d1f] dark:!bg-white !text-white dark:!text-[#1d1d1f] !font-semibold !shadow-lg hover:!shadow-xl !transition-all hover:!scale-[1.02] active:!scale-[0.98] !h-11 !text-sm",
+        "!rounded-xl !bg-ink dark:!bg-surface !text-primary-foreground dark:!text-ink !font-semibold !shadow-lg hover:!shadow-xl !transition hover:!scale-[1.02] active:!scale-[0.98] !h-11 !text-sm",
       footer: "hidden",
       alternativeMethods: "hidden",
       logoBox: "hidden",
@@ -37,21 +37,21 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#e8eaf0] via-[#f0eef5] to-[#eaf4f0] dark:from-[#0a0a0a] dark:via-[#111113] dark:to-[#0d0d0f] mesh-bg px-4">
+    <div className="min-h-screen flex items-center justify-center bg-paper px-4">
       <div className="w-full max-w-[380px]">
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link href="/" className="text-3xl font-bold tracking-[-0.5px] text-[#1d1d1f] dark:text-white">
+          <Link href="/" className="text-3xl font-bold tracking-[-0.5px] text-ink">
             FinBoom
           </Link>
-          <p className="mt-2 text-[#86868b] text-sm">
+          <p className="mt-2 text-ink-44 text-sm">
             {mode === "signin" ? "Sign in to track your wealth" : "Create your account"}
           </p>
         </div>
 
         {/* Clerk component */}
         <div className="flex justify-center relative">
-          {/* Skeleton loader — shown while Clerk loads */}
+          {/* Skeleton loader: shown while Clerk loads */}
           {!loaded && (
             <div className="w-full clerk-glass-card rounded-3xl p-8 animate-pulse">
               <div className="flex flex-col items-center gap-4">
@@ -66,7 +66,7 @@ export default function LoginPage() {
               </div>
             </div>
           )}
-          {/* Clerk form — rendered once loaded */}
+          {/* Clerk form: rendered once loaded */}
           {loaded && (mode === "signin" ? (
             <SignIn
               routing="hash"
@@ -82,18 +82,18 @@ export default function LoginPage() {
           ))}
         </div>
 
-        {/* Toggle sign in / sign up — always visible */}
-        <p className="text-[13px] text-[#86868b] text-center mt-6">
+        {/* Toggle sign in / sign up: always visible */}
+        <p className="text-[13px] text-ink-44 text-center mt-6">
           {mode === "signin" ? "Don\u2019t have an account?" : "Already have an account?"}{" "}
           <button
             onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
-            className="text-[#1d1d1f] dark:text-white font-semibold hover:underline transition-colors"
+            className="text-ink font-semibold hover:underline transition-colors"
           >
             {mode === "signin" ? "Sign up" : "Sign in"}
           </button>
         </p>
 
-        <p className="text-[10px] text-[#86868b]/50 text-center mt-4">
+        <p className="text-[10px] text-ink-44/50 text-center mt-4">
           By signing in, you agree to our terms of use and privacy policy.
         </p>
       </div>

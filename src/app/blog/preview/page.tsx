@@ -90,11 +90,11 @@ export default function BlogPreviewPage() {
   const body = markdownToPortableText(SAMPLE_MARKDOWN)
 
   return (
-    <div className="min-h-screen bg-white dark:bg-black">
+    <div className="min-h-screen bg-paper">
       <header>
         <nav className="sticky top-0 z-50 glass-elevated border-b border-black/[0.04] dark:border-white/[0.06]">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-14 flex items-center justify-between">
-            <Link href="/" className="text-[22px] font-bold tracking-[-0.5px] text-[#1d1d1f] dark:text-white">
+            <Link href="/" className="text-[22px] font-bold tracking-[-0.5px] text-ink">
               FinBoom
             </Link>
             <span className="text-xs font-medium text-accent uppercase tracking-wider font-mono">
@@ -109,17 +109,17 @@ export default function BlogPreviewPage() {
           <span className="text-xs font-medium text-accent uppercase tracking-wider font-mono">
             Guides
           </span>
-          <span className="text-[#86868b] dark:text-[#636366]">·</span>
-          <span className="text-xs text-[#86868b] dark:text-[#636366] font-mono">
+          <span className="text-ink-44">·</span>
+          <span className="text-xs text-ink-44 font-mono">
             visual-first sample
           </span>
         </div>
 
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-white leading-tight font-serif">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink leading-tight">
           How to Budget Your Salary in India: The 50-30-20 System
         </h1>
-        <p className="mt-4 text-lg text-[#6e6e73] dark:text-[#98989d]">
-          A skimmable walkthrough — read the brief and the diagrams in 60 seconds, or dive into the prose for depth.
+        <p className="mt-4 text-lg text-ink-64">
+          A skimmable walkthrough: read the brief and the diagrams in 60 seconds, or dive into the prose for depth.
         </p>
 
         <div className="mt-10 prose-lg">

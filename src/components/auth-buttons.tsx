@@ -51,7 +51,7 @@ export function HeroCTA() {
 
   return (
     <Link href="/login" className="liquid-glass-btn-primary px-7 py-3 text-[17px]">
-      Get Started — It&apos;s Free
+      Get Started. It&apos;s Free
     </Link>
   )
 }

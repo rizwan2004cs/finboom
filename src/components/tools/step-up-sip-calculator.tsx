@@ -50,7 +50,7 @@ export function StepUpSipCalculator() {
           <SplitBar base={result.invested} gain={result.gains} />
           {extra > 0 && (
             <div className="rounded-xl bg-accent/[0.06] border border-accent/15 px-4 py-3">
-              <p className="text-sm text-[#1d1d1f] dark:text-white">
+              <p className="text-sm text-ink">
                 Stepping up {stepUp}% a year adds{" "}
                 <span className="font-semibold text-accent">{formatINR(extra)}</span> versus a flat SIP of {formatINRCompact(monthly)}/month.
               </p>

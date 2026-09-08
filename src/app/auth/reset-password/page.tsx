@@ -39,22 +39,22 @@ export default function ResetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#e8eaf0] via-[#f0eef5] to-[#eaf4f0] dark:from-[#0a0a0a] dark:via-[#111113] dark:to-[#0d0d0f] px-4">
+    <div className="min-h-screen flex items-center justify-center bg-paper px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <Link href="/" className="text-3xl font-bold tracking-[-0.5px] text-[#1d1d1f] dark:text-white">
+          <Link href="/" className="text-3xl font-bold tracking-[-0.5px] text-ink">
             FinBoom
           </Link>
-          <p className="mt-2 text-[#86868b] text-sm">Set your new password</p>
+          <p className="mt-2 text-ink-44 text-sm">Set your new password</p>
         </div>
 
         <div className="liquid-glass rounded-2xl p-6 space-y-4">
           {success ? (
             <div className="text-center py-4">
-              <p className="text-sm text-green-600 dark:text-green-400 font-medium">
+              <p className="text-sm text-gain font-medium">
                 Password updated successfully!
               </p>
-              <p className="text-xs text-[#86868b] mt-1">Redirecting to dashboard...</p>
+              <p className="text-xs text-ink-44 mt-1">Redirecting to dashboard...</p>
             </div>
           ) : (
             <form onSubmit={handleReset} className="space-y-3">
@@ -66,13 +66,13 @@ export default function ResetPasswordPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   minLength={6}
-                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white/60 dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-blue-500/30 transition-all"
+                  className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-surface/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-ink-64/30 transition"
                 />
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b]" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-44" />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[#86868b] hover:text-[#1d1d1f] dark:hover:text-white"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-44 hover:text-ink dark:hover:text-white"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -86,21 +86,21 @@ export default function ResetPasswordPage() {
                   onChange={(e) => setConfirm(e.target.value)}
                   required
                   minLength={6}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/60 dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-blue-500/30 transition-all"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-surface/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-ink-64/30 transition"
                 />
-                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#86868b]" />
+                <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-44" />
               </div>
 
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] text-sm font-medium hover:opacity-90 transition-all disabled:opacity-50"
+                className="w-full py-2.5 rounded-xl bg-ink text-primary-foreground text-sm font-medium hover:opacity-90 transition disabled:opacity-50"
               >
                 {loading ? "Updating..." : "Update Password"}
               </button>
 
               {error && (
-                <p className="text-xs text-red-500 text-center">{error}</p>
+                <p className="text-xs text-loss text-center">{error}</p>
               )}
             </form>
           )}

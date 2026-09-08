@@ -15,7 +15,7 @@ export type StatementRow = {
 }
 
 export type StatementOptions = {
-  heading: string // e.g. "SBI savings — Account Statement"
+  heading: string // e.g. "SBI savings. Account Statement"
   profileName: string
   periodLabel: string
   rows: StatementRow[]
@@ -158,8 +158,8 @@ export function downloadStatementPdf(opts: StatementOptions): void {
       head: [["Category", "Income", "Expense"]],
       body: opts.categorySummary.map((c) => [
         c.category,
-        c.income > 0 ? inr(c.income) : "—",
-        c.expense > 0 ? inr(c.expense) : "—",
+        c.income > 0 ? inr(c.income) : ",",
+        c.expense > 0 ? inr(c.expense) : ",",
       ]),
       startY: afterTable + 40,
       margin: { left: margin, right: margin },

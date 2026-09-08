@@ -33,12 +33,12 @@ export function Field({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-3">
-        <label className="text-sm font-medium text-[#1d1d1f] dark:text-white">{label}</label>
+        <label className="text-sm font-medium text-ink">{label}</label>
         {value !== undefined && (
           <span className="text-sm font-semibold tabular-nums text-accent">{value}</span>
         )}
       </div>
-      {hint && <p className="mt-0.5 text-xs text-[#86868b] dark:text-[#98989d]">{hint}</p>}
+      {hint && <p className="mt-0.5 text-xs text-ink-44">{hint}</p>}
       <div className="mt-2">{children}</div>
     </div>
   )
@@ -68,9 +68,9 @@ export function MoneyInput({
   ariaLabel?: string
 }>) {
   return (
-    <div className="flex items-center rounded-xl border border-black/10 dark:border-white/15 bg-white/60 dark:bg-white/[0.04] focus-within:ring-2 focus-within:ring-accent/40 transition-shadow">
+    <div className="flex items-center rounded-xl border border-black/10 dark:border-white/15 bg-surface/[0.04] focus-within:ring-2 focus-within:ring-accent/40 transition-shadow">
       {prefix && (
-        <span className="pl-3 pr-1 text-[#86868b] dark:text-[#98989d] select-none">{prefix}</span>
+        <span className="pl-3 pr-1 text-ink-44 select-none">{prefix}</span>
       )}
       <input
         type="number"
@@ -84,10 +84,10 @@ export function MoneyInput({
           const n = Number.parseFloat(e.target.value)
           onChange(Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : 0)
         }}
-        className="w-full bg-transparent px-2 py-2.5 text-[#1d1d1f] dark:text-white outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+        className="w-full bg-transparent px-2 py-2.5 text-ink outline-none tabular-nums [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
       />
       {suffix && (
-        <span className="pr-3 pl-1 text-[#86868b] dark:text-[#98989d] select-none whitespace-nowrap">
+        <span className="pr-3 pl-1 text-ink-44 select-none whitespace-nowrap">
           {suffix}
         </span>
       )}
@@ -141,10 +141,10 @@ export function Segmented<T extends string>({
           type="button"
           onClick={() => onChange(opt.value)}
           className={cn(
-            "px-3.5 py-1.5 text-sm font-medium rounded-[10px] transition-all",
+            "px-3.5 py-1.5 text-sm font-medium rounded-[10px] transition",
             value === opt.value
-              ? "bg-white dark:bg-white/15 text-[#1d1d1f] dark:text-white shadow-sm"
-              : "text-[#6e6e73] dark:text-[#98989d] hover:text-[#1d1d1f] dark:hover:text-white"
+              ? "bg-surface/15 text-ink shadow-sm"
+              : "text-ink-64 hover:text-ink dark:hover:text-white"
           )}
         >
           {opt.label}
@@ -169,7 +169,7 @@ export function Stat({
 }>) {
   return (
     <div className="min-w-0">
-      <p className="text-xs font-medium uppercase tracking-wide text-[#86868b] dark:text-[#98989d]">
+      <p className="text-xs font-medium uppercase tracking-wide text-ink-44">
         {label}
       </p>
       {/* break-all: a very long rupee figure must wrap inside its card, never
@@ -178,12 +178,12 @@ export function Stat({
         className={cn(
           "mt-1 font-semibold tabular-nums break-all",
           big ? "text-3xl md:text-4xl font-serif" : "text-xl",
-          accent ? "text-accent" : "text-[#1d1d1f] dark:text-white"
+          accent ? "text-accent" : "text-ink"
         )}
       >
         {value}
       </p>
-      {sub && <p className="mt-0.5 text-xs text-[#86868b] dark:text-[#98989d]">{sub}</p>}
+      {sub && <p className="mt-0.5 text-xs text-ink-44">{sub}</p>}
     </div>
   )
 }
@@ -206,12 +206,12 @@ export function SplitBar({
   return (
     <div>
       <div className="flex h-3 w-full overflow-hidden rounded-full bg-black/[0.06] dark:bg-white/[0.08]">
-        <div className="bg-[#86868b]" style={{ width: `${basePct}%` }} />
+        <div className="bg-ink-44" style={{ width: `${basePct}%` }} />
         <div className="bg-accent" style={{ width: `${gainPct}%` }} />
       </div>
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-[#6e6e73] dark:text-[#98989d]">
+      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-ink-64">
         <span className="inline-flex items-center gap-1.5">
-          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#86868b]" />
+          <span className="inline-block h-2.5 w-2.5 rounded-sm bg-ink-44" />
           {baseLabel} · {formatINR(base)}
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -225,6 +225,6 @@ export function SplitBar({
 
 export function Disclaimer({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <p className="text-xs leading-relaxed text-[#86868b] dark:text-[#98989d]">{children}</p>
+    <p className="text-xs leading-relaxed text-ink-44">{children}</p>
   )
 }

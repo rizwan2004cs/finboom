@@ -7,7 +7,7 @@ import { CategoryIcon } from "@/components/category-icon"
 export const metadata: Metadata = {
   title: "Free Financial Calculators",
   description:
-    "Free, fast financial calculators for India — SIP, step-up SIP, lumpsum, FD, XIRR, HRA exemption, and old-vs-new income tax regime. No sign-up required.",
+    "Free, fast financial calculators for India. SIP, step-up SIP, lumpsum, FD, XIRR, HRA exemption, and old-vs-new income tax regime. No sign-up required.",
   keywords: [
     "financial calculators",
     "sip calculator",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/tools" },
   openGraph: {
-    title: "Free Financial Calculators — FinBoom",
+    title: "Free Financial Calculators | FinBoom",
     description:
       "SIP, step-up SIP, lumpsum, FD, XIRR, HRA, and income-tax calculators. Free and instant.",
     url: absoluteUrl("/tools"),
@@ -44,11 +44,11 @@ export default function ToolsLandingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <div className="max-w-2xl">
-        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[#1d1d1f] dark:text-white font-serif">
+        <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-ink">
           Financial calculators
         </h1>
-        <p className="mt-4 text-lg text-[#6e6e73] dark:text-[#98989d]">
-          Free, instant, and built for India. Plan your investments, deposits, and taxes — no
+        <p className="mt-4 text-lg text-ink-64">
+          Free, instant, and built for India. Plan your investments, deposits, and taxes: no
           sign-up, no data stored. Then track it all for real in {SITE_NAME}.
         </p>
       </div>
@@ -63,28 +63,28 @@ export default function ToolsLandingPage() {
             <div className="flex items-center justify-center w-12 h-12 rounded-xl bg-black/[0.04] dark:bg-white/[0.06]">
               <CategoryIcon
                 name={tool.icon}
-                className="h-6 w-6 text-[#1d1d1f]/70 dark:text-white/80 transition-transform duration-500 group-hover:scale-110"
+                className="h-6 w-6 text-ink/70 dark:text-white/80 transition-transform duration-300 fine:group-hover:scale-110"
               />
             </div>
-            <h2 className="mt-4 text-lg font-semibold text-[#1d1d1f] dark:text-white group-hover:text-accent transition-colors">
+            <h2 className="mt-4 text-lg font-semibold text-ink group-hover:text-accent transition-colors">
               {tool.title}
             </h2>
-            <p className="mt-1.5 text-sm text-[#6e6e73] dark:text-[#98989d]">{tool.tagline}</p>
+            <p className="mt-1.5 text-sm text-ink-64">{tool.tagline}</p>
           </Link>
         ))}
       </div>
 
       <div className="mt-16 liquid-glass p-6 md:p-8">
-        <h2 className="text-xl font-semibold text-[#1d1d1f] dark:text-white">
+        <h2 className="text-xl font-semibold text-ink">
           From a quick estimate to a real plan
         </h2>
-        <p className="mt-2 text-[15px] text-[#6e6e73] dark:text-[#98989d] max-w-2xl">
+        <p className="mt-2 text-[15px] text-ink-64 max-w-2xl">
           Calculators are a great start. {SITE_NAME} helps you track your actual net worth, assets,
-          goals, and budgets in one private dashboard — free, offline-first, and made for India.
+          goals, and budgets in one private dashboard: free, offline-first, and made for India.
         </p>
         <Link
           href="/dashboard"
-          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#1d1d1f] dark:bg-white px-5 py-2.5 text-sm font-semibold text-white dark:text-[#1d1d1f] hover:-translate-y-0.5 active:scale-95 transition-all"
+          className="mt-4 inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-2.5 text-sm font-semibold text-primary-foreground fine:hover:-translate-y-0.5 active:scale-95 transition"
         >
           Open your dashboard
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>

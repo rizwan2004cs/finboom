@@ -6,7 +6,7 @@
 // dash/NA/blank placeholders. Returns 0 for anything non-numeric so a single
 // bad cell never produces NaN (which the old importer silently dropped).
 
-const BLANK_TOKENS = new Set(["", "-", "--", "—", "na", "n/a", "nil", "null", "none", "."])
+const BLANK_TOKENS = new Set(["", "-", "--", ",", "na", "n/a", "nil", "null", "none", "."])
 
 export function parseAmount(value: unknown): number {
   if (typeof value === "number") {

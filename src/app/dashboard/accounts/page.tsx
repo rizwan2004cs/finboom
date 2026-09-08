@@ -133,8 +133,8 @@ export default function AccountsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f]">Cash, Bank &amp; Cards</h1>
-          <p className="text-sm text-[#86868b]">
+          <h1 className="text-xl font-bold text-ink">Cash, Bank &amp; Cards</h1>
+          <p className="text-sm text-ink-44">
             {accounts.length > 0
               ? `${formatCurrency(totalBalance)} in ${cashAndBank.length} account${cashAndBank.length === 1 ? "" : "s"}${totalCardDues > 0 ? ` · ${formatCurrency(totalCardDues)} card dues` : ""}`
               : "Track where your money actually sits"}
@@ -144,7 +144,7 @@ export default function AccountsPage() {
           {accounts.length >= 2 && (
             <button
               onClick={() => { setTransferFromId(undefined); setShowTransfer(true) }}
-              className="flex items-center gap-1.5 liquid-glass rounded-full px-3 py-2 text-sm font-medium text-[#1d1d1f] hover:shadow-md transition-all"
+              className="flex items-center gap-1.5 liquid-glass rounded-full px-3 py-2 text-sm font-medium text-ink hover:shadow-md transition"
             >
               <ArrowLeftRight className="w-4 h-4" />
               <span className="hidden sm:inline">Transfer</span>
@@ -163,11 +163,11 @@ export default function AccountsPage() {
       {/* Account cards */}
       {accounts.length === 0 ? (
         <div className="liquid-glass rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mx-auto mb-3">
-            <Landmark className="w-6 h-6 text-[#86868b]" strokeWidth={1.5} />
+          <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
+            <Landmark className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
           </div>
-          <p className="font-medium text-[#1d1d1f]">No accounts yet</p>
-          <p className="text-sm text-[#86868b] mt-1">
+          <p className="font-medium text-ink">No accounts yet</p>
+          <p className="text-sm text-ink-44 mt-1">
             Add your cash drawer, bank accounts and credit cards, then tag transactions to keep every balance matching reality
           </p>
           <button
@@ -199,22 +199,22 @@ export default function AccountsPage() {
                     className="flex items-center gap-3 min-w-0 text-left flex-1"
                     aria-expanded={ledgerOpen}
                   >
-                    <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
-                      <AccountTypeIcon type={account.type} className="w-5 h-5 text-[#1d1d1f]" />
+                    <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center flex-shrink-0">
+                      <AccountTypeIcon type={account.type} className="w-5 h-5 text-ink" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-semibold text-[#1d1d1f] truncate">
+                      <p className="font-semibold text-ink truncate">
                         {account.name}
                         {primaryId === account.id && (
-                          <span className="ml-2 inline-block align-middle text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-400">
+                          <span className="ml-2 inline-block align-middle text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-accent/15 text-accent">
                             Default
                           </span>
                         )}
                       </p>
-                      <p className="text-xs text-[#86868b]">
+                      <p className="text-xs text-ink-44">
                         {card ? "Credit card" : account.type === "cash" ? "Cash" : "Bank"}
                         {card && dueLabel && outstanding > 0 && (
-                          <span className={daysToDue !== null && daysToDue <= 3 ? " text-red-600 dark:text-red-400 font-medium" : ""}>
+                          <span className={daysToDue !== null && daysToDue <= 3 ? " text-loss font-medium" : ""}>
                             {" "}· bill due {dueLabel}{daysToDue === 0 ? " (today)" : daysToDue !== null && daysToDue > 0 ? ` (${daysToDue}d)` : ""}
                           </span>
                         )}
@@ -223,19 +223,19 @@ export default function AccountsPage() {
                       </p>
                     </div>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#86868b] flex-shrink-0 transition-transform ${ledgerOpen ? "rotate-180" : ""}`}
+                      className={`w-4 h-4 text-ink-44 flex-shrink-0 transition-transform ${ledgerOpen ? "rotate-180" : ""}`}
                     />
                   </button>
                   <div className="text-right flex-shrink-0">
                     {/* Cards show dues (balance < 0 is money owed); cash/bank go red when overdrawn. */}
-                    <p className={`font-semibold ${balance < 0 ? "text-red-600 dark:text-red-400" : "text-[#1d1d1f]"}`}>
+                    <p className={`font-semibold ${balance < 0 ? "text-loss" : "text-ink"}`}>
                       {formatLedgerBalance(card, balance, formatCurrency)}
                     </p>
                     <div className="flex gap-1 mt-1 justify-end">
                       {!card && (
                         <button
                           onClick={() => togglePrimary(account)}
-                          className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                          className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                           aria-label={
                             primaryId === account.id
                               ? `Unset ${account.name} as default account`
@@ -246,62 +246,62 @@ export default function AccountsPage() {
                           <Star
                             className={`w-3.5 h-3.5 ${
                               primaryId === account.id
-                                ? "text-amber-500 fill-amber-500"
-                                : "text-[#86868b]"
+                                ? "text-accent fill-amber-500"
+                                : "text-ink-44"
                             }`}
                           />
                         </button>
                       )}
                       <button
                         onClick={() => setStatementAccountId(account.id)}
-                        className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                        className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                         aria-label={`Download ${account.name} statement`}
                         title="Download statement"
                       >
-                        <Download className="w-3.5 h-3.5 text-[#86868b]" />
+                        <Download className="w-3.5 h-3.5 text-ink-44" />
                       </button>
                       <button
                         onClick={() => setAdjustAccount(account)}
-                        className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                        className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                         aria-label={`Adjust ${account.name} balance`}
                       >
-                        <SlidersHorizontal className="w-3.5 h-3.5 text-[#86868b]" />
+                        <SlidersHorizontal className="w-3.5 h-3.5 text-ink-44" />
                       </button>
                       {accounts.length >= 2 && (
                         <button
                           onClick={() => { setTransferFromId(account.id); setShowTransfer(true) }}
-                          className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                          className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                           aria-label={`Transfer from ${account.name}`}
                         >
-                          <ArrowLeftRight className="w-3.5 h-3.5 text-[#86868b]" />
+                          <ArrowLeftRight className="w-3.5 h-3.5 text-ink-44" />
                         </button>
                       )}
                       <button
                         onClick={() => { setEditAccount(account); setShowAccountForm(true) }}
-                        className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                        className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                         aria-label={`Edit ${account.name}`}
                       >
-                        <Edit2 className="w-3.5 h-3.5 text-[#86868b]" />
+                        <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                       </button>
                       <button
                         onClick={() => deleteAccount(account)}
-                        className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                        className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                         aria-label={`Delete ${account.name}`}
                       >
-                        <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                        <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                       </button>
                     </div>
                   </div>
                 </div>
 
                 {card && outstanding > 0 && cashAndBank.length > 0 && (
-                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-[#f5f5f7]/80 dark:bg-white/[0.04] px-3 py-2">
-                    <p className="text-[12px] text-[#86868b] min-w-0 truncate">
+                  <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-surface-sunken/80 dark:bg-white/[0.04] px-3 py-2">
+                    <p className="text-[12px] text-ink-44 min-w-0 truncate">
                       {dueLabel ? `Bill of ${formatCurrency(outstanding)} due ${dueLabel}` : `${formatCurrency(outstanding)} outstanding`}
                     </p>
                     <button
                       onClick={() => setPayCard(account)}
-                      className="flex-shrink-0 text-[12px] font-medium px-3 py-1.5 rounded-lg bg-[#1d1d1f] text-white hover:opacity-90 transition-all"
+                      className="flex-shrink-0 text-[12px] font-medium px-3 py-1.5 rounded-lg bg-ink text-primary-foreground hover:opacity-90 transition"
                       aria-label={`Pay ${account.name} bill`}
                     >
                       Pay bill
@@ -313,23 +313,23 @@ export default function AccountsPage() {
                 {ledgerOpen && (
                   <div className="mt-4 pt-3 border-t border-black/[0.04] dark:border-white/[0.06]">
                     {ledger.length === 0 ? (
-                      <p className="text-sm text-[#86868b] text-center py-2">
-                        No transactions yet — tag a transaction with this account and it will show up here
+                      <p className="text-sm text-ink-44 text-center py-2">
+                        No transactions yet: tag a transaction with this account and it will show up here
                       </p>
                     ) : (
                       <div className="space-y-2">
                         {ledger.map(({ transaction: t, balanceAfter }) => (
                           <div key={t.id} className="flex items-center gap-3 text-sm">
                             <div className="flex-1 min-w-0">
-                              <p className="text-[#1d1d1f] truncate">{t.description || t.category}</p>
-                              <p className="text-[11px] text-[#86868b]">
+                              <p className="text-ink truncate">{t.description || t.category}</p>
+                              <p className="text-[11px] text-ink-44">
                                 {new Date(`${t.date}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                               </p>
                             </div>
-                            <p className={`font-medium tabular-nums ${t.type === "income" ? "text-green-700 dark:text-green-400" : "text-[#6e6e73] dark:text-[#aeaeb2]"}`}>
+                            <p className={`font-medium tabular-nums ${t.type === "income" ? "text-gain" : "text-ink-64"}`}>
                               {t.type === "income" ? "+" : "-"}{formatCurrency(Number(t.amount))}
                             </p>
-                            <p className="w-24 text-right text-[11px] text-[#86868b] tabular-nums">
+                            <p className="w-24 text-right text-[11px] text-ink-44 tabular-nums">
                               {formatLedgerBalance(card, balanceAfter, formatCurrency)}
                             </p>
                           </div>
@@ -337,10 +337,10 @@ export default function AccountsPage() {
                       </div>
                     )}
                     <div className="flex items-center justify-between mt-3 pt-2 border-t border-dashed border-black/[0.06] dark:border-white/[0.08]">
-                      <span className="text-[11px] text-[#86868b]">
+                      <span className="text-[11px] text-ink-44">
                         Opening {card ? "outstanding" : "balance"} ({new Date(`${account.opening_date}T00:00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })})
                       </span>
-                      <span className="text-[11px] text-[#86868b] tabular-nums">
+                      <span className="text-[11px] text-ink-44 tabular-nums">
                         {formatLedgerBalance(card, Number(account.opening_balance), formatCurrency)}
                       </span>
                     </div>

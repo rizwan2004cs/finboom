@@ -78,8 +78,8 @@ export default function GoalsPage() {
       {/* Header */}
       <div className="flex items-center justify-between" data-tour-el="goals-header">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f]">Goals</h1>
-          <p className="text-sm text-[#86868b]">Track your financial goals</p>
+          <h1 className="text-xl font-bold text-ink">Goals</h1>
+          <p className="text-sm text-ink-44">Track your financial goals</p>
         </div>
         <button
           onClick={() => { setEditGoal(null); setShowForm(true) }}
@@ -93,11 +93,11 @@ export default function GoalsPage() {
       {/* Goals List */}
       {goals.length === 0 ? (
         <div className="liquid-glass rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mx-auto mb-3">
-            <Target className="w-6 h-6 text-[#86868b]" strokeWidth={1.5} />
+          <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
+            <Target className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
           </div>
-          <p className="font-medium text-[#1d1d1f]">No goals set</p>
-          <p className="text-sm text-[#86868b] mt-1">
+          <p className="font-medium text-ink">No goals set</p>
+          <p className="text-sm text-ink-44 mt-1">
             Set goals like retirement, education, or dream home
           </p>
           <button
@@ -128,14 +128,14 @@ export default function GoalsPage() {
               <div key={goal.id} className="liquid-glass rounded-2xl p-5">
                 <div className="flex items-start justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-                      <Target className="w-5 h-5 text-[#1d1d1f]" strokeWidth={1.5} />
+                    <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center">
+                      <Target className="w-5 h-5 text-ink" strokeWidth={1.5} />
                     </div>
                     <div>
-                      <p className="font-semibold text-[#1d1d1f]">{goal.name}</p>
+                      <p className="font-semibold text-ink">{goal.name}</p>
                       <div className="flex items-center gap-2 mt-0.5">
-                        <Calendar className="w-3 h-3 text-[#86868b]" />
-                        <p className="text-xs text-[#86868b]">
+                        <Calendar className="w-3 h-3 text-ink-44" />
+                        <p className="text-xs text-ink-44">
                           {targetDate.toLocaleDateString("en-IN", { month: "short", year: "numeric" })}
                           {yearsLeft > 0 && ` (${yearsLeft.toFixed(1)} yrs left)`}
                         </p>
@@ -145,15 +145,15 @@ export default function GoalsPage() {
                   <div className="flex gap-1">
                     <button
                       onClick={() => { setEditGoal(goal); setShowForm(true) }}
-                      className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                      className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >
-                      <Edit2 className="w-3.5 h-3.5 text-[#86868b]" />
+                      <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
                     <button
                       onClick={() => deleteGoal(goal.id)}
-                      className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                      className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >
-                      <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                      <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
                   </div>
                 </div>
@@ -161,18 +161,18 @@ export default function GoalsPage() {
                 {/* Progress */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-[#86868b]">
+                    <span className="text-ink-44">
                       {formatCurrency(funded)} of {formatCurrency(target)}
                     </span>
-                    <span className="font-medium text-[#1d1d1f]">{Math.min(progress, 100).toFixed(0)}%</span>
+                    <span className="font-medium text-ink">{Math.min(progress, 100).toFixed(0)}%</span>
                   </div>
-                  <div className="h-2.5 bg-[#f5f5f7] rounded-full overflow-hidden">
+                  <div className="h-2.5 bg-surface-sunken rounded-full overflow-hidden">
                     <div
-                      className="h-full rounded-full transition-all duration-700 bg-[#1d1d1f]"
+                      className="h-full rounded-full transition duration-300 bg-ink"
                       style={{ width: `${Math.min(progress, 100)}%` }}
                     />
                   </div>
-                  <div className="flex items-center justify-between text-xs text-[#86868b]">
+                  <div className="flex items-center justify-between text-xs text-ink-44">
                     <span className="flex items-center gap-1">
                       <TrendingUp className="w-3 h-3" />
                       {formatCurrency(monthlyRequired)}/mo needed
@@ -265,37 +265,37 @@ function GoalFormModal({ goal, assets, onClose, onSave }: {
 
   return (
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <div className="relative w-full sm:max-w-md glass-elevated rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
         <div className="sm:hidden flex justify-center pt-3">
           <div className="w-10 h-1 rounded-full bg-black/[0.08] dark:bg-white/20" />
         </div>
 
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
-          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">
+          <h2 className="text-lg font-bold text-ink">
             {goal ? "Edit Goal" : "Add Goal"}
           </h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all">
-            <span className="text-[#515154] dark:text-[#98989d] text-lg">&times;</span>
+          <button onClick={onClose} className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
+            <span className="text-ink-64 text-lg">&times;</span>
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 pb-24 sm:pb-5 space-y-4">
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f]">Goal Name</label>
+            <label className="text-sm font-medium text-ink">Goal Name</label>
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
               placeholder="e.g. Retirement Fund"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium text-[#1d1d1f]">Target Amount</label>
+              <label className="text-sm font-medium text-ink">Target Amount</label>
               <input
                 type="number"
                 required
@@ -304,41 +304,41 @@ function GoalFormModal({ goal, assets, onClose, onSave }: {
                 value={form.target_amount}
                 onChange={(e) => setForm(prev => ({ ...prev, target_amount: e.target.value }))}
                 placeholder="₹0"
-                className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+                className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-[#1d1d1f]">Current Amount</label>
+              <label className="text-sm font-medium text-ink">Current Amount</label>
               <input
                 type="number"
                 value={form.current_amount}
                 onChange={(e) => setForm(prev => ({ ...prev, current_amount: e.target.value }))}
                 placeholder="₹0"
-                className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+                className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-sm font-medium text-[#1d1d1f]">Target Date</label>
+              <label className="text-sm font-medium text-ink">Target Date</label>
               <input
                 type="date"
                 required
                 value={form.target_date}
                 onChange={(e) => setForm(prev => ({ ...prev, target_date: e.target.value }))}
                 onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-                className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+                className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
             </div>
             <div>
-              <label className="text-sm font-medium text-[#1d1d1f]">Inflation Rate (%)</label>
+              <label className="text-sm font-medium text-ink">Inflation Rate (%)</label>
               <input
                 type="number"
                 step="0.1"
                 value={form.inflation_rate}
                 onChange={(e) => setForm(prev => ({ ...prev, inflation_rate: e.target.value }))}
-                className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10"
+                className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30"
               />
             </div>
           </div>
@@ -346,10 +346,10 @@ function GoalFormModal({ goal, assets, onClose, onSave }: {
           {/* Link Assets */}
           {assets.length > 0 && (
             <div>
-              <label className="text-sm font-medium text-[#1d1d1f]">Link Assets (optional)</label>
+              <label className="text-sm font-medium text-ink">Link Assets (optional)</label>
               <div className="mt-2 max-h-32 overflow-y-auto space-y-1.5">
                 {assets.map(asset => (
-                  <label key={asset.id} className="flex items-center gap-2 p-2 rounded-lg hover:bg-[#f5f5f7] cursor-pointer">
+                  <label key={asset.id} className="flex items-center gap-2 p-2 rounded-lg hover:bg-surface-sunken cursor-pointer">
                     <input
                       type="checkbox"
                       checked={form.linked_assets.includes(asset.id)}
@@ -363,8 +363,8 @@ function GoalFormModal({ goal, assets, onClose, onSave }: {
                       }}
                       className="rounded"
                     />
-                    <span className="text-sm text-[#1d1d1f]">{asset.name}</span>
-                    <span className="text-xs text-[#86868b] ml-auto">
+                    <span className="text-sm text-ink">{asset.name}</span>
+                    <span className="text-xs text-ink-44 ml-auto">
                       ₹{Number(asset.current_value).toLocaleString("en-IN")}
                     </span>
                   </label>
@@ -374,12 +374,12 @@ function GoalFormModal({ goal, assets, onClose, onSave }: {
           )}
 
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f]">Notes (optional)</label>
+            <label className="text-sm font-medium text-ink">Notes (optional)</label>
             <textarea
               value={form.notes}
               onChange={(e) => setForm(prev => ({ ...prev, notes: e.target.value }))}
               rows={2}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] border-0 text-sm text-[#1d1d1f] placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 resize-none"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 resize-none"
             />
           </div>
 

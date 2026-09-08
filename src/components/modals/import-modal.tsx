@@ -332,31 +332,31 @@ export function ImportModal({ onClose, onImport }: Props) {
 
   return (
     <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center">
-      <button aria-label="Close" className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full sm:max-w-lg glass-elevated rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] overflow-y-auto">
+      <button aria-label="Close" className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative w-full sm:max-w-lg glass-elevated rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[88vh] overflow-y-auto no-scrollbar">
         <div className="sm:hidden flex justify-center pt-3">
           <div className="w-10 h-1 rounded-full bg-black/[0.08] dark:bg-white/20" />
         </div>
 
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
-          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">Import Portfolio</h2>
-          <button onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all">
-            <X className="w-5 h-5 text-[#515154] dark:text-[#98989d]" />
+          <h2 className="text-lg font-bold text-ink">Import Portfolio</h2>
+          <button onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
+            <X className="w-5 h-5 text-ink-64" />
           </button>
         </div>
 
         <div className="p-5 pb-8 sm:pb-5">
           {step === "upload" && (
             <div className="space-y-4">
-              <p className="text-sm text-[#86868b]">
+              <p className="text-sm text-ink-44">
                 Upload any broker or mutual-fund statement (.csv or .xlsx). FinBoom auto-detects the
                 columns - stocks, mutual funds, or a mixed export - and lets you review before importing.
               </p>
 
-              <label className="flex flex-col items-center justify-center h-40 border-2 border-dashed border-black/[0.08] dark:border-white/[0.12] rounded-2xl cursor-pointer hover:border-[#1d1d1f]/30 dark:hover:border-white/30 transition-all">
-                <Upload className="w-8 h-8 text-[#86868b] mb-2" />
-                <p className="text-sm font-medium text-[#1d1d1f] dark:text-white">Drop file or tap to upload</p>
-                <p className="text-xs text-[#86868b] mt-1">.csv, .xlsx, .xls supported</p>
+              <label className="flex flex-col items-center justify-center h-40 border-2 border-dashed border-black/[0.08] dark:border-white/[0.12] rounded-2xl cursor-pointer hover:border-ink/30 dark:hover:border-white/30 transition">
+                <Upload className="w-8 h-8 text-ink-44 mb-2" />
+                <p className="text-sm font-medium text-ink">Drop file or tap to upload</p>
+                <p className="text-xs text-ink-44 mt-1">.csv, .xlsx, .xls supported</p>
                 <input
                   type="file"
                   accept=".csv,.xlsx,.xls"
@@ -369,13 +369,13 @@ export function ImportModal({ onClose, onImport }: Props) {
               </label>
 
               {error && (
-                <div className="flex items-start gap-2 p-3 rounded-xl bg-red-500/10 text-red-700 dark:text-red-400 text-sm">
+                <div className="flex items-start gap-2 p-3 rounded-xl bg-loss/10 text-loss text-sm">
                   <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                   <span>{error}</span>
                 </div>
               )}
 
-              <p className="text-xs text-[#86868b]">
+              <p className="text-xs text-ink-44">
                 Groww: Stocks/MF → Holdings → Download statement. Zerodha: Console → Holdings → Download.
               </p>
             </div>
@@ -384,14 +384,14 @@ export function ImportModal({ onClose, onImport }: Props) {
           {step === "mapping" && table && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-[#86868b]">
-                  Review how columns from <span className="font-medium text-[#1d1d1f] dark:text-white">{fileName}</span> map to fields.
+                <p className="text-sm text-ink-44">
+                  Review how columns from <span className="font-medium text-ink">{fileName}</span> map to fields.
                 </p>
                 <span
                   className={`text-xs font-medium px-2 py-0.5 rounded-full shrink-0 ${
                     confidence >= 0.5
-                      ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
-                      : "bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                      ? "bg-gain/10 text-gain"
+                      : "bg-accent/10 text-accent"
                   }`}
                 >
                   {Math.round(confidence * 100)}% match
@@ -399,14 +399,14 @@ export function ImportModal({ onClose, onImport }: Props) {
               </div>
 
               {confidence < 0.5 && (
-                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-amber-500/10">
-                  <p className="text-xs text-amber-800 dark:text-amber-300">
+                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-accent/10">
+                  <p className="text-xs text-accent">
                     Low confidence. Try AI mapping (sends only column names + 5 sample rows).
                   </p>
                   <button
                     onClick={() => table && tryAiMapping(table)}
                     disabled={aiLoading}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] disabled:opacity-50 shrink-0"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-ink text-primary-foreground disabled:opacity-50 shrink-0"
                   >
                     {aiLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
                     {aiUsed ? "Re-run AI" : "Use AI"}
@@ -417,18 +417,18 @@ export function ImportModal({ onClose, onImport }: Props) {
                 <p className="text-xs text-accent">AI mapping applied. Adjust anything below if needed.</p>
               )}
 
-              <div className="max-h-72 overflow-y-auto space-y-2">
+              <div className="max-h-72 overflow-y-auto no-scrollbar space-y-2">
                 {table.headers.map((header) => (
-                  <div key={header} className="flex items-center gap-3 p-2.5 bg-[#f5f5f7] dark:bg-white/[0.04] rounded-xl">
+                  <div key={header} className="flex items-center gap-3 p-2.5 bg-surface-sunken dark:bg-white/[0.04] rounded-xl">
                     <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-[#1d1d1f] dark:text-white truncate">{header}</p>
-                      <p className="text-xs text-[#86868b] truncate">e.g. {sampleValue(header) || "—"}</p>
+                      <p className="text-sm font-medium text-ink truncate">{header}</p>
+                      <p className="text-xs text-ink-44 truncate">e.g. {sampleValue(header) || ","}</p>
                     </div>
                     <select
                       aria-label={`Map column ${header}`}
                       value={mapping[header] ?? "none"}
                       onChange={(e) => setFieldForHeader(header, e.target.value as ImportField)}
-                      className="shrink-0 text-sm px-2.5 py-1.5 rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 text-[#1d1d1f] dark:text-white"
+                      className="shrink-0 text-sm px-2.5 py-1.5 rounded-lg border border-black/10 dark:border-white/10 bg-surface/5 text-ink"
                     >
                       {FIELD_OPTIONS.map((f) => (
                         <option key={f} value={f}>
@@ -443,20 +443,20 @@ export function ImportModal({ onClose, onImport }: Props) {
               <div className="flex gap-3">
                 <button
                   onClick={() => { setStep("upload"); setTable(null) }}
-                  className="flex-1 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-white font-medium hover:bg-[#e8e8ed] dark:hover:bg-white/15 transition-all"
+                  className="flex-1 py-3 rounded-xl bg-surface-sunken dark:bg-white/10 text-ink font-medium hover:bg-ink-06 dark:hover:bg-white/15 transition"
                 >
                   Back
                 </button>
                 <button
                   onClick={() => setStep("preview")}
                   disabled={!headerForField(mapping, "name")}
-                  className="flex-1 py-3 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-medium hover:opacity-90 transition-all disabled:opacity-50"
+                  className="flex-1 py-3 rounded-xl bg-ink text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
                 >
                   Preview
                 </button>
               </div>
               {!headerForField(mapping, "name") && (
-                <p className="text-xs text-amber-700 dark:text-amber-400">Map a column to “Name” to continue.</p>
+                <p className="text-xs text-accent">Map a column to “Name” to continue.</p>
               )}
             </div>
           )}
@@ -464,20 +464,20 @@ export function ImportModal({ onClose, onImport }: Props) {
           {step === "preview" && (
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm text-[#86868b]">
-                  <span className="font-medium text-[#1d1d1f] dark:text-white">{importableRows.length - updateCount}</span> new
+                <p className="text-sm text-ink-44">
+                  <span className="font-medium text-ink">{importableRows.length - updateCount}</span> new
                   {updateCount > 0 && (
-                    <> · <span className="font-medium text-[#1d1d1f] dark:text-white">{updateCount}</span> to update</>
+                    <> · <span className="font-medium text-ink">{updateCount}</span> to update</>
                   )}
                   {skippedRows.length > 0 && <> · {skippedRows.length} skipped</>}
                 </p>
                 <div className="flex items-center gap-1.5">
-                  <label htmlFor="import-currency" className="text-xs text-[#86868b]">Currency</label>
+                  <label htmlFor="import-currency" className="text-xs text-ink-44">Currency</label>
                   <select
                     id="import-currency"
                     value={currency}
                     onChange={(e) => setCurrency(e.target.value)}
-                    className="text-sm px-2.5 py-1.5 rounded-lg border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 text-[#1d1d1f] dark:text-white"
+                    className="text-sm px-2.5 py-1.5 rounded-lg border border-black/10 dark:border-white/10 bg-surface/5 text-ink"
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c} value={c}>{c}</option>
@@ -487,25 +487,25 @@ export function ImportModal({ onClose, onImport }: Props) {
               </div>
 
               {extraSheets.length > 0 && (
-                <p className="text-xs text-amber-700 dark:text-amber-400">
+                <p className="text-xs text-accent">
                   {extraSheets.length} other sheet(s) had a different layout and weren&apos;t imported: {extraSheets.join(", ")}. Re-upload them separately.
                 </p>
               )}
 
-              <div className="max-h-64 overflow-y-auto space-y-2">
+              <div className="max-h-64 overflow-y-auto no-scrollbar space-y-2">
                 {importableRows.map((row) => (
-                  <div key={row.index} className="flex items-center gap-2 p-3 bg-[#f5f5f7] dark:bg-white/[0.04] rounded-xl">
+                  <div key={row.index} className="flex items-center gap-2 p-3 bg-surface-sunken dark:bg-white/[0.04] rounded-xl">
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <p className="text-sm font-medium text-[#1d1d1f] dark:text-white truncate">{row.name}</p>
+                        <p className="text-sm font-medium text-ink truncate">{row.name}</p>
                         {row.existingId && (
-                          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-400">
+                          <span className="shrink-0 text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded-full bg-ink-64/10 text-ink-64">
                             Update
                           </span>
                         )}
                       </div>
                       <div className="flex items-center gap-1.5 mt-1">
-                        {/* Class only applies to new assets — updates keep the existing class. */}
+                        {/* Class only applies to new assets: updates keep the existing class. */}
                         {!row.existingId && (
                           <select
                             aria-label={`Asset class for ${row.name}`}
@@ -513,39 +513,39 @@ export function ImportModal({ onClose, onImport }: Props) {
                             onChange={(e) =>
                               setRowClass((prev) => ({ ...prev, [row.index]: e.target.value as AssetClassId }))
                             }
-                            className="text-xs px-2 py-1 rounded-md border border-black/10 dark:border-white/10 bg-white dark:bg-white/5 text-[#515154] dark:text-[#98989d] max-w-[150px]"
+                            className="text-xs px-2 py-1 rounded-md border border-black/10 dark:border-white/10 bg-surface/5 text-ink-64 max-w-[150px]"
                           >
                             {ASSET_CLASSES.map((c) => (
                               <option key={c.id} value={c.id}>{c.label}</option>
                             ))}
                           </select>
                         )}
-                        {row.units ? <span className="text-xs text-[#86868b]">{row.existingId ? "" : "· "}{row.units} u</span> : null}
+                        {row.units ? <span className="text-xs text-ink-44">{row.existingId ? "" : "· "}{row.units} u</span> : null}
                       </div>
                     </div>
-                    <p className="text-sm font-semibold text-[#1d1d1f] dark:text-white shrink-0">{formatCompact(toINR(row.current_value, row.currency))}</p>
+                    <p className="text-sm font-semibold text-ink shrink-0">{formatCompact(toINR(row.current_value, row.currency))}</p>
                     <button
                       onClick={() => toggleExcluded(row.index)}
                       aria-label={`Exclude ${row.name}`}
                       className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 shrink-0"
                     >
-                      <X className="w-4 h-4 text-[#86868b]" />
+                      <X className="w-4 h-4 text-ink-44" />
                     </button>
                   </div>
                 ))}
                 {importableRows.length === 0 && (
-                  <p className="text-sm text-[#86868b] text-center py-4">No rows to import. Check the column mapping.</p>
+                  <p className="text-sm text-ink-44 text-center py-4">No rows to import. Check the column mapping.</p>
                 )}
               </div>
 
               {skippedRows.length > 0 && (
-                <details className="text-xs text-[#86868b]">
+                <details className="text-xs text-ink-44">
                   <summary className="cursor-pointer select-none">{skippedRows.length} skipped row(s)</summary>
-                  <div className="mt-2 space-y-1 max-h-32 overflow-y-auto">
+                  <div className="mt-2 space-y-1 max-h-32 overflow-y-auto no-scrollbar">
                     {skippedRows.map((row) => (
                       <div key={row.index} className="flex items-center justify-between gap-2">
                         <span className="truncate">{row.name || "(unnamed)"}</span>
-                        <span className="shrink-0 text-[#a1a1a6]">{row.skipReason}</span>
+                        <span className="shrink-0 text-ink-44">{row.skipReason}</span>
                       </div>
                     ))}
                   </div>
@@ -555,14 +555,14 @@ export function ImportModal({ onClose, onImport }: Props) {
               <div className="flex gap-3">
                 <button
                   onClick={() => setStep("mapping")}
-                  className="flex-1 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-white font-medium hover:bg-[#e8e8ed] dark:hover:bg-white/15 transition-all"
+                  className="flex-1 py-3 rounded-xl bg-surface-sunken dark:bg-white/10 text-ink font-medium hover:bg-ink-06 dark:hover:bg-white/15 transition"
                 >
                   Back
                 </button>
                 <button
                   onClick={handleImport}
                   disabled={importing || importableRows.length === 0}
-                  className="flex-1 py-3 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] font-medium hover:opacity-90 transition-all disabled:opacity-50"
+                  className="flex-1 py-3 rounded-xl bg-ink text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
                 >
                   {importing ? "Importing..." : `Import ${importableRows.length}`}
                 </button>
@@ -572,9 +572,9 @@ export function ImportModal({ onClose, onImport }: Props) {
 
           {step === "done" && (
             <div className="text-center py-8">
-              <CheckCircle className="w-16 h-16 text-emerald-500 mx-auto mb-3" />
-              <p className="text-lg font-bold text-[#1d1d1f] dark:text-white">Import Complete!</p>
-              <p className="text-sm text-[#86868b] mt-1">
+              <CheckCircle className="w-16 h-16 text-gain mx-auto mb-3" />
+              <p className="text-lg font-bold text-ink">Import Complete!</p>
+              <p className="text-sm text-ink-44 mt-1">
                 {[
                   importedCount > 0 ? `${importedCount} added` : null,
                   updatedCount > 0 ? `${updatedCount} updated` : null,

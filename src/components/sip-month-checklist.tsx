@@ -149,7 +149,7 @@ export function SipMonthChecklist({ sips, profileId, monthKey: monthKeyProp, tra
       if (failed > 0) {
         window.dispatchEvent(
           new CustomEvent("finboom:write-error", {
-            detail: `Marked ${marked}, failed ${failed} — try again`,
+            detail: `Marked ${marked}, failed ${failed}: try again`,
           }),
         )
       }
@@ -168,11 +168,11 @@ export function SipMonthChecklist({ sips, profileId, monthKey: monthKeyProp, tra
     <div className="liquid-glass rounded-2xl p-4 space-y-3">
       <div className="flex items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-[#1d1d1f] dark:text-white">SIPs · {monthLabel}</h3>
-          <p className="text-[11px] text-[#86868b]">Mark paid to add Investment expenses, or skip a month</p>
+          <h3 className="text-sm font-semibold text-ink">SIPs · {monthLabel}</h3>
+          <p className="text-[11px] text-ink-44">Mark paid to add Investment expenses, or skip a month</p>
         </div>
         <div className="text-right flex flex-col items-end gap-1">
-          <p className="text-[11px] text-[#86868b]">
+          <p className="text-[11px] text-ink-44">
             {paid.length + skipped.length}/{activeSips.length} done
             {skipped.length > 0 && ` · ${skipped.length} skipped`}
           </p>
@@ -181,7 +181,7 @@ export function SipMonthChecklist({ sips, profileId, monthKey: monthKeyProp, tra
               type="button"
               disabled={busy}
               onClick={markAllPaid}
-              className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-[#1d1d1f] text-white disabled:opacity-50"
+              className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-ink text-primary-foreground disabled:opacity-50"
             >
               Mark all paid
             </button>
@@ -195,16 +195,16 @@ export function SipMonthChecklist({ sips, profileId, monthKey: monthKeyProp, tra
           return (
             <div
               key={sip.id}
-              className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 bg-[#f5f5f7]/80 dark:bg-white/[0.04] border border-transparent"
+              className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 bg-surface-sunken/80 dark:bg-white/[0.04] border border-transparent"
             >
-              <span className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-white dark:bg-white/10 text-[#86868b]">
+              <span className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-surface/10 text-ink-44">
                 <Repeat className="w-4 h-4" />
               </span>
               <span className="flex-1 min-w-0">
-                <span className="block text-sm font-medium truncate text-[#1d1d1f] dark:text-white">
+                <span className="block text-sm font-medium truncate text-ink">
                   {label}
                 </span>
-                <span className="text-[11px] text-[#86868b]">
+                <span className="text-[11px] text-ink-44">
                   {formatCurrency(Number(sip.amount))} · {ordinal(sip.sip_day)} of month
                 </span>
               </span>
@@ -213,7 +213,7 @@ export function SipMonthChecklist({ sips, profileId, monthKey: monthKeyProp, tra
                   type="button"
                   disabled={busy}
                   onClick={() => skip(sip)}
-                  className="text-[11px] font-medium px-2.5 py-1 rounded-lg text-[#86868b] hover:bg-white dark:hover:bg-white/10 disabled:opacity-50"
+                  className="text-[11px] font-medium px-2.5 py-1 rounded-lg text-ink-44 hover:bg-surface dark:hover:bg-white/10 disabled:opacity-50"
                 >
                   Skip
                 </button>
@@ -221,7 +221,7 @@ export function SipMonthChecklist({ sips, profileId, monthKey: monthKeyProp, tra
                   type="button"
                   disabled={busy}
                   onClick={() => togglePaid(sip, false)}
-                  className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white dark:bg-white/10 text-[#1d1d1f] dark:text-white hover:shadow-sm disabled:opacity-50"
+                  className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-surface/10 text-ink hover:shadow-sm disabled:opacity-50"
                 >
                   Mark paid
                 </button>
@@ -234,16 +234,16 @@ export function SipMonthChecklist({ sips, profileId, monthKey: monthKeyProp, tra
           return (
             <div
               key={sip.id}
-              className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 bg-transparent border border-dashed border-[#d2d2d7] dark:border-white/10 opacity-70"
+              className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 bg-transparent border border-dashed border-ink-12 dark:border-white/10 opacity-70"
             >
-              <span className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-[#f5f5f7] dark:bg-white/5 text-[#86868b]">
+              <span className="flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center bg-surface-sunken dark:bg-white/5 text-ink-44">
                 <Repeat className="w-4 h-4" />
               </span>
               <span className="flex-1 min-w-0">
-                <span className="block text-sm font-medium truncate text-[#86868b] line-through">
+                <span className="block text-sm font-medium truncate text-ink-44 line-through">
                   {label}
                 </span>
-                <span className="text-[11px] text-[#86868b]">
+                <span className="text-[11px] text-ink-44">
                   Skipped this month · {formatCurrency(Number(sip.amount))}
                 </span>
               </span>
@@ -251,7 +251,7 @@ export function SipMonthChecklist({ sips, profileId, monthKey: monthKeyProp, tra
                 type="button"
                 disabled={busy}
                 onClick={() => undoSkip(sip)}
-                className="flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg text-[#1d1d1f] dark:text-white hover:bg-[#f5f5f7] dark:hover:bg-white/10 disabled:opacity-50 flex-shrink-0"
+                className="flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded-lg text-ink hover:bg-surface-sunken dark:hover:bg-white/10 disabled:opacity-50 flex-shrink-0"
               >
                 <RotateCcw className="w-3 h-3" />
                 Undo skip

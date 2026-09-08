@@ -8,7 +8,7 @@ import { accountBalance, spendGuardError } from "./accounts"
  * actions, API routes) must run the same checks so they agree on what is
  * allowed. Pure functions — safe to import from server code. */
 
-export const FUTURE_DATE_ERROR = "Pick a valid date — it cannot be in the future."
+export const FUTURE_DATE_ERROR = "Pick a valid date: it cannot be in the future."
 
 /** Why `date` can't be used for a transaction (optionally tagged to
  *  `account`), or null when it can. Rejects malformed/future dates and dates
@@ -21,7 +21,7 @@ export function transactionDateError(
 ): string | null {
   if (!isValidISODate(date) || date > today) return FUTURE_DATE_ERROR
   if (account && date < account.opening_date) {
-    return `${account.name} tracks its balance from ${account.opening_date} — pick a later date or "Not tracked".`
+    return `${account.name} tracks its balance from ${account.opening_date}: pick a later date or "Not tracked".`
   }
   return null
 }

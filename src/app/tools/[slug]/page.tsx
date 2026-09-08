@@ -26,7 +26,7 @@ export async function generateMetadata({
     keywords: tool.keywords,
     alternates: { canonical: `/tools/${tool.slug}` },
     openGraph: {
-      title: `${tool.title} — ${SITE_NAME}`,
+      title: `${tool.title} | ${SITE_NAME}`,
       description: tool.description,
       url: absoluteUrl(`/tools/${tool.slug}`),
       type: "website",
@@ -75,17 +75,17 @@ export default async function ToolPage({ params }: Readonly<{ params: Promise<{ 
     <main className="max-w-[1200px] mx-auto px-6 lg:px-10 py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav className="mb-6 text-sm text-[#86868b] dark:text-[#98989d]">
+      <nav className="mb-6 text-sm text-ink-44">
         <Link href="/tools" className="hover:text-accent transition-colors">Calculators</Link>
         <span className="mx-2">/</span>
-        <span className="text-[#1d1d1f] dark:text-white">{tool.title}</span>
+        <span className="text-ink">{tool.title}</span>
       </nav>
 
       <div className="max-w-2xl">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-white font-serif">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-ink">
           {tool.title}
         </h1>
-        <p className="mt-3 text-[15px] md:text-base text-[#6e6e73] dark:text-[#98989d] leading-relaxed">
+        <p className="mt-3 text-[15px] md:text-base text-ink-64 leading-relaxed">
           {tool.intro}
         </p>
       </div>
@@ -96,17 +96,17 @@ export default async function ToolPage({ params }: Readonly<{ params: Promise<{ 
 
       {/* FAQ */}
       <section className="mt-16 max-w-3xl">
-        <h2 className="text-2xl font-bold text-[#1d1d1f] dark:text-white font-serif">
+        <h2 className="text-2xl font-bold text-ink">
           Frequently asked questions
         </h2>
         <div className="mt-6 space-y-4">
           {tool.faqs.map((faq) => (
             <details key={faq.q} className="liquid-glass group p-5">
-              <summary className="flex cursor-pointer items-center justify-between gap-3 list-none font-semibold text-[#1d1d1f] dark:text-white">
+              <summary className="flex cursor-pointer items-center justify-between gap-3 list-none font-semibold text-ink">
                 {faq.q}
-                <svg className="h-5 w-5 shrink-0 text-[#86868b] transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                <svg className="h-5 w-5 shrink-0 text-ink-44 transition-transform group-open:rotate-180" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
               </summary>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#6e6e73] dark:text-[#98989d]">
+              <p className="mt-3 text-[15px] leading-relaxed text-ink-64">
                 {faq.a}
               </p>
             </details>
@@ -116,15 +116,15 @@ export default async function ToolPage({ params }: Readonly<{ params: Promise<{ 
 
       {/* Related tools */}
       <section className="mt-16">
-        <h2 className="text-xl font-semibold text-[#1d1d1f] dark:text-white">More calculators</h2>
+        <h2 className="text-xl font-semibold text-ink">More calculators</h2>
         <div className="mt-5 grid gap-5 sm:grid-cols-3">
           {related.map((t) => (
             <Link key={t.slug} href={`/tools/${t.slug}`} className="group liquid-glass p-5">
-              <CategoryIcon name={t.icon} className="h-7 w-7 text-[#1d1d1f]/65 dark:text-white/75" />
-              <h3 className="mt-2 font-semibold text-[#1d1d1f] dark:text-white group-hover:text-accent transition-colors">
+              <CategoryIcon name={t.icon} className="h-7 w-7 text-ink/65 dark:text-white/75" />
+              <h3 className="mt-2 font-semibold text-ink group-hover:text-accent transition-colors">
                 {t.title}
               </h3>
-              <p className="mt-1 text-sm text-[#6e6e73] dark:text-[#98989d]">{t.tagline}</p>
+              <p className="mt-1 text-sm text-ink-64">{t.tagline}</p>
             </Link>
           ))}
         </div>

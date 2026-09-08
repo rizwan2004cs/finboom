@@ -94,8 +94,8 @@ export default function SipsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f]">SIPs</h1>
-          <p className="text-sm text-[#86868b]">
+          <h1 className="text-xl font-bold text-ink">SIPs</h1>
+          <p className="text-sm text-ink-44">
             {activeSips.length > 0
               ? `${formatCurrency(monthlyTotal)}/mo across ${activeSips.length} active`
               : "Track your recurring investments"}
@@ -120,11 +120,11 @@ export default function SipsPage() {
       {/* SIP List */}
       {sips.length === 0 ? (
         <div className="liquid-glass rounded-2xl p-8 text-center">
-          <div className="w-12 h-12 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mx-auto mb-3">
-            <Repeat className="w-6 h-6 text-[#86868b]" strokeWidth={1.5} />
+          <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
+            <Repeat className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
           </div>
-          <p className="font-medium text-[#1d1d1f]">No SIPs yet</p>
-          <p className="text-sm text-[#86868b] mt-1">
+          <p className="font-medium text-ink">No SIPs yet</p>
+          <p className="text-sm text-ink-44 mt-1">
             Add your monthly mutual fund SIPs and get a reminder before each debit
           </p>
           <button
@@ -140,43 +140,43 @@ export default function SipsPage() {
             <div key={sip.id} className={`liquid-glass rounded-2xl p-5 ${sip.active ? "" : "opacity-60"}`}>
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center flex-shrink-0">
-                    <Repeat className="w-5 h-5 text-[#1d1d1f]" strokeWidth={1.5} />
+                  <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center flex-shrink-0">
+                    <Repeat className="w-5 h-5 text-ink" strokeWidth={1.5} />
                   </div>
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#1d1d1f] truncate">{sip.name}</p>
+                    <p className="font-semibold text-ink truncate">{sip.name}</p>
                     {sip.fund_name && (
-                      <p className="text-xs text-[#86868b] truncate">{sip.fund_name}</p>
+                      <p className="text-xs text-ink-44 truncate">{sip.fund_name}</p>
                     )}
                   </div>
                 </div>
                 <div className="flex gap-1 flex-shrink-0">
                   <button
                     onClick={() => { setEditSip(sip); setShowForm(true) }}
-                    className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                    className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     aria-label="Edit SIP"
                   >
-                    <Edit2 className="w-3.5 h-3.5 text-[#86868b]" />
+                    <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                   </button>
                   <button
                     onClick={() => deleteSip(sip.id)}
-                    className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                    className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     aria-label="Delete SIP"
                   >
-                    <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                    <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                   </button>
                 </div>
               </div>
 
               <div className="flex items-center justify-between mt-3">
-                <p className="text-lg font-semibold text-[#1d1d1f]">{formatCurrency(Number(sip.amount))}</p>
-                <div className="flex items-center gap-3 text-xs text-[#86868b]">
+                <p className="text-lg font-semibold text-ink">{formatCurrency(Number(sip.amount))}</p>
+                <div className="flex items-center gap-3 text-xs text-ink-44">
                   <span className="flex items-center gap-1">
                     <CalendarClock className="w-3.5 h-3.5" />
                     {ordinal(sip.sip_day)} every month
                   </span>
                   {sip.reminder_enabled ? (
-                    <Bell className="w-3.5 h-3.5 text-[#1d1d1f]" />
+                    <Bell className="w-3.5 h-3.5 text-ink" />
                   ) : (
                     <BellOff className="w-3.5 h-3.5" />
                   )}
@@ -184,7 +184,7 @@ export default function SipsPage() {
               </div>
 
               {!sip.active && (
-                <p className="text-[11px] text-[#86868b] mt-2">Paused — excluded from totals and reminders</p>
+                <p className="text-[11px] text-ink-44 mt-2">Paused: excluded from totals and reminders</p>
               )}
             </div>
           ))}

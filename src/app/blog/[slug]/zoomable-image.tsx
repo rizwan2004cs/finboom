@@ -138,7 +138,7 @@ export function ZoomableImage({
           {/* Close button */}
           <button
             onClick={handleClose}
-            className="absolute top-4 right-4 z-[101] w-10 h-10 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors"
+            className="absolute top-4 right-4 z-[101] w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-white/20 transition-colors"
             aria-label="Close"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
@@ -171,7 +171,7 @@ export function ZoomableImage({
             />
           ) : htmlContent ? (
             <div
-              className="max-w-[95vw] max-h-[85vh] overflow-auto select-none bg-white dark:bg-[#161618] rounded-xl p-4 [&_svg]:mx-auto [&_svg]:max-w-full"
+              className="max-w-[95vw] max-h-[85vh] overflow-auto select-none bg-surface rounded-xl p-4 [&_svg]:mx-auto [&_svg]:max-w-full"
               style={{
                 transform: `translate(${translate.x}px, ${translate.y}px) scale(${scale})`,
                 transition: dragging.current ? "none" : "transform 0.2s ease-out",

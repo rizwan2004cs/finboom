@@ -2,6 +2,7 @@
 // No AI, no external calls — this is the reliable Layer-1 engine behind the
 // concentration analytics and the Wealth Check score.
 
+import { CHART_SERIES } from "@/lib/chart-palette"
 import { ASSET_CLASSES } from "@/lib/constants"
 
 export type MacroBucket = "equity" | "debt" | "gold" | "real_estate" | "cash" | "other"
@@ -40,13 +41,16 @@ export const MACRO_LABELS: Record<MacroBucket, string> = {
   other: "Other",
 }
 
+// Asset classes are categorical data, not judgements: equity is not a "gain"
+// and gold is not a "warning". They take the shared chart palette so an
+// allocation bar and an allocation chart agree on what each bucket looks like.
 export const MACRO_COLORS: Record<MacroBucket, string> = {
-  equity: "bg-emerald-500",
-  debt: "bg-sky-500",
-  gold: "bg-amber-500",
-  real_estate: "bg-violet-500",
-  cash: "bg-slate-400",
-  other: "bg-slate-300",
+  equity: CHART_SERIES[0],
+  debt: CHART_SERIES[1],
+  gold: CHART_SERIES[2],
+  real_estate: CHART_SERIES[3],
+  cash: CHART_SERIES[5],
+  other: CHART_SERIES[7],
 }
 
 // Asset classes that can be sold/redeemed within a few days.
@@ -166,7 +170,7 @@ export function computeConcentration(assets: AssetLike[], extraLiquid = 0): Conc
   const warnings: string[] = []
   if (topHolding.pct > 25 && assets.length > 1) {
     warnings.push(
-      `${topHolding.name} is ${topHolding.pct.toFixed(0)}% of your portfolio — a large single-holding bet. Consider trimming or diversifying.`
+      `${topHolding.name} is ${topHolding.pct.toFixed(0)}% of your portfolio: a large single-holding bet. Consider trimming or diversifying.`
     )
   }
   if (topClass && topClass.pct > 60) {
@@ -176,12 +180,12 @@ export function computeConcentration(assets: AssetLike[], extraLiquid = 0): Conc
   }
   if (equityPct > 85) {
     warnings.push(
-      `Your portfolio is ${equityPct.toFixed(0)}% equity — high growth, high volatility. A little debt adds stability.`
+      `Your portfolio is ${equityPct.toFixed(0)}% equity: high growth, high volatility. A little debt adds stability.`
     )
   }
   if (debtPct > 85) {
     warnings.push(
-      `${debtPct.toFixed(0)}% is in debt/fixed-income — safe, but may not beat inflation long term. Some equity aids growth.`
+      `${debtPct.toFixed(0)}% is in debt/fixed-income: safe, but may not beat inflation long term. Some equity aids growth.`
     )
   }
   if (liquidPct < 10 && total > 0) {

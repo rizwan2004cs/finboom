@@ -119,13 +119,13 @@ function AssetsPage() {
       {/* Header */}
       <div className="flex items-center justify-between" data-tour-el="assets-header">
         <div>
-          <h1 className="text-xl font-bold text-[#1d1d1f] dark:text-white">Assets</h1>
-          <p className="text-sm text-[#515154] dark:text-[#98989d]">{assets.length} investments tracked</p>
+          <h1 className="text-xl font-bold text-ink">Assets</h1>
+          <p className="text-sm text-ink-64">{assets.length} investments tracked</p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowImportModal(true)}
-            className="p-2.5 rounded-xl bg-[#f5f5f7] text-[#1d1d1f] hover:bg-[#e8e8ed] transition-all"
+            className="p-2.5 rounded-xl bg-surface-sunken text-ink hover:bg-ink-06 transition"
           >
             <Upload className="w-4 h-4" />
           </button>
@@ -142,16 +142,16 @@ function AssetsPage() {
       {/* Summary Bar */}
       <div className="grid grid-cols-3 gap-3">
         <div className="liquid-glass rounded-2xl p-3">
-          <p className="text-[10px] uppercase tracking-wider text-[#515154] dark:text-[#98989d] font-semibold">Total Value</p>
-          <p className="text-lg font-bold text-[#1d1d1f] dark:text-white mt-0.5">{formatCurrency(totalValue)}</p>
+          <p className="text-[10px] uppercase tracking-wider text-ink-64 font-semibold">Total Value</p>
+          <p className="text-lg font-bold text-ink mt-0.5">{formatCurrency(totalValue)}</p>
         </div>
         <div className="liquid-glass rounded-2xl p-3">
-          <p className="text-[10px] uppercase tracking-wider text-[#515154] dark:text-[#98989d] font-semibold">Invested</p>
-          <p className="text-lg font-bold text-[#1d1d1f] dark:text-white mt-0.5">{formatCurrency(totalInvested)}</p>
+          <p className="text-[10px] uppercase tracking-wider text-ink-64 font-semibold">Invested</p>
+          <p className="text-lg font-bold text-ink mt-0.5">{formatCurrency(totalInvested)}</p>
         </div>
         <div className="liquid-glass rounded-2xl p-3">
-          <p className="text-[10px] uppercase tracking-wider text-[#515154] dark:text-[#98989d] font-semibold">Gain/Loss</p>
-          <p className="text-lg font-bold text-[#1d1d1f] dark:text-white mt-0.5">
+          <p className="text-[10px] uppercase tracking-wider text-ink-64 font-semibold">Gain/Loss</p>
+          <p className="text-lg font-bold text-ink mt-0.5">
             {totalGain >= 0 ? "+" : ""}{gainPercent.toFixed(1)}%
           </p>
         </div>
@@ -163,13 +163,13 @@ function AssetsPage() {
       {/* Search & Filter */}
       <div className="flex gap-2">
         <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#515154] dark:text-[#98989d]" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-ink-64" />
           <input
             type="text"
             placeholder="Search assets..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/10 border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/20"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-surface-sunken dark:bg-white/10 border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/20"
           />
         </div>
         <CustomSelect
@@ -182,7 +182,7 @@ function AssetsPage() {
           <button
             onClick={clearCategory}
             disabled={clearing}
-            className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 text-sm font-medium hover:bg-red-100 dark:hover:bg-red-500/20 transition-all disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-loss-wash text-loss text-sm font-medium hover:bg-loss-wash dark:hover:bg-loss/20 transition disabled:opacity-50"
             title={`Delete all ${ASSET_CLASSES.find(c => c.id === filterClass)?.label} assets`}
           >
             <Trash2 className="w-3.5 h-3.5" />
@@ -195,11 +195,11 @@ function AssetsPage() {
       <div className="space-y-2">
         {filtered.length === 0 ? (
           <div className="liquid-glass rounded-2xl p-8 text-center">
-            <div className="w-12 h-12 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center mx-auto mb-3">
-              <Search className="w-6 h-6 text-[#86868b]" strokeWidth={1.5} />
+            <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
+              <Search className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
             </div>
-            <p className="font-medium text-[#1d1d1f] dark:text-white">No assets yet</p>
-            <p className="text-sm text-[#515154] dark:text-[#98989d] mt-1">Add your first investment to get started</p>
+            <p className="font-medium text-ink">No assets yet</p>
+            <p className="text-sm text-ink-64 mt-1">Add your first investment to get started</p>
             <button
               onClick={() => setShowAddModal(true)}
               className="mt-4 liquid-glass-btn-primary"
@@ -215,33 +215,33 @@ function AssetsPage() {
               ? (gain / Number(asset.invested_value)) * 100 
               : 0
             return (
-              <div key={asset.id} className="liquid-glass rounded-2xl p-4 transition-all">
+              <div key={asset.id} className="liquid-glass rounded-2xl p-4 transition">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-white/50 backdrop-blur-sm flex items-center justify-center">
-                    <CategoryIcon name={cls?.icon || "MoreHorizontal"} className="w-4.5 h-4.5 text-[#1d1d1f]" />
+                  <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center">
+                    <CategoryIcon name={cls?.icon || "MoreHorizontal"} className="w-4.5 h-4.5 text-ink" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[#1d1d1f] dark:text-white truncate">{asset.name}</p>
-                    <p className="text-xs text-[#515154] dark:text-[#98989d] font-medium">{cls?.label || asset.asset_class}</p>
+                    <p className="font-semibold text-ink truncate">{asset.name}</p>
+                    <p className="text-xs text-ink-64 font-medium">{cls?.label || asset.asset_class}</p>
                   </div>
                   <div className="text-right">
-                    <p className="font-semibold text-[#1d1d1f] dark:text-white">{formatCurrency(Number(asset.current_value))}</p>
-                    <p className="text-xs font-medium text-[#3a3a3c] dark:text-[#aeaeb2]">
+                    <p className="font-semibold text-ink">{formatCurrency(Number(asset.current_value))}</p>
+                    <p className="text-xs font-medium text-ink-64">
                       {gain >= 0 ? "+" : ""}{gainPct.toFixed(1)}%
                     </p>
                   </div>
                   <div className="flex gap-1 ml-2">
                     <button
                       onClick={() => setEditAsset(asset)}
-                      className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                      className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >
-                      <Edit2 className="w-3.5 h-3.5 text-[#86868b]" />
+                      <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
                     <button
                       onClick={() => deleteAsset(asset.id)}
-                      className="p-1.5 rounded-lg hover:bg-[#f5f5f7] transition-all"
+                      className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >
-                      <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                      <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
                   </div>
                 </div>

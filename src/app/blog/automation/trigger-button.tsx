@@ -61,7 +61,7 @@ export function TriggerButton() {
       <button
         onClick={trigger}
         disabled={state.phase === "running"}
-        className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-[#1d1d1f] dark:bg-white px-5 py-2.5 text-[15px] font-medium text-white dark:text-black transition-all duration-200 hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex items-center justify-center gap-2 self-start rounded-xl bg-ink px-5 py-2.5 text-[15px] font-medium text-primary-foreground transition duration-200 hover:opacity-85 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {state.phase === "running" ? (
           <>
@@ -74,20 +74,20 @@ export function TriggerButton() {
       </button>
 
       {state.phase === "done" && (
-        <p className="text-sm text-[#1d1d1f] dark:text-white">
+        <p className="text-sm text-ink">
           Published <span className="font-semibold">{state.title}</span>
           {" - "}
           <Link href={`/blog/${state.slug}`} className="text-accent hover:opacity-80">
             open post
           </Link>
           {state.pushesSent > 0 && (
-            <span className="text-[#86868b]"> ({state.pushesSent} push notifications sent)</span>
+            <span className="text-ink-44"> ({state.pushesSent} push notifications sent)</span>
           )}
         </p>
       )}
 
       {state.phase === "error" && (
-        <p className="text-sm text-red-600 dark:text-red-400">{state.message}</p>
+        <p className="text-sm text-loss">{state.message}</p>
       )}
     </div>
   )

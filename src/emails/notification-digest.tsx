@@ -60,7 +60,10 @@ export function NotificationDigestEmail({ firstName, items, unsubscribeUrl }: No
         return (
           <Section
             key={`${item.type}-${idx}`}
-            style={{ ...itemCard, borderLeft: `3px solid ${t.accent}` }}
+            // A thick coloured side-tab is a recognisable AI-UI tell. The type
+            // is already carried by the badge below, so the card just needs a
+            // hairline like every other surface in the system.
+            style={{ ...itemCard, border: "1px solid rgba(30,42,54,0.12)" }}
             className="fb-item"
           >
             <span style={{ ...itemBadge, backgroundColor: t.soft, color: t.accent }}>

@@ -43,8 +43,8 @@ export default async function DashboardBlogPage({
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-xl font-bold text-[#1d1d1f] dark:text-white">Blog</h1>
-        <p className="text-sm text-[#86868b]">Financial tips, market insights, and product updates</p>
+        <h1 className="text-xl font-bold text-ink">Blog</h1>
+        <p className="text-sm text-ink-44">Financial tips, market insights, and product updates</p>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -58,7 +58,7 @@ export default async function DashboardBlogPage({
       </div>
 
       {filteredPosts.length === 0 ? (
-        <p className="text-center py-16 text-[#86868b]">
+        <p className="text-center py-16 text-ink-44">
           {query
             ? `No posts matching "${q}".`
             : activeCategory

@@ -131,7 +131,7 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
     // A leg of a transfer / card-bill payment shares a transfer_group_id with
     // its counterpart; rewriting one side here would desync both balances.
     if (transaction?.transfer_group_id) {
-      setError("This entry is one side of a transfer — manage it from Cash & Bank.")
+      setError("This entry is one side of a transfer: manage it from Cash & Bank.")
       return
     }
 
@@ -141,7 +141,7 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
       return
     }
     if (!isValidISODate(form.date) || isFutureISODate(form.date)) {
-      setError("Pick a valid date — it cannot be in the future.")
+      setError("Pick a valid date: it cannot be in the future.")
       return
     }
     if (form.spent_for_party_id && form.due_date && (!isValidISODate(form.due_date) || form.due_date < form.date)) {
@@ -152,7 +152,7 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
     // be silently ignored by that account's balance — reject it up front.
     const taggedAccount = validAccountId ? accounts.find(a => a.id === validAccountId) : undefined
     if (taggedAccount && form.date < taggedAccount.opening_date) {
-      setError(`${taggedAccount.name} tracks its balance from ${taggedAccount.opening_date} — pick a later date or "Not tracked".`)
+      setError(`${taggedAccount.name} tracks its balance from ${taggedAccount.opening_date}: pick a later date or "Not tracked".`)
       return
     }
     // Overdraft guard: an expense from a tracked account can't exceed its
@@ -257,27 +257,27 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
 
   return (
     <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center">
-      <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={onClose} />
-      <div className="relative w-full sm:max-w-md bg-[#ffffff] dark:bg-[#1c1c1e] rounded-t-3xl sm:rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl max-h-[90vh] overflow-y-auto">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
+      <div className="relative w-full sm:max-w-md bg-surface rounded-t-3xl sm:rounded-2xl border border-white/40 dark:border-white/[0.08] shadow-xl max-h-[90vh] overflow-y-auto no-scrollbar">
         <div className="sm:hidden flex justify-center pt-3">
           <div className="w-10 h-1 rounded-full bg-black/[0.08] dark:bg-white/[0.12]" />
         </div>
 
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
-          <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">{isEditing ? "Edit Transaction" : "Add Transaction"}</h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-[#f5f5f7] dark:hover:bg-white/[0.08] transition-all">
-            <X className="w-5 h-5 text-[#86868b]" />
+          <h2 className="text-lg font-bold text-ink">{isEditing ? "Edit Transaction" : "Add Transaction"}</h2>
+          <button onClick={onClose} className="p-2 rounded-full hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition">
+            <X className="w-5 h-5 text-ink-44" />
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="p-5 pb-8 sm:pb-5 space-y-4">
           {/* Type toggle */}
-          <div className="flex bg-[#f5f5f7] dark:bg-white/[0.06] rounded-xl p-1">
+          <div className="flex bg-surface-sunken dark:bg-white/[0.06] rounded-xl p-1">
             <button
               type="button"
               onClick={() => setForm(prev => ({ ...prev, type: "expense", category: "" }))}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                form.type === "expense" ? "bg-white dark:bg-white/[0.12] text-[#1d1d1f] dark:text-white shadow-sm" : "text-[#86868b]"
+              className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition ${
+                form.type === "expense" ? "bg-surface/[0.12] text-ink shadow-sm" : "text-ink-44"
               }`}
             >
               Expense
@@ -291,8 +291,8 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
                 const account_id = current && isCreditCard(current) ? "" : prev.account_id
                 return { ...prev, type: "income", category: "", account_id }
               })}
-              className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-all ${
-                form.type === "income" ? "bg-white dark:bg-white/[0.12] text-[#1d1d1f] dark:text-white shadow-sm" : "text-[#86868b]"
+              className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition ${
+                form.type === "income" ? "bg-surface/[0.12] text-ink shadow-sm" : "text-ink-44"
               }`}
             >
               Income
@@ -301,7 +301,7 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
 
           {/* Amount */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Amount ({symbol})</label>
+            <label className="text-sm font-medium text-ink">Amount ({symbol})</label>
             <input
               type="number"
               required
@@ -311,27 +311,27 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
               value={form.amount}
               onChange={(e) => { setForm(prev => ({ ...prev, amount: e.target.value })); setError("") }}
               placeholder="0"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-2xl font-bold text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 text-center"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-2xl font-bold text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 text-center"
             />
           </div>
 
           {/* Category */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Category</label>
+            <label className="text-sm font-medium text-ink">Category</label>
             <div className="grid grid-cols-4 gap-2 mt-2">
               {categories.map(cat => (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => setForm(prev => ({ ...prev, category: cat.id }))}
-                  className={`flex flex-col items-center gap-1 p-2.5 rounded-xl text-center transition-all ${
+                  className={`flex flex-col items-center gap-1 p-2.5 rounded-xl text-center transition ${
                     form.category === cat.id
-                      ? "bg-[#1d1d1f]/[0.08] dark:bg-white/[0.12] border-2 border-[#1d1d1f] dark:border-white/60"
-                      : "bg-[#f5f5f7] dark:bg-white/[0.06] border-2 border-transparent"
+                      ? "bg-ink-06 dark:bg-white/[0.12] border-2 border-ink dark:border-white/60"
+                      : "bg-surface-sunken dark:bg-white/[0.06] border-2 border-transparent"
                   }`}
                 >
-                  <CategoryIcon name={cat.icon} className="w-4 h-4 text-[#1d1d1f] dark:text-white" />
-                  <span className="text-[10px] text-[#86868b] leading-tight">{cat.label}</span>
+                  <CategoryIcon name={cat.icon} className="w-4 h-4 text-ink" />
+                  <span className="text-[10px] text-ink-44 leading-tight">{cat.label}</span>
                 </button>
               ))}
             </div>
@@ -339,19 +339,19 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
 
           {/* Description */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Description (optional)</label>
+            <label className="text-sm font-medium text-ink">Description (optional)</label>
             <input
               type="text"
               value={form.description}
               onChange={(e) => setForm(prev => ({ ...prev, description: e.target.value }))}
               placeholder="e.g. Swiggy order"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
 
           {/* Date */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Date</label>
+            <label className="text-sm font-medium text-ink">Date</label>
             <input
               type="date"
               required
@@ -359,16 +359,16 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
               value={form.date}
               onChange={(e) => { setForm(prev => ({ ...prev, date: e.target.value })); setError("") }}
               onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 dark:[color-scheme:dark]"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
             />
           </div>
 
-          {/* Paid from / Received in — optional account tag so the Cash & Bank
+          {/* Paid from / Received in: optional account tag so the Cash & Bank
               balances track reality. Defaults to the last account used. */}
           <div>
-            <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">
+            <label className="text-sm font-medium text-ink">
               {form.type === "expense" ? "Paid from" : "Received in"}{" "}
-              <span className="text-[#86868b] font-normal">(optional)</span>
+              <span className="text-ink-44 font-normal">(optional)</span>
             </label>
             <CustomSelect
               value={validAccountId}
@@ -383,13 +383,13 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
             />
           </div>
 
-          {/* Spent For — new expenses only. In edit mode the selection was
+          {/* Spent For: new expenses only. In edit mode the selection was
               silently discarded on save (no link is created on update), so
               don't offer it there rather than break the promise in the hint. */}
           {!isEditing && form.type === "expense" && (
             <div>
-              <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">Spent for (optional)</label>
-              <p className="text-[11px] text-[#86868b] mt-0.5">If spent for someone else, it will be tracked as receivable</p>
+              <label className="text-sm font-medium text-ink">Spent for (optional)</label>
+              <p className="text-[11px] text-ink-44 mt-0.5">If spent for someone else, it will be tracked as receivable</p>
               <div className="flex gap-2 mt-1">
                 <CustomSelect
                   value={form.spent_for_party_id}
@@ -401,20 +401,20 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
                 <button
                   type="button"
                   onClick={() => setShowNewParty(!showNewParty)}
-                  className="p-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] hover:bg-[#e8e8ed] dark:hover:bg-white/[0.1] transition-all"
+                  className="p-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] hover:bg-ink-06 dark:hover:bg-white/[0.1] transition"
                 >
-                  <Plus className="w-4 h-4 text-[#1d1d1f] dark:text-white" />
+                  <Plus className="w-4 h-4 text-ink" />
                 </button>
               </div>
               {showNewParty && (
-                <div className="mt-2 space-y-2 p-3 rounded-xl bg-[#f5f5f7]/50 dark:bg-white/[0.03] border border-black/[0.04] dark:border-white/[0.06]">
+                <div className="mt-2 space-y-2 p-3 rounded-xl bg-surface-sunken/50 dark:bg-white/[0.03] border border-black/[0.04] dark:border-white/[0.06]">
                   <input
                     type="text"
                     value={newPartyName}
                     onChange={(e) => setNewPartyName(e.target.value)}
                     placeholder="Name *"
                     autoFocus
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                    className="w-full px-4 py-2.5 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
                   />
                   <input
                     type="tel"
@@ -425,11 +425,11 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
                     value={newPartyPhone}
                     onChange={(e) => setNewPartyPhone(sanitizePhone(e.target.value))}
                     placeholder="Phone (optional)"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                    className="w-full px-4 py-2.5 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
                   />
                   {newPartyPhoneInvalid && (
-                    <p className="text-xs text-red-600 dark:text-red-400">
-                      Enter a valid phone number — 6 to 15 digits.
+                    <p className="text-xs text-loss">
+                      Enter a valid phone number: 6 to 15 digits.
                     </p>
                   )}
                   <input
@@ -437,21 +437,21 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
                     value={newPartyNotes}
                     onChange={(e) => setNewPartyNotes(e.target.value)}
                     placeholder="Notes (optional)"
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10"
+                    className="w-full px-4 py-2.5 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
                   />
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={handleCreateParty}
                       disabled={!newPartyName.trim() || newPartyPhoneInvalid}
-                      className="flex-1 py-2.5 rounded-xl bg-[#1d1d1f] text-white text-sm font-medium hover:opacity-90 transition-all disabled:opacity-50"
+                      className="flex-1 py-2.5 rounded-xl bg-ink text-primary-foreground text-sm font-medium hover:opacity-90 transition disabled:opacity-50"
                     >
                       Add Party
                     </button>
                     <button
                       type="button"
                       onClick={() => { setShowNewParty(false); setNewPartyName(""); setNewPartyPhone(""); setNewPartyNotes("") }}
-                      className="py-2.5 px-4 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] text-sm font-medium text-[#86868b] hover:bg-[#e8e8ed] dark:hover:bg-white/[0.1] transition-all"
+                      className="py-2.5 px-4 rounded-xl bg-surface-sunken dark:bg-white/[0.06] text-sm font-medium text-ink-44 hover:bg-ink-06 dark:hover:bg-white/[0.1] transition"
                     >
                       Cancel
                     </button>
@@ -460,8 +460,8 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
               )}
               {form.spent_for_party_id && (
                 <div className="mt-3">
-                  <label className="text-sm font-medium text-[#1d1d1f] dark:text-[#98989d]">
-                    Due Date <span className="text-[#86868b] font-normal">(optional)</span>
+                  <label className="text-sm font-medium text-ink">
+                    Due Date <span className="text-ink-44 font-normal">(optional)</span>
                   </label>
                   <input
                     type="date"
@@ -469,10 +469,10 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
                     value={form.due_date}
                     onChange={(e) => { setForm(prev => ({ ...prev, due_date: e.target.value })); setError("") }}
                     onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-                    className="mt-1 w-full px-4 py-3 rounded-xl bg-[#f5f5f7] dark:bg-white/[0.06] border-0 text-sm text-[#1d1d1f] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#1d1d1f]/10 dark:focus:ring-white/10 dark:[color-scheme:dark]"
+                    className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] border-0 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
                   />
                   {form.due_date && form.due_date < form.date && (
-                    <p className="mt-1 text-xs text-red-600 dark:text-red-400">
+                    <p className="mt-1 text-xs text-loss">
                       Due date cannot be before the transaction date.
                     </p>
                   )}
@@ -483,12 +483,12 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
 
           {/* Submit */}
           {error && (
-            <p className="text-xs text-red-600 dark:text-red-400">{error}</p>
+            <p className="text-xs text-loss">{error}</p>
           )}
           <button
             type="submit"
             disabled={saving || !form.amount || !!error}
-            className="w-full py-3 rounded-xl bg-[#1d1d1f] dark:bg-white/[0.12] text-white font-medium hover:opacity-90 transition-all disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-ink/[0.12] text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
           >
             {saving ? <><Loader2 className="w-4 h-4 animate-spin inline mr-2" />Saving...</> : isEditing ? "Update Transaction" : "Add Transaction"}
           </button>

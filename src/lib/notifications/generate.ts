@@ -240,12 +240,12 @@ export async function processUserNotifications(
       .reduce((sum, e) => sum + entryOutstanding(e, outstanding), 0)
     if (overdue.length > 0) {
       if (!notifiedToday("overdue_payment", { party_id: partyId })) {
-        add("overdue_payment", `Overdue: ${name}`, `${name} ${verb} ${inr(amount)} — was due ${dueDate}`, { party_id: partyId }, partyId)
+        add("overdue_payment", `Overdue: ${name}`, `${name} ${verb} ${inr(amount)}: was due ${dueDate}`, { party_id: partyId }, partyId)
       }
     } else {
       const daysLeft = Math.round((Date.parse(dueDate) - Date.UTC(y, m, d)) / 86400000)
       if (!notifiedToday("due_approaching", { party_id: partyId })) {
-        add("due_approaching", `Due ${daysLeft === 0 ? "today" : `in ${daysLeft}d`}: ${name}`, `${name} ${verb} ${inr(amount)} — due ${dueDate}`, { party_id: partyId }, partyId)
+        add("due_approaching", `Due ${daysLeft === 0 ? "today" : `in ${daysLeft}d`}: ${name}`, `${name} ${verb} ${inr(amount)}: due ${dueDate}`, { party_id: partyId }, partyId)
       }
     }
   }
@@ -270,7 +270,7 @@ export async function processUserNotifications(
             milestone === 100 ? `Goal reached: ${goal.name}` : `Halfway: ${goal.name}`,
             milestone === 100
               ? `You've reached your ${inr(target)} target for "${goal.name}"!`
-              : `You're 50% of the way to "${goal.name}" — ${inr(funded)} of ${inr(target)}`,
+              : `You're 50% of the way to "${goal.name}" , ${inr(funded)} of ${inr(target)}`,
             { goal_id: goal.id, milestone },
             `${goal.id}:${milestone}`,
           )
@@ -288,7 +288,7 @@ export async function processUserNotifications(
     // income or spending — don't alert on them.
     if (isAccountMovement(tx)) continue
     if (!notifiedEver("large_transaction", { transaction_id: tx.id })) {
-      add("large_transaction", `Large ${tx.type}: ${inr(Number(tx.amount))}`, `${tx.category}${tx.description ? ` — ${tx.description}` : ""}`, { transaction_id: tx.id }, tx.id)
+      add("large_transaction", `Large ${tx.type}: ${inr(Number(tx.amount))}`, `${tx.category}${tx.description ? ` , ${tx.description}` : ""}`, { transaction_id: tx.id }, tx.id)
     }
   }
 
@@ -354,7 +354,7 @@ export async function processUserNotifications(
       add(
         "budget_exceeded",
         `Over budget: ${label}`,
-        `You've spent ${inr(spent)} of your ${inr(limit)} ${label} budget — ${inr(spent - limit)} over.`,
+        `You've spent ${inr(spent)} of your ${inr(limit)} ${label} budget , ${inr(spent - limit)} over.`,
         { budget_id: budget.id, period: monthKey, category: budget.category },
         `${budget.id}:${monthKey}`,
       )

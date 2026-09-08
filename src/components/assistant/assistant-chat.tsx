@@ -34,7 +34,7 @@ import type {
   AssistantMessage,
   AssistantResponse,
 } from "@/lib/assistant/actions"
-import { Sparkles, X, Send, Loader2, Check, Undo2, Plus, History, Trash2 } from "lucide-react"
+import { Sparkles, X, Send, Loader2, Check, Undo2, Plus, History, Trash2, CornerDownLeft } from "lucide-react"
 
 // In-app AI assistant: type "I spent 10 rs for tea" → the model extracts the
 // fields (asking only for what's missing), proposes one action, and after an
@@ -112,6 +112,7 @@ export function AssistantChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([])
   const [pending, setPending] = useState<PendingAction | null>(null)
   const [input, setInput] = useState("")
+  const [examples, setExamples] = useState<string[]>([])
   const [busy, setBusy] = useState(false)
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null)
   const [sessionList, setSessionList] = useState<ChatSession[] | null>(null) // non-null = list view open
@@ -191,6 +192,50 @@ export function AssistantChat() {
     else list.unshift(entry)
     writeSessions(list)
   }, [messages, activeSessionId, sessionsKey, readSessions, writeSessions])
+
+  // These suggestions execute for real, so they must not be constant: a fixed
+  // "Spent 250 on groceries" would book the same row every time it is tapped.
+  // Amounts vary per open, and the person is one of the user's own parties.
+  useEffect(() => {
+    if (!open || !user?.id) return
+    let cancelled = false
+    const rupees = (lo: number, hi: number) =>
+      Math.round((lo + Math.random() * (hi - lo)) / 10) * 10
+
+    ;(async () => {
+      let person = ""
+      try {
+        const parties = await fetchTable<Party>("parties", user.id)
+        if (parties.length > 0) {
+          person = parties[Math.floor(Math.random() * parties.length)].name
+        }
+      } catch {
+        /* offline or empty: fall back to a generic phrasing below */
+      }
+      if (cancelled) return
+
+      const spends = [
+        `Spent ${rupees(80, 400)} on groceries yesterday`,
+        `Paid ${rupees(150, 900)} for petrol today`,
+        `${rupees(200, 700)} on dinner last night`,
+        `Auto fare ${rupees(40, 200)} this morning`,
+      ]
+      const lending = person
+        ? [`${person} returned ${rupees(500, 5000)}`, `Lent ${person} ${rupees(500, 5000)}`]
+        : [`Lent a friend ${rupees(500, 5000)}`]
+      const questions = [
+        "How much did I spend on food this month?",
+        "What is my savings rate this month?",
+        "Show my biggest expenses this month",
+      ]
+      const pick = <T,>(arr: T[]) => arr[Math.floor(Math.random() * arr.length)]
+      setExamples([pick(spends), pick(lending), pick(questions)])
+    })()
+
+    return () => {
+      cancelled = true
+    }
+  }, [open, user?.id])
 
   function startNewChat() {
     setActiveSessionId(crypto.randomUUID())
@@ -503,7 +548,7 @@ export function AssistantChat() {
       ])
       if (!accountId) return { account: undefined, allTx }
       const account = accounts.find((a) => a.id === accountId && a.profile_id === pid)
-      if (!account && strict) throw new Error("That account isn't on this profile — pick one from the list.")
+      if (!account && strict) throw new Error("That account isn't on this profile: pick one from the list.")
       return { account, allTx }
     }
 
@@ -683,15 +728,15 @@ export function AssistantChat() {
         if (isMovement) {
           throw new Error(
             current.transfer_group_id
-              ? "That's one leg of a transfer — transfers are managed from Cash & Bank. You can delete it (both legs go) but not edit it."
-              : "That's a balance adjustment — adjustments are managed from Cash & Bank."
+              ? "That's one leg of a transfer: transfers are managed from Cash & Bank. You can delete it (both legs go) but not edit it."
+              : "That's a balance adjustment: adjustments are managed from Cash & Bank."
           )
         }
         // A SIP payment's expense is managed by the SIP flow — editing it
         // would desync the sip_payments row's amount/date.
         if (isSipLinked) {
           throw new Error(
-            "That transaction is a SIP payment — unmark the SIP for that month instead of editing it directly."
+            "That transaction is a SIP payment: unmark the SIP for that month instead of editing it directly."
           )
         }
         const linkedParty = (
@@ -701,7 +746,7 @@ export function AssistantChat() {
         )[0]
         if (linkedParty && action.type !== undefined && action.type !== current.type) {
           throw new Error(
-            "This transaction backs a party entry — flipping income/expense would break that link. Edit the party entry instead."
+            "This transaction backs a party entry: flipping income/expense would break that link. Edit the party entry instead."
           )
         }
         const patch: Record<string, unknown> = {}
@@ -896,62 +941,65 @@ export function AssistantChat() {
         <button
           type="button"
           onClick={() => setOpen(true)}
+          // The tour is a full-screen z-[200] surface; without this the
+          // launcher floats over its Back button and steals the tap.
+          data-hide-during-tour=""
           aria-label="Open FinBoom assistant"
-          className="fixed z-50 bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-6 flex items-center gap-2.5 pl-4 pr-5 py-3 rounded-full bg-white dark:bg-[#2c2c2e] border border-black/[0.12] dark:border-white/[0.16] shadow-[0_8px_30px_rgba(0,0,0,0.18)] hover:shadow-[0_10px_36px_rgba(0,0,0,0.24)] active:scale-95 transition-all whitespace-nowrap"
+          className="fixed z-50 bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-6 flex items-center gap-2.5 pl-4 pr-5 py-3 rounded-full bg-surface border border-ink-12 overlay-panel active:scale-[0.97] transition whitespace-nowrap"
         >
           <Sparkles className="w-5 h-5 text-accent" />
-          <span className="text-sm font-medium text-[#1d1d1f] dark:text-white">Ask FinBoom…</span>
+          <span className="text-sm font-medium text-ink">Ask FinBoom…</span>
         </button>
       )}
 
       {open && (
-        <div className="fixed z-50 inset-x-0 bottom-0 lg:inset-auto lg:bottom-6 lg:right-6 lg:w-[400px] flex flex-col h-[75vh] lg:h-[600px] bg-white/95 dark:bg-[#1c1c1e]/95 backdrop-blur-xl rounded-t-3xl lg:rounded-2xl shadow-[0_16px_60px_rgba(0,0,0,0.28)] border border-black/[0.12] dark:border-white/[0.16]">
+        <div className="fixed z-50 inset-x-0 bottom-0 lg:inset-auto lg:bottom-6 lg:right-6 lg:w-[400px] flex flex-col h-[75vh] lg:h-[600px] bg-surface rounded-t-xl lg:rounded-xl overlay-panel border border-ink-12">
           <div className="flex items-center justify-between px-4 py-3 border-b border-black/[0.04] dark:border-white/[0.06]">
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-accent" />
-              <p className="text-sm font-semibold text-[#1d1d1f] dark:text-white">Assistant</p>
+              <p className="text-sm font-semibold text-ink">Assistant</p>
             </div>
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setSessionList(sessionList ? null : readSessions())}
                 aria-label="Chat history"
-                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all"
+                className="p-1.5 rounded-full hover:bg-ink-06 transition"
               >
-                <History className="w-4 h-4 text-[#86868b]" />
+                <History className="w-4 h-4 text-ink-44" />
               </button>
               <button
                 onClick={startNewChat}
                 aria-label="New chat"
-                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all"
+                className="p-1.5 rounded-full hover:bg-ink-06 transition"
               >
-                <Plus className="w-4 h-4 text-[#86868b]" />
+                <Plus className="w-4 h-4 text-ink-44" />
               </button>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-all"
+                className="p-1.5 rounded-full hover:bg-ink-06 transition"
               >
-                <X className="w-4 h-4 text-[#86868b]" />
+                <X className="w-4 h-4 text-ink-44" />
               </button>
             </div>
           </div>
 
           {sessionList && (
-            <div className="flex-1 overflow-y-auto px-3 py-3 space-y-1.5">
+            <div className="flex-1 overflow-y-auto no-scrollbar px-3 py-3 space-y-1.5">
               {sessionList.length === 0 && (
-                <p className="text-sm text-[#86868b] text-center pt-6">No past chats yet.</p>
+                <p className="text-sm text-ink-44 text-center pt-6">No past chats yet.</p>
               )}
               {sessionList.map((s) => (
                 <div
                   key={s.id}
-                  className={`flex items-center gap-2 rounded-xl px-3 py-2.5 cursor-pointer hover:bg-black/[0.04] dark:hover:bg-white/[0.06] ${
+                  className={`flex items-center gap-2 rounded-xl px-3 py-2.5 cursor-pointer hover:bg-ink-06 ${
                     s.id === activeSessionId ? "bg-black/[0.05] dark:bg-white/[0.08]" : ""
                   }`}
                   onClick={() => openSession(s)}
                 >
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm text-[#1d1d1f] dark:text-white truncate">{s.title}</p>
-                    <p className="text-[11px] text-[#86868b]">
+                    <p className="text-sm text-ink truncate">{s.title}</p>
+                    <p className="text-[11px] text-ink-44">
                       {new Date(s.createdAt).toLocaleDateString("en-IN", {
                         day: "numeric",
                         month: "short",
@@ -964,9 +1012,9 @@ export function AssistantChat() {
                       deleteSession(s.id)
                     }}
                     aria-label={`Delete chat ${s.title}`}
-                    className="p-1.5 rounded-full hover:bg-black/5 dark:hover:bg-white/10 shrink-0"
+                    className="p-1.5 rounded-full hover:bg-ink-06 shrink-0"
                   >
-                    <Trash2 className="w-3.5 h-3.5 text-[#86868b]" />
+                    <Trash2 className="w-3.5 h-3.5 text-ink-44" />
                   </button>
                 </div>
               ))}
@@ -974,13 +1022,35 @@ export function AssistantChat() {
           )}
 
           {!sessionList && (
-          <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-3 space-y-2.5">
+          <div ref={listRef} className="flex-1 overflow-y-auto no-scrollbar px-4 py-3 space-y-2.5">
             {messages.length === 0 && (
-              <div className="text-sm text-[#86868b] space-y-2 pt-4">
-                <p>Tell me what happened — I&apos;ll do the bookkeeping. Try:</p>
-                <p className="text-[#1d1d1f] dark:text-white">&ldquo;Spent 250 on groceries yesterday&rdquo;</p>
-                <p className="text-[#1d1d1f] dark:text-white">&ldquo;Ramesh returned 2000&rdquo;</p>
-                <p className="text-[#1d1d1f] dark:text-white">&ldquo;How much did I spend on food this month?&rdquo;</p>
+              /* An empty state should say what the surface is for and let you
+                 start from it. These were dead text; they now run. */
+              <div className="pt-2">
+                <p className="text-[15px] text-ink leading-snug">
+                  Tell me what happened, in your own words.
+                </p>
+                <p className="text-[13px] text-ink-44 mt-1">
+                  I&apos;ll do the bookkeeping.
+                </p>
+                {examples.length > 0 && (
+                <>
+                <p className="label-mono mt-5 mb-2">Try one</p>
+                <div className="ruled-list border-t border-ink-12">
+                  {examples.map((example) => (
+                    <button
+                      key={example}
+                      type="button"
+                      onClick={() => send(example)}
+                      className="ruled-row w-full text-left flex items-center gap-2.5 py-2.5 text-[14px] text-ink"
+                    >
+                      <CornerDownLeft className="w-3.5 h-3.5 text-ink-26 shrink-0" aria-hidden="true" />
+                      <span className="min-w-0">{example}</span>
+                    </button>
+                  ))}
+                </div>
+                </>
+                )}
               </div>
             )}
             {messages.filter((m) => !m.hidden).map((m) => (
@@ -988,10 +1058,10 @@ export function AssistantChat() {
                 <div
                   className={`max-w-[85%] px-3.5 py-2 rounded-2xl text-sm leading-relaxed break-words ${
                     m.role === "user"
-                      ? "bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f]"
+                      ? "bg-ink text-primary-foreground"
                       : m.receipt
-                        ? "bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
-                        : "bg-black/[0.05] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white"
+                        ? "bg-gain/10 text-gain"
+                        : "bg-black/[0.05] dark:bg-white/[0.08] text-ink"
                   }`}
                 >
                   {m.receipt && <Check className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />}
@@ -1015,7 +1085,7 @@ export function AssistantChat() {
                           <button
                             key={o}
                             onClick={() => void send(o)}
-                            className="px-3 py-1.5 rounded-full text-xs font-medium bg-white dark:bg-white/[0.08] border border-black/10 dark:border-white/15 text-[#1d1d1f] dark:text-white hover:border-accent hover:text-accent transition-colors"
+                            className="px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-ink-12 text-ink hover:border-accent hover:text-accent transition-colors"
                           >
                             {o}
                           </button>
@@ -1026,7 +1096,7 @@ export function AssistantChat() {
               </div>
             ))}
             {busy && (
-              <div className="flex items-center gap-1.5 text-[#86868b] pl-1">
+              <div className="flex items-center gap-1.5 text-ink-44 pl-1">
                 <Loader2 className="w-3.5 h-3.5 animate-spin" />
                 <span className="text-xs">Thinking…</span>
               </div>
@@ -1037,19 +1107,19 @@ export function AssistantChat() {
           {pending && !sessionList && (
             <div className="mx-4 mb-2 p-3 rounded-xl border border-accent/25 bg-accent/[0.06]">
               <p className="text-xs font-medium uppercase tracking-wide text-accent">Confirm</p>
-              <p className="mt-1 text-sm text-[#1d1d1f] dark:text-white break-words">{pending.summary}</p>
+              <p className="mt-1 text-sm text-ink break-words">{pending.summary}</p>
               <div className="mt-2.5 flex gap-2">
                 <button
                   onClick={confirm}
                   disabled={busy}
-                  className="flex-1 py-2 rounded-lg text-sm font-semibold bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] hover:opacity-90 disabled:opacity-50 transition-opacity"
+                  className="flex-1 py-2 rounded-lg text-sm font-semibold bg-ink text-primary-foreground hover:opacity-90 disabled:opacity-50 transition-opacity"
                 >
                   Confirm
                 </button>
                 <button
                   onClick={() => setPending(null)}
                   disabled={busy}
-                  className="flex-1 py-2 rounded-lg text-sm font-medium bg-black/[0.05] dark:bg-white/[0.08] text-[#1d1d1f] dark:text-white hover:bg-black/[0.08] dark:hover:bg-white/[0.12] disabled:opacity-50 transition-colors"
+                  className="flex-1 py-2 rounded-lg text-sm font-medium bg-ink-06 text-ink hover:bg-ink-12 disabled:opacity-50 transition-colors"
                 >
                   Cancel
                 </button>
@@ -1070,13 +1140,13 @@ export function AssistantChat() {
                   }
                 }}
                 placeholder='e.g. "I spent 10 rs for tea"'
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-white/60 dark:bg-white/[0.06] border border-black/10 dark:border-white/10 text-sm text-[#1d1d1f] dark:text-white placeholder:text-[#86868b] outline-none focus:ring-2 focus:ring-accent/40"
+                className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-ink-12 text-sm text-ink placeholder:text-ink-44 outline-none focus:ring-2 focus:ring-accent/40"
               />
               <button
                 onClick={() => void send()}
                 disabled={busy || !input.trim()}
                 aria-label="Send"
-                className="p-2.5 rounded-xl bg-[#1d1d1f] dark:bg-white text-white dark:text-[#1d1d1f] disabled:opacity-40 hover:opacity-90 transition-opacity"
+                className="p-2.5 rounded-xl bg-ink text-primary-foreground disabled:opacity-40 hover:opacity-90 transition-opacity"
               >
                 <Send className="w-4 h-4" />
               </button>

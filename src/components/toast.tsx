@@ -35,12 +35,12 @@ export function useToast(): ToastContextValue {
 
 const TOAST_STYLES: Record<ToastType, { ring: string; icon: React.ReactNode }> = {
   success: {
-    ring: "ring-emerald-500/30",
-    icon: <CheckCircle2 className="w-4 h-4 text-emerald-500" />,
+    ring: "ring-gain/30",
+    icon: <CheckCircle2 className="w-4 h-4 text-gain" />,
   },
   error: {
-    ring: "ring-red-500/30",
-    icon: <AlertTriangle className="w-4 h-4 text-red-500" />,
+    ring: "ring-loss/30",
+    icon: <AlertTriangle className="w-4 h-4 text-loss" />,
   },
   info: {
     ring: "ring-accent/30",
@@ -56,13 +56,13 @@ function ToastCard({ toast, onClose }: Readonly<{ toast: ToastItemData; onClose:
       className={`pointer-events-auto flex items-center gap-2.5 max-w-[calc(100vw-2rem)] sm:max-w-sm px-4 py-3 rounded-2xl glass-elevated shadow-2xl ring-1 ${style.ring} animate-fade-in`}
     >
       <span className="shrink-0">{style.icon}</span>
-      <p className="text-sm text-[#1d1d1f] dark:text-white leading-snug">{toast.message}</p>
+      <p className="text-sm text-ink leading-snug">{toast.message}</p>
       <button
         onClick={onClose}
         aria-label="Dismiss"
         className="ml-1 shrink-0 p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10"
       >
-        <X className="w-3.5 h-3.5 text-[#86868b]" />
+        <X className="w-3.5 h-3.5 text-ink-44" />
       </button>
     </div>
   )

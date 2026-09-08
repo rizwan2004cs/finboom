@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ChevronLeft } from "lucide-react"
+import { ArticleToc, ReadingProgress } from "@/components/blog/article-toc"
 import { urlFor } from "@/lib/sanity"
 import { ShareButton } from "@/app/blog/[slug]/share-button"
 import { BLOG_CATEGORY_LABELS } from "@/lib/blog/categories"
@@ -30,11 +31,13 @@ export default async function DashboardBlogPostPage({
   const readingMinutes = estimateReadingMinutes(post.body)
 
   return (
-    <div className="max-w-[760px] mx-auto">
+    <div className="mx-auto w-full max-w-[760px] 2xl:max-w-[1024px] 2xl:flex 2xl:gap-10">
+    <div className="min-w-0 flex-1 2xl:max-w-[760px]">
+      <ReadingProgress />
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/dashboard/blog"
-          className="inline-flex items-center gap-1 text-sm text-[#6e6e73] dark:text-[#98989d] hover:text-[#1d1d1f] dark:hover:text-white transition-colors"
+          className="inline-flex items-center gap-1 text-sm text-ink-64 hover:text-ink dark:hover:text-white transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
           Blog
@@ -49,26 +52,26 @@ export default async function DashboardBlogPostPage({
               {BLOG_CATEGORY_LABELS[post.category] || post.category}
             </span>
           )}
-          <span className="text-[#86868b] dark:text-[#636366]">·</span>
-          <time className="text-xs text-[#86868b] dark:text-[#636366] font-mono">
+          <span className="text-ink-44">·</span>
+          <time className="text-xs text-ink-44 font-mono">
             {new Date(post.publishedAt).toLocaleDateString("en-IN", {
               year: "numeric",
               month: "long",
               day: "numeric",
             })}
           </time>
-          <span className="text-[#86868b] dark:text-[#636366]">·</span>
-          <span className="text-xs text-[#86868b] dark:text-[#636366] font-mono">
+          <span className="text-ink-44">·</span>
+          <span className="text-xs text-ink-44 font-mono">
             {readingMinutes} min read
           </span>
         </div>
 
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-[#1d1d1f] dark:text-white leading-tight">
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-ink leading-tight">
           {post.title}
         </h1>
 
         {post.excerpt && (
-          <p className="mt-3 text-[15px] text-[#6e6e73] dark:text-[#98989d]">{post.excerpt}</p>
+          <p className="mt-3 text-[15px] text-ink-64">{post.excerpt}</p>
         )}
 
         {post.mainImage && (
@@ -84,11 +87,17 @@ export default async function DashboardBlogPostPage({
           </div>
         )}
 
-        <PostBody body={post.body} />
+        <div className="2xl:hidden">
+          <ArticleToc />
+        </div>
+
+        <div id="article-body">
+          <PostBody body={post.body} />
+        </div>
 
         {relatedPosts.length > 0 && (
           <section className="mt-12 pt-6 border-t border-black/[0.06] dark:border-white/[0.06]">
-            <h2 className="text-lg font-bold text-[#1d1d1f] dark:text-white">Keep Reading</h2>
+            <h2 className="text-lg font-bold text-ink">Keep Reading</h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
               {relatedPosts.map((related) => (
                 <Link
@@ -101,10 +110,10 @@ export default async function DashboardBlogPostPage({
                       {BLOG_CATEGORY_LABELS[related.category] || related.category}
                     </span>
                   )}
-                  <p className="mt-1.5 text-[15px] font-semibold leading-snug text-[#1d1d1f] dark:text-white group-hover:text-accent transition-colors line-clamp-3">
+                  <p className="mt-1.5 text-[15px] font-semibold leading-snug text-ink group-hover:text-accent transition-colors line-clamp-3">
                     {related.title}
                   </p>
-                  <time className="mt-2 block text-xs text-[#86868b] dark:text-[#636366] font-mono">
+                  <time className="mt-2 block text-xs text-ink-44 font-mono">
                     {new Date(related.publishedAt).toLocaleDateString("en-IN", {
                       month: "short",
                       day: "numeric",
@@ -117,6 +126,10 @@ export default async function DashboardBlogPostPage({
           </section>
         )}
       </article>
+    </div>
+      <aside className="hidden 2xl:block w-52 shrink-0 pt-6">
+        <ArticleToc variant="rail" />
+      </aside>
     </div>
   )
 }

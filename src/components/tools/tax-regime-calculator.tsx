@@ -50,8 +50,8 @@ export function TaxRegimeCalculator() {
             />
           </Field>
           <div className="pt-1">
-            <p className="text-sm font-semibold text-[#1d1d1f] dark:text-white">Old-regime deductions</p>
-            <p className="text-xs text-[#86868b] dark:text-[#98989d]">Used only for the old regime. The new regime ignores these.</p>
+            <p className="text-sm font-semibold text-ink">Old-regime deductions</p>
+            <p className="text-xs text-ink-44">Used only for the old regime. The new regime ignores these.</p>
           </div>
           <div className="grid grid-cols-2 gap-3">
             <Field label="80C"><MoneyInput value={sec80c} onChange={setSec80c} step={10000} ariaLabel="Section 80C" /></Field>
@@ -81,9 +81,9 @@ export function TaxRegimeCalculator() {
           </div>
           <div className="rounded-xl bg-accent/[0.06] border border-accent/15 px-4 py-3 text-center">
             {result.cheaper === "equal" ? (
-              <p className="text-sm text-[#1d1d1f] dark:text-white">Both regimes cost the same.</p>
+              <p className="text-sm text-ink">Both regimes cost the same.</p>
             ) : (
-              <p className="text-sm text-[#1d1d1f] dark:text-white">
+              <p className="text-sm text-ink">
                 The <span className="font-semibold text-accent">{result.cheaper} regime</span> saves you{" "}
                 <span className="font-semibold text-accent">{formatINR(result.savings)}</span> this year.
               </p>
@@ -121,17 +121,17 @@ function RegimeCard({
       )}
     >
       <div className="flex items-center justify-between">
-        <p className="text-sm font-medium text-[#1d1d1f] dark:text-white">{title}</p>
+        <p className="text-sm font-medium text-ink">{title}</p>
         {winner && (
           <span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-[var(--accent-foreground)]">
             Lower
           </span>
         )}
       </div>
-      <p className="mt-2 text-2xl font-serif font-semibold tabular-nums break-all text-[#1d1d1f] dark:text-white">
+      <p className="mt-2 text-2xl font-serif font-semibold tabular-nums break-all text-ink">
         {formatINR(tax)}
       </p>
-      <p className="mt-1 text-xs text-[#86868b] dark:text-[#98989d] break-all">
+      <p className="mt-1 text-xs text-ink-44 break-all">
         Taxable: {formatINR(taxable)}
       </p>
     </div>

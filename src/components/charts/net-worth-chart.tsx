@@ -23,7 +23,7 @@ export function NetWorthChart({ snapshots }: Props) {
 
   if (snapshots.length === 0) {
     return (
-      <div className="h-48 flex items-center justify-center text-[14px] text-[#86868b]">
+      <div className="h-48 flex items-center justify-center text-[14px] text-ink-44">
         <p>Take your first snapshot to see trends</p>
       </div>
     )
@@ -59,8 +59,8 @@ export function NetWorthChart({ snapshots }: Props) {
 
   const formatValue = (value: number) => formatCompact(value)
 
-  const strokeColor = isDark ? "#f5f5f7" : "#1d1d1f"
-  const tickColor = isDark ? "#98989d" : "#86868b"
+  const strokeColor = "var(--ink)"
+  const tickColor = "var(--ink-44)"
   const gradientOpacity = isDark ? 0.15 : 0.08
 
   return (
@@ -90,11 +90,11 @@ export function NetWorthChart({ snapshots }: Props) {
           />
           <Tooltip
             contentStyle={{
-              background: isDark ? "#1c1c1e" : "#ffffff",
+              background: "var(--surface)",
               border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.06)",
               borderRadius: 12,
               fontSize: 12,
-              color: isDark ? "#f5f5f7" : "#1d1d1f",
+              color: "var(--ink)",
               boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
             }}
             formatter={(value) => [formatValue(Number(value)), ""]}
