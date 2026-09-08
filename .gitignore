@@ -48,15 +48,3 @@ next-env.d.ts
 .vercel
 
 /finboom-native
-# Agent skill installs. ~57MB of vendored skills duplicated per harness
-# (.agents/.claude/.cursor/.github), including platform-specific binaries.
-# Reproduce with `npx skills@latest add` - skills-lock.json is the source of
-# truth, and `npx impeccable install` restores the Impeccable engine.
-.agents/
-.claude/
-.cursor/
-.codex/
-.github/skills/
-.github/agents/
-.github/hooks/
-agent/
