@@ -105,6 +105,25 @@ function linkKind(
   return undefined
 }
 
+// DESIGN.md section 3: every rupee amount in the product is mono and tabular.
+// Replies arrive as plain prose, so the amounts are wrapped at render time
+// rather than asking the model to emit markup.
+const AMOUNT_IN_TEXT = /(₹\s?[\d,]+(?:\.\d+)?)/g
+
+function withMonoAmounts(text: string): React.ReactNode {
+  const parts = text.split(AMOUNT_IN_TEXT)
+  if (parts.length === 1) return text
+  return parts.map((part, i) =>
+    AMOUNT_IN_TEXT.test(part) ? (
+      <span key={i} className="font-mono tnum">
+        {part.replace(/₹\s+/, "₹")}
+      </span>
+    ) : (
+      part
+    )
+  )
+}
+
 export function AssistantChat() {
   const { user } = useUser()
   const { activeProfile } = useProfile()
@@ -1058,25 +1077,38 @@ export function AssistantChat() {
               <Sparkles className="w-4 h-4 text-accent" />
               <p className="text-sm font-semibold text-ink">Assistant</p>
             </div>
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
+              {voiceOut && (
+                <button
+                  onClick={toggleSpeakReplies}
+                  aria-pressed={speakReplies}
+                  aria-label={speakReplies ? "Mute spoken replies" : "Speak replies aloud"}
+                  title={speakReplies ? "Speaking replies" : "Replies muted"}
+                  className={`p-1.5 rounded-lg transition-colors ${
+                    speakReplies ? "text-accent bg-accent-wash" : "text-ink-44 hover:bg-ink-06"
+                  }`}
+                >
+                  {speakReplies ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+                </button>
+              )}
               <button
                 onClick={() => setSessionList(sessionList ? null : readSessions())}
                 aria-label="Chat history"
-                className="p-1.5 rounded-full hover:bg-ink-06 transition"
+                className="p-1.5 rounded-lg text-ink-44 hover:bg-ink-06 hover:text-ink transition-colors"
               >
                 <History className="w-4 h-4 text-ink-44" />
               </button>
               <button
                 onClick={startNewChat}
                 aria-label="New chat"
-                className="p-1.5 rounded-full hover:bg-ink-06 transition"
+                className="p-1.5 rounded-lg text-ink-44 hover:bg-ink-06 hover:text-ink transition-colors"
               >
                 <Plus className="w-4 h-4 text-ink-44" />
               </button>
               <button
                 onClick={() => setOpen(false)}
                 aria-label="Close assistant"
-                className="p-1.5 rounded-full hover:bg-ink-06 transition"
+                className="p-1.5 rounded-lg text-ink-44 hover:bg-ink-06 hover:text-ink transition-colors"
               >
                 <X className="w-4 h-4 text-ink-44" />
               </button>
@@ -1121,7 +1153,7 @@ export function AssistantChat() {
           )}
 
           {!sessionList && (
-          <div ref={listRef} className="flex-1 overflow-y-auto no-scrollbar px-4 py-3 space-y-2.5">
+          <div ref={listRef} className="flex-1 overflow-y-auto no-scrollbar px-4 py-2">
             {messages.length === 0 && (
               /* An empty state should say what the surface is for and let you
                  start from it. These were dead text; they now run. */
@@ -1152,19 +1184,22 @@ export function AssistantChat() {
                 )}
               </div>
             )}
+            {/* A ruled transcript, not chat bubbles. DESIGN.md: a bubble is a
+                card, and cards are for real hierarchy, so turns are grouped by
+                a hairline and a mono speaker label instead. It also gives the
+                text the full panel width rather than capping it at 85%. */}
             {messages.filter((m) => !m.hidden).map((m) => (
-              <div key={m.id} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
+              <div key={m.id} className="py-3 first:pt-1 border-t border-ink-12 first:border-t-0">
+                <p className="label-mono mb-1.5">
+                  {m.role === "user" ? "You" : m.receipt ? "Logged" : "FinBoom"}
+                </p>
                 <div
-                  className={`max-w-[85%] px-3.5 py-2 rounded-2xl text-sm leading-relaxed break-words ${
-                    m.role === "user"
-                      ? "bg-ink text-primary-foreground"
-                      : m.receipt
-                        ? "bg-gain/10 text-gain"
-                        : "bg-black/[0.05] dark:bg-white/[0.08] text-ink"
+                  className={`text-[15px] leading-[1.6] break-words ${
+                    m.receipt ? "text-gain" : "text-ink"
                   }`}
                 >
-                  {m.receipt && <Check className="inline w-3.5 h-3.5 mr-1 -mt-0.5" />}
-                  {m.content}
+                  {m.receipt && <Check className="inline w-4 h-4 mr-1.5 -mt-0.5" />}
+                  {withMonoAmounts(m.content)}
                   {m.undo && !m.undone && (
                     <button
                       onClick={() => undoMessage(m)}
@@ -1184,7 +1219,7 @@ export function AssistantChat() {
                           <button
                             key={o}
                             onClick={() => void send(o)}
-                            className="px-3 py-1.5 rounded-full text-xs font-medium bg-surface border border-ink-12 text-ink hover:border-accent hover:text-accent transition-colors"
+                            className="px-3 py-1.5 rounded-lg text-[13px] bg-surface border border-ink-12 text-ink-64 hover:border-ink-26 hover:text-ink active:scale-[0.97] transition"
                           >
                             {o}
                           </button>
@@ -1239,19 +1274,7 @@ export function AssistantChat() {
                 </p>
               </div>
             )}
-            {voiceOut && (
-              <div className="flex justify-end mb-2">
-                <button
-                  type="button"
-                  onClick={toggleSpeakReplies}
-                  aria-pressed={speakReplies}
-                  className="inline-flex items-center gap-1.5 text-[11px] text-ink-44 hover:text-ink transition-colors"
-                >
-                  {speakReplies ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-                  {speakReplies ? "Speaking replies" : "Replies muted"}
-                </button>
-              </div>
-            )}
+
             <div className="flex items-center gap-2">
               <input
                 value={input}
@@ -1284,7 +1307,7 @@ export function AssistantChat() {
                 onClick={() => void send()}
                 disabled={busy || !input.trim()}
                 aria-label="Send"
-                className="p-2.5 rounded-lg bg-ink text-primary-foreground disabled:opacity-40 hover:opacity-90 transition-opacity"
+                className="p-2.5 rounded-lg bg-ink text-primary-foreground transition-colors disabled:bg-ink-12 disabled:text-ink-26 hover:bg-ink-64"
               >
                 <Send className="w-4 h-4" />
               </button>
