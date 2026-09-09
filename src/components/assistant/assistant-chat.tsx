@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useUser } from "@/hooks/use-auth"
 import { useProfile } from "@/hooks/use-profile"
@@ -34,7 +34,9 @@ import type {
   AssistantMessage,
   AssistantResponse,
 } from "@/lib/assistant/actions"
-import { Sparkles, X, Send, Loader2, Check, Undo2, Plus, History, Trash2, CornerDownLeft } from "lucide-react"
+import { Sparkles, X, Send, Loader2, Check, Undo2, Plus, History, Trash2, CornerDownLeft, Mic, Square, Volume2, VolumeX } from "lucide-react"
+import { isVoiceInputSupported, isVoiceOutputSupported, listen, speak, stopSpeaking, type VoiceSession } from "@/lib/voice/speech"
+import { EXPENSE_CATEGORIES as VOICE_EXPENSE_CATS, INCOME_CATEGORIES as VOICE_INCOME_CATS } from "@/lib/constants"
 
 // In-app AI assistant: type "I spent 10 rs for tea" → the model extracts the
 // fields (asking only for what's missing), proposes one action, and after an
@@ -113,6 +115,16 @@ export function AssistantChat() {
   const [pending, setPending] = useState<PendingAction | null>(null)
   const [input, setInput] = useState("")
   const [examples, setExamples] = useState<string[]>([])
+  const [listening, setListening] = useState(false)
+  const [interim, setInterim] = useState("")
+  const [speakReplies, setSpeakReplies] = useState(false)
+  const [voiceIn, setVoiceIn] = useState(false)
+  const [voiceOut, setVoiceOut] = useState(false)
+  const sessionRef = useRef<VoiceSession | null>(null)
+  // Synced in an effect, never assigned during render: writing a ref while
+  // rendering is invalid under the React Compiler, and it is what left the
+  // blog contents rail reading a stale closure.
+  const speakRepliesRef = useRef(false)
   const [busy, setBusy] = useState(false)
   const [activeSessionId, setActiveSessionId] = useState<string | null>(null)
   const [sessionList, setSessionList] = useState<ChatSession[] | null>(null) // non-null = list view open
@@ -236,6 +248,90 @@ export function AssistantChat() {
       cancelled = true
     }
   }, [open, user?.id])
+
+  // Capability detection has to run on the client: the recogniser is
+  // vendor-prefixed and missing entirely in Firefox, so the mic is hidden
+  // rather than offered and then failing on tap.
+  useEffect(() => {
+    setVoiceIn(isVoiceInputSupported())
+    setVoiceOut(isVoiceOutputSupported())
+    try {
+      setSpeakReplies(localStorage.getItem("finboom_assistant_speak") === "1")
+    } catch {
+      /* storage unavailable */
+    }
+  }, [])
+
+  useEffect(() => {
+    speakRepliesRef.current = speakReplies
+  }, [speakReplies])
+
+  useEffect(() => () => sessionRef.current?.cancel(), [])
+
+  function toggleSpeakReplies() {
+    setSpeakReplies((prev) => {
+      const next = !prev
+      if (!next) stopSpeaking()
+      try {
+        localStorage.setItem("finboom_assistant_speak", next ? "1" : "0")
+      } catch {
+        /* storage unavailable */
+      }
+      return next
+    })
+  }
+
+  // Category labels bias the choice between recognition alternatives, which
+  // costs nothing and beats always taking the recogniser's first guess.
+  const voiceVocabulary = useMemo(
+    () => [...VOICE_EXPENSE_CATS, ...VOICE_INCOME_CATS].map((c) => c.label),
+    []
+  )
+
+  function toggleMic() {
+    if (sessionRef.current) {
+      // Second tap ends the turn now instead of waiting for silence.
+      sessionRef.current.stop()
+      return
+    }
+    stopSpeaking()
+    setInterim("")
+    const session = listen(
+      {
+        onInterim: setInterim,
+        onFinal: (text) => {
+          setInterim("")
+          // Send straight away. Making the user tap again after speaking is
+          // the single biggest source of felt latency in a voice loop.
+          if (text) void send(text)
+        },
+        onError: (kind) => {
+          setInterim("")
+          setMessages((prev) => [
+            ...prev,
+            {
+              id: crypto.randomUUID(),
+              role: "assistant",
+              content:
+                kind === "not-allowed"
+                  ? "I need microphone access to listen. Enable it for this site and try again."
+                  : kind === "no-speech"
+                    ? "I did not catch that. Tap the mic and try again."
+                    : "Speech recognition is unavailable right now. You can type instead.",
+            },
+          ])
+        },
+        onEnd: () => {
+          sessionRef.current = null
+          setListening(false)
+        },
+      },
+      { vocabulary: voiceVocabulary }
+    )
+    if (!session) return
+    sessionRef.current = session
+    setListening(true)
+  }
 
   function startNewChat() {
     setActiveSessionId(crypto.randomUUID())
@@ -501,6 +597,9 @@ export function AssistantChat() {
         ...(data.options?.length ? { options: data.options } : {}),
       },
     ])
+    // Closes the hands-free loop: a follow-up like "from Cash or Bank?" is
+    // read aloud so it can be answered by voice without looking at the screen.
+    if (speakRepliesRef.current) speak(data.reply)
     if (data.action && data.action.kind !== "query") setPending(data.action)
   }
 
@@ -1129,6 +1228,30 @@ export function AssistantChat() {
 
           {!sessionList && (
           <div className="p-3 border-t border-black/[0.04] dark:border-white/[0.06]">
+            {/* Interim text appears while speaking, so the loop never shows a
+                blank field, and a misheard amount can be caught before the
+                confirm step. */}
+            {(listening || interim) && (
+              <div className="flex items-start gap-2 mb-2 px-1">
+                <span className="mt-1 w-1.5 h-1.5 rounded-full bg-accent shrink-0 motion-safe:animate-pulse" />
+                <p className="flex-1 text-[13px] leading-snug text-ink-64 min-w-0">
+                  {interim || "Listening…"}
+                </p>
+              </div>
+            )}
+            {voiceOut && (
+              <div className="flex justify-end mb-2">
+                <button
+                  type="button"
+                  onClick={toggleSpeakReplies}
+                  aria-pressed={speakReplies}
+                  className="inline-flex items-center gap-1.5 text-[11px] text-ink-44 hover:text-ink transition-colors"
+                >
+                  {speakReplies ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+                  {speakReplies ? "Speaking replies" : "Replies muted"}
+                </button>
+              </div>
+            )}
             <div className="flex items-center gap-2">
               <input
                 value={input}
@@ -1139,14 +1262,29 @@ export function AssistantChat() {
                     void send()
                   }
                 }}
-                placeholder='e.g. "I spent 10 rs for tea"'
+                placeholder={listening ? "Listening…" : 'e.g. "I spent 10 rs for tea"'}
                 className="flex-1 px-3.5 py-2.5 rounded-xl bg-surface border border-ink-12 text-sm text-ink placeholder:text-ink-44 outline-none focus:ring-2 focus:ring-accent/40"
               />
+              {voiceIn && (
+                <button
+                  onClick={toggleMic}
+                  disabled={busy}
+                  aria-label={listening ? "Stop listening" : "Speak"}
+                  aria-pressed={listening}
+                  className={`p-2.5 rounded-lg border transition-colors disabled:opacity-40 ${
+                    listening
+                      ? "border-accent text-accent bg-accent-wash"
+                      : "border-ink-12 text-ink-64 hover:bg-ink-06 hover:text-ink"
+                  }`}
+                >
+                  {listening ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                </button>
+              )}
               <button
                 onClick={() => void send()}
                 disabled={busy || !input.trim()}
                 aria-label="Send"
-                className="p-2.5 rounded-xl bg-ink text-primary-foreground disabled:opacity-40 hover:opacity-90 transition-opacity"
+                className="p-2.5 rounded-lg bg-ink text-primary-foreground disabled:opacity-40 hover:opacity-90 transition-opacity"
               >
                 <Send className="w-4 h-4" />
               </button>
