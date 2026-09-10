@@ -37,6 +37,7 @@ import type {
 import { Sparkles, X, Send, Loader2, Check, Undo2, Plus, History, Trash2, CornerDownLeft, Mic, Square, Volume2, VolumeX } from "lucide-react"
 import { isVoiceInputSupported, isVoiceOutputSupported, listen, speak, stopSpeaking, type VoiceSession } from "@/lib/voice/speech"
 import { EXPENSE_CATEGORIES as VOICE_EXPENSE_CATS, INCOME_CATEGORIES as VOICE_INCOME_CATS } from "@/lib/constants"
+import { TurnMinimap } from "@/components/assistant/turn-minimap"
 
 // In-app AI assistant: type "I spent 10 rs for tea" → the model extracts the
 // fields (asking only for what's missing), proposes one action, and after an
@@ -302,6 +303,16 @@ export function AssistantChat() {
 
   // Category labels bias the choice between recognition alternatives, which
   // costs nothing and beats always taking the recogniser's first guess.
+  // Landmarks for the minimap: only the turns the user sent. Assistant
+  // replies are answers to those, so they are not what you scroll back for.
+  const userTurns = useMemo(
+    () =>
+      messages
+        .filter((m) => m.role === "user" && !m.hidden)
+        .map((m) => ({ id: m.id, text: m.content })),
+    [messages]
+  )
+
   const voiceVocabulary = useMemo(
     () => [...VOICE_EXPENSE_CATS, ...VOICE_INCOME_CATS].map((c) => c.label),
     []
@@ -1153,7 +1164,8 @@ export function AssistantChat() {
           )}
 
           {!sessionList && (
-          <div ref={listRef} className="flex-1 overflow-y-auto no-scrollbar px-4 py-2">
+          <div className="relative flex-1 min-h-0">
+          <div ref={listRef} className="h-full overflow-y-auto no-scrollbar px-4 py-2">
             {messages.length === 0 && (
               /* An empty state should say what the surface is for and let you
                  start from it. These were dead text; they now run. */
@@ -1189,7 +1201,11 @@ export function AssistantChat() {
                 a hairline and a mono speaker label instead. It also gives the
                 text the full panel width rather than capping it at 85%. */}
             {messages.filter((m) => !m.hidden).map((m) => (
-              <div key={m.id} className="py-3 first:pt-1 border-t border-ink-12 first:border-t-0">
+              <div
+                key={m.id}
+                data-turn-id={m.id}
+                className="py-3 first:pt-1 border-t border-ink-12 first:border-t-0 scroll-mt-2"
+              >
                 <p className="label-mono mb-1.5">
                   {m.role === "user" ? "You" : m.receipt ? "Logged" : "FinBoom"}
                 </p>
@@ -1235,6 +1251,8 @@ export function AssistantChat() {
                 <span className="text-xs">Thinking…</span>
               </div>
             )}
+          </div>
+            <TurnMinimap scrollRef={listRef} turns={userTurns} />
           </div>
           )}
 
