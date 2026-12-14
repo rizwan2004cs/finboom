@@ -35,9 +35,9 @@ export function partyNetBalances(txs: PartyEntry[]): Map<string, number> {
  *  Repayments carrying settles_transaction_id (entry-level Settle, or picked
  *  in the modal's "settles which entry" select) reduce THAT entry first; any
  *  unlinked repayment (or the overflow of a linked one) is allocated LIFO —
- *  newest obligation first, matching how people actually settle ("that last
- *  ₹500"). Allocation runs per party and per direction (lent↔received_back,
- *  borrowed↔paid_back), so a fully-repaid entry drops off the overdue list
+ *  newest obligation first among those dated on or before the repayment,
+ *  matching how people actually settle ("that last ₹500"). Allocation runs
+ *  per party and per direction (lent↔received_back, borrowed↔paid_back), so a fully-repaid entry drops off the overdue list
  *  even when the party still has other open obligations. */
 export function outstandingByEntry(txs: PartyEntry[]): Map<string, number> {
   const remaining = new Map<string, number>()
@@ -56,27 +56,40 @@ export function outstandingByEntry(txs: PartyEntry[]): Map<string, number> {
     const open = new Map(obligations.map(o => [o.id, Number(o.amount)]))
 
     // Phase 1: targeted repayments hit their linked entry; overflow (and
-    // repayments without a link) feed the LIFO pool.
-    let pool = 0
+    // repayments without a link) feed the LIFO pool, keeping the repayment date.
+    const pool: { date: string; amount: number }[] = []
     for (const t of entries.filter(t => t.type === repayment)) {
       const target = t.settles_transaction_id
       const cur = target ? open.get(target) : undefined
       if (target && cur !== undefined) {
         const used = Math.min(cur, Number(t.amount))
         open.set(target, cur - used)
-        pool += Number(t.amount) - used
+        pool.push({ date: t.date, amount: Number(t.amount) - used })
       } else {
-        pool += Number(t.amount)
+        pool.push({ date: t.date, amount: Number(t.amount) })
       }
     }
 
-    // Phase 2: LIFO the pool over whatever is still open (newest first).
-    for (const ob of [...obligations].reverse()) {
-      const cur = open.get(ob.id) ?? 0
-      const used = Math.min(cur, pool)
-      pool -= used
-      remaining.set(ob.id, cur - used)
+    // Phase 2: LIFO each pooled repayment, oldest repayment first, over the
+    // entries that already existed on its date (a repayment can't settle money
+    // lent afterwards). Whatever no earlier entry can absorb (a prepayment)
+    // falls back to newest-first over anything still open, so totals still
+    // reconcile with the party net.
+    pool.sort((a, b) => a.date.localeCompare(b.date))
+    const applyLifo = (amount: number, eligible: PartyEntry[]) => {
+      for (const ob of [...eligible].reverse()) {
+        const cur = open.get(ob.id) ?? 0
+        const used = Math.min(cur, amount)
+        open.set(ob.id, cur - used)
+        amount -= used
+      }
+      return amount
     }
+    for (const p of pool) {
+      const left = applyLifo(p.amount, obligations.filter(o => o.date <= p.date))
+      if (left > 0) applyLifo(left, obligations)
+    }
+    for (const ob of obligations) remaining.set(ob.id, open.get(ob.id) ?? 0)
   }
 
   for (const entries of byParty.values()) {
