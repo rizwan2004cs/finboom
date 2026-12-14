@@ -108,6 +108,35 @@ describe("outstandingByEntry", () => {
     expect(map.get("B")).toBe(0)
   })
 
+  it("never lets a repayment settle an entry dated after it (Vijay case)", () => {
+    const old = ptx({ id: "old", type: "lent", amount: 4500, date: "2026-11-07" })
+    const repay = ptx({ type: "received_back", amount: 4500, date: "2026-11-14" })
+    const later = ptx({ id: "later", type: "lent", amount: 5000, date: "2026-11-24" })
+    const latest = ptx({ id: "latest", type: "lent", amount: 400, date: "2026-12-10" })
+    const map = outstandingByEntry([old, repay, later, latest])
+    expect(map.get("old")).toBe(0)
+    expect(map.get("later")).toBe(5000)
+    expect(map.get("latest")).toBe(400)
+    expect(overdueEntries([{ ...old, due_date: "2026-11-22" }, repay, later, latest], "2026-12-14")).toEqual([])
+  })
+
+  it("applies a repayment newest-first among entries dated on or before it", () => {
+    const a = ptx({ id: "A", type: "lent", amount: 1000, date: "2026-01-01" })
+    const b = ptx({ id: "B", type: "lent", amount: 500, date: "2026-01-10" })
+    const repay = ptx({ type: "received_back", amount: 700, date: "2026-01-10" })
+    const c = ptx({ id: "C", type: "lent", amount: 300, date: "2026-01-20" })
+    const map = outstandingByEntry([a, b, repay, c])
+    expect(map.get("B")).toBe(0)
+    expect(map.get("A")).toBe(800)
+    expect(map.get("C")).toBe(300)
+  })
+
+  it("still reconciles with the party net when a repayment predates every entry", () => {
+    const repay = ptx({ type: "received_back", amount: 200, date: "2026-01-01" })
+    const a = ptx({ id: "A", type: "lent", amount: 500, date: "2026-01-05" })
+    expect(outstandingByEntry([repay, a]).get("A")).toBe(300)
+  })
+
   it("overpayment leaves every entry at zero, never negative", () => {
     const a = ptx({ id: "A", type: "lent", amount: 100, date: "2026-01-01" })
     const repay = ptx({ type: "received_back", amount: 250, date: "2026-01-02" })
