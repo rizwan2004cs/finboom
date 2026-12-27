@@ -80,7 +80,7 @@ export const portableTextComponents = {
       const src = urlFor(value).width(1200).url()
       return (
         <ZoomableImage src={src} alt={value.alt || ""}>
-          <div className="my-10 -mx-4 sm:mx-0 sm:-mx-8 rounded-xl overflow-hidden border border-ink-12">
+          <div className="my-10 rounded-xl overflow-hidden border border-ink-12">
             <Image
               src={src}
               alt={value.alt || ""}
@@ -237,8 +237,10 @@ export const portableTextComponents = {
 export function PostBody({ body }: { body: Array<Record<string, unknown>> }) {
   return (
     // DESIGN.md §3: Source Serif 4 is the reading face, and this is the
-    // only surface in the product allowed to use it. Measure caps at 68ch.
-    <div className="mt-10 prose-lg font-serif text-[17px] leading-[1.7] [&_p]:max-w-[68ch] [&_li]:max-w-[68ch]">
+    // only surface in the product allowed to use it. The article column
+    // (720px) is the measure: prose, images, diagrams, tables and callouts
+    // all share its edges (about 80 characters a line at 17px).
+    <div className="mt-10 prose-lg font-serif text-[17px] leading-[1.7]">
       {/* @ts-expect-error - PortableText component typing is complex */}
       <PortableText value={body} components={portableTextComponents} />
     </div>

@@ -31,8 +31,8 @@ export default async function DashboardBlogPostPage({
   const readingMinutes = estimateReadingMinutes(post.body)
 
   return (
-    <div className="mx-auto w-full max-w-[760px] 2xl:max-w-[1024px] 2xl:flex 2xl:gap-10">
-    <div className="min-w-0 flex-1 2xl:max-w-[760px]">
+    <div className="mx-auto w-full max-w-[720px] 2xl:max-w-[984px] 2xl:flex 2xl:gap-10">
+    <div className="min-w-0 flex-1 2xl:max-w-[720px]">
       <ReadingProgress />
       <div className="flex items-center justify-between gap-2">
         <Link
