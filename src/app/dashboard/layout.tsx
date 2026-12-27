@@ -6,6 +6,7 @@ import { TopBar } from "@/components/top-bar"
 import { SidebarProvider, useSidebar } from "@/components/sidebar-context"
 import { OfflineProvider } from "@/components/offline-provider"
 import { ProfileProvider } from "@/hooks/use-profile"
+import { LegacyClaimGate } from "@/components/legacy-claim-gate"
 import { CurrencyProvider } from "@/hooks/use-currency"
 import { QueryProvider } from "@/components/query-provider"
 import { usePushSubscription } from "@/hooks/use-push"
@@ -52,13 +53,15 @@ export default function DashboardLayout({
         <AppDialogProvider>
           <SidebarProvider>
             <OfflineProvider>
-              <ProfileProvider>
-                <CurrencyProvider>
-                  <PinLockGate>
-                    <DashboardShell>{children}</DashboardShell>
-                  </PinLockGate>
-                </CurrencyProvider>
-              </ProfileProvider>
+              <LegacyClaimGate>
+                <ProfileProvider>
+                  <CurrencyProvider>
+                    <PinLockGate>
+                      <DashboardShell>{children}</DashboardShell>
+                    </PinLockGate>
+                  </CurrencyProvider>
+                </ProfileProvider>
+              </LegacyClaimGate>
             </OfflineProvider>
           </SidebarProvider>
         </AppDialogProvider>
