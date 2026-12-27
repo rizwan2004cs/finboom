@@ -31,8 +31,7 @@ export type TocItem = { id: string; text: string; level: 2 | 3 }
  */
 export function ReadingProgress() {
   return (
-    // A hairline track sits under the fill so the bar reads as a progress
-    // indicator even at 0%, where the fill alone is invisible.
+    // Fill only: no track, so nothing sits across the top of the page at 0%.
     <div
       className="read-progress-track"
       style={{
@@ -42,7 +41,6 @@ export function ReadingProgress() {
         top: 0,
         zIndex: 60,
         height: 3,
-        background: "var(--ink-12)",
         pointerEvents: "none",
       }}
       aria-hidden="true"

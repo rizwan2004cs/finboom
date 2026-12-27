@@ -216,6 +216,7 @@ export const portableTextComponents = {
     ),
   },
   listItem: {
+    number: ({ children }: { children?: React.ReactNode }) => <li className="pl-1">{children}</li>,
     bullet: ({ children }: { children?: React.ReactNode }) => {
       const text = String(children ?? "");
       const hasCheck = text.includes("✅");

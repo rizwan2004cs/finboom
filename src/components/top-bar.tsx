@@ -44,7 +44,6 @@ export function TopBar() {
           <p className="text-[17px] font-semibold tracking-[-0.3px] text-ink leading-tight">
             {user ? `Hi, ${user.firstName || "there"}` : "FinBoom"}
           </p>
-          <p className="text-[11px] text-ink-44 leading-tight">FinBoom</p>
         </div>
         <Tooltip label={collapsed ? "Expand sidebar" : "Collapse sidebar"} side="bottom">
           <button

@@ -52,13 +52,13 @@ export function BlogSearchBox({
         onChange={(e) => onChange(e.target.value)}
         placeholder="Search posts..."
         aria-label="Search blog posts"
-        className="w-full rounded-xl border border-black/10 dark:border-white/10 bg-surface-sunken py-2.5 pl-10 pr-10 text-[15px] text-ink placeholder:text-ink-44 focus:bg-surface focus:outline-none focus:ring-2 focus:ring-accent/40 transition-colors [&::-webkit-search-cancel-button]:hidden"
+        className="w-full min-h-11 rounded-lg border border-ink-12 bg-surface py-2.5 pl-10 pr-10 text-[15px] text-ink placeholder:text-ink-44 focus:border-ink-26 focus:outline-none focus:ring-2 focus:ring-accent/40 transition-colors [&::-webkit-search-cancel-button]:hidden"
       />
       {value && (
         <button
           onClick={clear}
           aria-label="Clear search"
-          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-44 hover:bg-black/[0.06] dark:hover:bg-white/[0.1] transition-colors"
+          className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-ink-44 hover:bg-ink-06 transition-colors"
         >
           <X className="h-4 w-4" strokeWidth={2} />
         </button>

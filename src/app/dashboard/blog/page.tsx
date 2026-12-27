@@ -6,6 +6,7 @@ import {
   FeaturedPostCard,
   PostCard,
 } from "@/components/blog/post-cards"
+import Link from "next/link"
 import { BlogPagination } from "@/components/blog/pagination"
 import { filterPosts, paginate, parsePage } from "@/lib/blog/listing"
 
@@ -39,7 +40,6 @@ export default async function DashboardBlogPage({
     <div className="space-y-4">
       <div>
         <h1 className="text-xl font-bold text-ink">Blog</h1>
-        <p className="text-sm text-ink-44">Financial tips, market insights, and product updates</p>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -47,6 +47,7 @@ export default async function DashboardBlogPage({
           categories={categories}
           labels={BLOG_CATEGORY_LABELS}
           active={activeCategory}
+          q={q?.trim() || undefined}
           basePath="/dashboard/blog"
         />
         <BlogSearchBox initialQuery={q} basePath="/dashboard/blog" />
@@ -59,6 +60,14 @@ export default async function DashboardBlogPage({
             : activeCategory
               ? "No posts in this category."
               : "No posts yet. Check back soon!"}
+          {(query || activeCategory) && (
+            <>
+              {" "}
+              <Link href="/dashboard/blog" className="font-medium text-accent hover:opacity-80">
+                Clear filters
+              </Link>
+            </>
+          )}
         </p>
       ) : (
         <>

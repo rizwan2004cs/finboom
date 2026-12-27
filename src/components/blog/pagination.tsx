@@ -20,7 +20,7 @@ function hrefFor(
 }
 
 const EDGE =
-  "inline-flex min-h-10 items-center gap-1 rounded-xl border border-ink-12 px-3.5 text-sm font-medium transition duration-200"
+  "inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium transition duration-200"
 
 export function BlogPagination({
   paged,
@@ -68,7 +68,7 @@ export function BlogPagination({
                 href={hrefFor(basePath, n, params)}
                 aria-label={`Page ${n}`}
                 aria-current={n === page ? "page" : undefined}
-                className={`inline-flex h-10 min-w-10 items-center justify-center rounded-xl px-2 text-sm font-medium tabular-nums transition duration-200 ${
+                className={`inline-flex h-11 min-w-11 items-center justify-center rounded-lg px-2 text-sm font-medium tabular-nums transition duration-200 ${
                   n === page ? "bg-ink text-primary-foreground" : "text-ink-64 hover:bg-ink-06"
                 }`}
               >

@@ -64,12 +64,9 @@ export default async function BlogPage({
     <div className="min-h-screen bg-paper">
       {/* Header */}
       <header>
-        <nav className="sticky top-0 z-50 glass-elevated border-b border-black/[0.04] dark:border-white/[0.06]">
+        <nav className="sticky top-0 z-50 glass-elevated border-b border-ink-12">
           <div className="max-w-[1200px] mx-auto px-6 lg:px-10 h-14 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Link href="/dashboard" className="p-1.5 rounded-lg hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition" aria-label="Back to Dashboard">
-                <svg className="w-5 h-5 text-ink" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" /></svg>
-              </Link>
               <Link href="/" className="text-[22px] font-bold tracking-[-0.5px] text-ink">
                 FinBoom
               </Link>
@@ -80,25 +77,22 @@ export default async function BlogPage({
                 <>
                   <Link
                     href="/blog/automation"
-                    className="text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl border border-black/10 dark:border-white/15 text-ink hover:bg-black/[0.05] dark:hover:bg-white/[0.08] transition duration-200 whitespace-nowrap"
+                    className="text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg border border-ink-12 text-ink hover:bg-ink-06 transition duration-200 whitespace-nowrap"
                   >
                     Automation
                   </Link>
                   <Link
                     href="/blog/new"
-                    className="text-sm font-semibold px-3 sm:px-4 py-2 rounded-xl bg-ink text-primary-foreground hover:shadow-lg hover:shadow-black/20 dark:hover:shadow-white/20 fine:hover:-translate-y-0.5 active:scale-95 transition duration-200 whitespace-nowrap"
+                    className="text-sm font-semibold px-3 sm:px-4 py-2 rounded-lg bg-ink text-primary-foreground hover:bg-ink-64 transition duration-200 whitespace-nowrap"
                   >
                     + New Post
                   </Link>
                 </>
               )}
-              <Link href="/tools" className="hidden sm:block text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200">
+              <Link href="/tools" className="hidden sm:block text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-ink-06 active:scale-95 transition duration-200">
                 Calculators
               </Link>
-              <Link href="/" className="hidden sm:block text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200">
-                Home
-              </Link>
-              <Link href="/dashboard" className="text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200 whitespace-nowrap">
+              <Link href="/dashboard" className="text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-ink-06 active:scale-95 transition duration-200 whitespace-nowrap">
                 Dashboard
               </Link>
             </div>
@@ -119,6 +113,7 @@ export default async function BlogPage({
               categories={categories}
               labels={BLOG_CATEGORY_LABELS}
               active={activeCategory}
+              q={q?.trim() || undefined}
             />
             <BlogSearchBox initialQuery={q} />
           </div>
@@ -139,6 +134,11 @@ export default async function BlogPage({
                   ? "No posts in this category."
                   : "No posts yet. Check back soon!"}
             </p>
+            {(query || activeCategory) && (
+              <Link href="/blog" className="mt-4 inline-block text-sm font-medium text-accent hover:opacity-80">
+                Clear filters
+              </Link>
+            )}
           </div>
         ) : (
           <>
