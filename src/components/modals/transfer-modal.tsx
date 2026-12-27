@@ -283,7 +283,7 @@ export function TransferModal({ accounts, defaultFromId, defaultToId, defaultAmo
           <button
             type="submit"
             disabled={saving || !form.amount || !form.from_id || !form.to_id || form.from_id === form.to_id}
-            className="w-full py-3 rounded-xl bg-ink/[0.12] text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-ink text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
           >
             {saving && <><Loader2 className="w-4 h-4 animate-spin inline mr-2" />{payingCard ? "Paying..." : "Transferring..."}</>}
             {!saving && (payingCard ? "Pay Bill" : "Transfer")}

@@ -9,6 +9,7 @@ import { CURRENCIES } from "@/lib/constants"
 import { CustomSelect } from "@/components/custom-select"
 import { useAppDialog } from "@/components/app-dialog"
 import { useCurrency } from "@/hooks/use-currency"
+import { useThemePreference } from "@/hooks/use-theme-preference"
 
 type EmailChannelKey = "reminders" | "weekly_summary" | "blog"
 type EmailPrefsState = Record<EmailChannelKey, boolean>
@@ -33,12 +34,7 @@ export default function SettingsPage() {
     window.addEventListener("offline", goOffline)
     return () => { window.removeEventListener("online", goOnline); window.removeEventListener("offline", goOffline) }
   }, [])
-  const [theme, setTheme] = useState<"light" | "dark" | "system">(() => {
-    if (typeof window !== "undefined") {
-      return (localStorage.getItem("theme") as "light" | "dark" | "system") || "light"
-    }
-    return "light"
-  })
+  const [theme, setTheme] = useThemePreference()
   const [exporting, setExporting] = useState(false)
   const [emailPrefs, setEmailPrefs] = useState<EmailPrefsState | null>(null)
   const [savingPref, setSavingPref] = useState<EmailChannelKey | null>(null)
@@ -81,21 +77,6 @@ export default function SettingsPage() {
       setSavingPref(null)
     }
   }
-
-  useEffect(() => {
-    // Apply theme
-    const root = document.documentElement
-    if (theme === "dark") {
-      root.classList.add("dark")
-    } else if (theme === "light") {
-      root.classList.remove("dark")
-    } else {
-      // System preference
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-      root.classList.toggle("dark", prefersDark)
-    }
-    localStorage.setItem("theme", theme)
-  }, [theme])
 
   async function saveCurrency(newCurrency: string) {
     setCurrency(newCurrency)

@@ -2,44 +2,53 @@
 
 import Link from "next/link"
 
+/** Category tabs: one baseline rule, one active marker. Picking a category
+ *  keeps the current search (`q`) and restarts at page 1. */
 export function BlogCategoryFilter({
   categories,
   labels,
   active,
+  q,
   basePath = "/blog",
 }: {
   categories: string[]
   labels: Record<string, string>
   active?: string
+  q?: string
   basePath?: string
 }) {
   if (categories.length === 0) return null
 
+  function href(category?: string) {
+    const qs = new URLSearchParams()
+    if (category) qs.set("category", category)
+    if (q) qs.set("q", q)
+    const s = qs.toString()
+    return s ? `${basePath}?${s}` : basePath
+  }
+
+  const tab = (isActive: boolean) =>
+    `-mb-px inline-flex min-h-11 items-center border-b-2 text-sm font-medium transition-colors duration-200 ${
+      isActive
+        ? "border-ink text-ink"
+        : "border-transparent text-ink-64 hover:text-ink"
+    }`
+
   return (
-    <div className="flex flex-wrap gap-2">
-      <Link
-        href={basePath}
-        className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition duration-200 ${
-          !active
-            ? "bg-ink text-primary-foreground"
-            : "bg-surface-sunken text-ink-64 hover:bg-ink-06"
-        }`}
-      >
+    <nav aria-label="Categories" className="flex flex-wrap gap-x-5 border-b border-ink-12">
+      <Link href={href()} aria-current={!active ? "page" : undefined} className={tab(!active)}>
         All
       </Link>
       {categories.map((cat) => (
         <Link
           key={cat}
-          href={`${basePath}?category=${cat}`}
-          className={`px-3.5 py-1.5 rounded-full text-sm font-medium transition duration-200 ${
-            active === cat
-              ? "bg-ink text-primary-foreground"
-              : "bg-surface-sunken text-ink-64 hover:bg-ink-06"
-          }`}
+          href={href(cat)}
+          aria-current={active === cat ? "page" : undefined}
+          className={tab(active === cat)}
         >
           {labels[cat] || cat}
         </Link>
       ))}
-    </div>
+    </nav>
   )
 }

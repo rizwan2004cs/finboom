@@ -123,7 +123,7 @@ Labels — column heads, stat captions, section eyebrows — are also mono, `11p
 
 ### Scale
 
-`52 / 40 / 32 / 24 / 20 / 17 / 15 / 13 / 11`. Display sizes take `leading-none` to `leading-[1.05]`; body takes `1.6`; prose measure caps at `68ch`.
+`52 / 40 / 32 / 24 / 20 / 17 / 15 / 13 / 11`. Display sizes take `leading-none` to `leading-[1.05]`; body takes `1.6`; the article column is the prose measure (720px, about 80 characters at 17px); prose, images, diagrams and callouts share its edges.
 
 ---
 

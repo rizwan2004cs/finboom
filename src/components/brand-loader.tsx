@@ -19,10 +19,11 @@ export function BrandLoader({ fullscreen = false }: { fullscreen?: boolean }) {
           <div className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-gain shadow-[0_2px_10px_rgba(52,199,89,0.45)]" />
         </div>
 
-        {/* Dark: solid glass icon */}
+        {/* Dark: --ink flips to near-white, so the mark takes --primary-foreground
+            (the dark page colour) to stay legible on the tile. */}
         <div className="relative hidden dark:flex">
           <div className="w-24 h-24 rounded-[22px] bg-ink border border-white/[0.12] shadow-xl flex items-center justify-center">
-            <span className="text-6xl font-bold text-white font-[var(--font-display)] tracking-tighter">F</span>
+            <span className="text-6xl font-bold text-primary-foreground font-[var(--font-display)] tracking-tighter">F</span>
           </div>
           <div className="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-gain shadow-[0_2px_10px_rgba(52,199,89,0.45)]" />
         </div>

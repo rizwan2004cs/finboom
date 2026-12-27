@@ -3,7 +3,9 @@ import { auth, clerkClient } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { getBlogAutomationStatus } from "@/lib/blog/automation-status"
 import { listPendingQueueTopics } from "@/lib/blog/topic-queue"
+import { hoursSince, isPostingStale } from "@/lib/blog/health"
 import { TriggerButton } from "./trigger-button"
+import { TrendingIdeas } from "./trending-ideas"
 import { AddTopicForm, SkipTopicButton } from "./queue-actions"
 
 export const revalidate = 0
@@ -47,6 +49,17 @@ export default async function BlogAutomationPage() {
         <p className="mt-2 text-sm text-ink-64">
           Daily auto-post queue status and next scheduled topic.
         </p>
+
+        {status.queueEnabled && isPostingStale(status.lastAutoPost?.postedAt) && (
+          <p
+            role="alert"
+            className="mt-6 rounded-xl border border-loss px-4 py-3 text-sm text-ink"
+          >
+            <span className="font-semibold text-loss">No new post for {hoursSince(status.lastAutoPost?.postedAt) ?? "an unknown number of"} hours.</span>{" "}
+            The daily run probably failed or did not fire. Use Manual Trigger below, and check the
+            cron logs in Vercel.
+          </p>
+        )}
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard label="Queue Enabled" value={status.queueEnabled ? "Yes" : "No"} />
@@ -99,6 +112,15 @@ export default async function BlogAutomationPage() {
             post (scheduled or manual).
           </p>
           <AddTopicForm />
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
+          <h2 className="text-lg font-semibold text-ink">Trending Ideas</h2>
+          <p className="mt-1 mb-4 text-sm text-ink-64">
+            This month&apos;s seasonal angles plus what people are searching for in India. Queue
+            any idea and it jumps ahead for the next post.
+          </p>
+          <TrendingIdeas />
         </section>
 
         {upcomingTopics.length > 1 && (

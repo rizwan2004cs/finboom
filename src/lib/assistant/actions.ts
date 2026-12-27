@@ -5,6 +5,7 @@
 // executes it through the same offline-first mutations the manual UI uses —
 // so validation, sync, and Cash & Bank tagging all behave identically.
 
+import { isAssistantPagePath } from "./pages"
 import { isValidCategoryFor } from "@/lib/finance/transaction-guard"
 
 export type AssistantAction =
@@ -66,6 +67,13 @@ export type AssistantAction =
       kind: "mark_sip_paid"
       sip_id: string
       month: string // YYYY-MM
+    }
+  // Opens a dashboard page. Runs immediately (no confirmation card): it
+  // changes what is on screen, never any data. `path` must be catalogued in
+  // ./pages so a made-up or external URL is dropped.
+  | {
+      kind: "navigate"
+      path: string
     }
   // Read-only data request. Executed automatically (no confirmation), its
   // result is fed back to the model as a "[DATA]" message so it can answer
@@ -234,6 +242,9 @@ export function validateAction(raw: unknown): (AssistantAction & { summary: stri
     case "mark_sip_paid":
       if (typeof a.sip_id !== "string" || !a.sip_id) return null
       if (typeof a.month !== "string" || !ISO_MONTH.test(a.month)) return null
+      return a as AssistantAction & { summary: string }
+    case "navigate":
+      if (!isAssistantPagePath(a.path)) return null
       return a as AssistantAction & { summary: string }
     case "query":
       if (a.scope !== "transactions" && a.scope !== "party_ledger") return null

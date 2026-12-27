@@ -7,6 +7,7 @@ import { useSidebar } from "@/components/sidebar-context"
 import { useProfile } from "@/hooks/use-profile"
 import { NotificationBell } from "@/components/notification-bell"
 import { SyncButton } from "@/components/offline-indicator"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { useAppUpdate } from "@/components/offline-provider"
 import { Tooltip } from "@/components/tooltip"
 import Link from "next/link"
@@ -43,7 +44,6 @@ export function TopBar() {
           <p className="text-[17px] font-semibold tracking-[-0.3px] text-ink leading-tight">
             {user ? `Hi, ${user.firstName || "there"}` : "FinBoom"}
           </p>
-          <p className="text-[11px] text-ink-44 leading-tight">FinBoom</p>
         </div>
         <Tooltip label={collapsed ? "Expand sidebar" : "Collapse sidebar"} side="bottom">
           <button
@@ -96,6 +96,7 @@ export function TopBar() {
           </div>
         )}
 
+        <ThemeToggle />
         <SyncButton onSync={triggerSync} />
         <NotificationBell />
         

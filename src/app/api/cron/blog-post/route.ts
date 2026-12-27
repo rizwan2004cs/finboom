@@ -16,7 +16,10 @@ function ensureCronAuth(req: NextRequest) {
   return true
 }
 
-// GET /api/cron/blog-post - Generates and publishes one post every 24h.
+// GET /api/cron/blog-post - Generates and publishes one post a day. It is
+// scheduled twice (morning and a retry later the same day): the 12h guard in
+// runBlogAutomation makes the retry a no-op when the morning run succeeded, and
+// a self-healing re-run when it failed.
 export async function GET(req: NextRequest) {
   if (!ensureCronAuth(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
@@ -24,6 +27,16 @@ export async function GET(req: NextRequest) {
 
   try {
     const result = await runBlogAutomation()
+    // One structured line per run, including skips, so "did it run?" is
+    // answerable from the logs.
+    console.log(
+      JSON.stringify({
+        event: "blog_cron",
+        status: result.status,
+        ...(result.status === "skipped" && { reason: result.reason, latest: result.publishedAt }),
+        ...(result.status === "published" && { slug: result.slug }),
+      })
+    )
 
     if (result.status === "skipped") {
       return NextResponse.json({
@@ -60,6 +73,7 @@ export async function GET(req: NextRequest) {
     })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Unknown blog automation error."
+    console.error(JSON.stringify({ event: "blog_cron", status: "error", message }))
     await sendOpsAlertEmail(
       "FinBoom blog cron: no post published",
       `The daily blog automation failed and nothing was published.\n\nError:\n${message}`

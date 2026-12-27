@@ -488,7 +488,7 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
           <button
             type="submit"
             disabled={saving || !form.amount || !!error}
-            className="w-full py-3 rounded-xl bg-ink/[0.12] text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
+            className="w-full py-3 rounded-xl bg-ink text-primary-foreground font-medium hover:opacity-90 transition disabled:opacity-50"
           >
             {saving ? <><Loader2 className="w-4 h-4 animate-spin inline mr-2" />Saving...</> : isEditing ? "Update Transaction" : "Add Transaction"}
           </button>

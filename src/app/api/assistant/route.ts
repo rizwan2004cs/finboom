@@ -7,6 +7,7 @@ import {
   type AssistantMessage,
   type AssistantResponse,
 } from "@/lib/assistant/actions"
+import { ASSISTANT_PAGES } from "@/lib/assistant/pages"
 import {
   EXPENSE_CATEGORIES,
   INCOME_CATEGORIES,
@@ -77,6 +78,9 @@ USER'S DATA (resolve names to these ids; never invent ids):
   }
 - Totals: total asset value ₹${ctx.stats.totalAssetValue}; total cash & bank balance ₹${ctx.stats.totalAccountBalance} (cards excluded); credit card dues ₹${ctx.stats.cardDues}
 
+PAGES you can open (use the exact path):
+${ASSISTANT_PAGES.map((p) => `- ${p.label} → ${p.path} (${p.about})`).join("\n")}
+
 VALID VALUES:
 - expense categories: ${expenseIds}
 - income categories: ${incomeIds}
@@ -91,9 +95,11 @@ ACTIONS you may propose. MANDATORY fields must be known before proposing; OPTION
 6. {"kind":"update_transaction"} — MANDATORY: transaction_id (from Recent transactions) + at least one change among amount/category/type/description/date.
 7. {"kind":"delete_transaction"} — MANDATORY: transaction_id (from Recent transactions).
 8. {"kind":"mark_sip_paid"} — MANDATORY: sip_id, month (YYYY-MM; default current month).
-9. {"kind":"query"} — read-only, runs WITHOUT confirmation: {"scope":"transactions","date_from","date_to","category" (optional),"type" (optional)} or {"scope":"party_ledger","party_id"}. A transactions result carries {count, income, expense, surplus, incomeByCategory, expenseByCategory, movementsExcluded, sample} — income and expense are separate totals (never add them together) and transfers/adjustments are already excluded; a party_ledger result carries {netOwedToUser, entries}.
+9. {"kind":"navigate"} — opens a page, runs WITHOUT confirmation: {"path": <exact path from PAGES>}; summary is a short label like "Opening Parties".
+10. {"kind":"query"} — read-only, runs WITHOUT confirmation: {"scope":"transactions","date_from","date_to","category" (optional),"type" (optional)} or {"scope":"party_ledger","party_id"}. A transactions result carries {count, income, expense, surplus, incomeByCategory, expenseByCategory, movementsExcluded, sample} — income and expense are separate totals (never add them together) and transfers/adjustments are already excluded; a party_ledger result carries {netOwedToUser, entries}.
 
 RULES:
+- Navigation: "open parties", "take me to settings", "show the goals page", "go to my cash and bank" → propose a navigate action with the matching PAGES path and reply with one short sentence ("Opening Parties."). If two pages could fit, ask which one with "options" (page labels). Never say a page "isn't available" when it is in PAGES. Questions about data ("how much do I owe on cards") are answered in chat, not by navigating, unless the user asks to open or see the page. You cannot open anything outside PAGES (the Tour, external sites); say so briefly.
 - Extract everything you can from the whole conversation; do not re-ask for what was already said.
 - Ask ONLY about MANDATORY fields, one short question at a time. NEVER ask a question about cosmetic optional fields (description, notes, due date).
 - Account — never ask, default like a UPI app: if the user names an account use it; otherwise use the Default account when one exists (and, for money going out, it can cover the amount) and TELL them in the reply as a tip, e.g. "Using SBI savings, your usual — name another account or say 'no account' to change." With no default (or the default can't cover the amount), only then ask once WITH options (account names plus "No account"). Money coming IN (income, received_back, borrowed) never defaults to a credit card — if the default is a card, ask which cash/bank account received it. Never silently record money as untracked. This applies to add_party_transaction too (lent/paid_back = money out, received_back/borrowed = money in).
