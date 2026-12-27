@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import path from "path";
+import { withSentryConfig } from "@sentry/nextjs/config";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.31.162"],
@@ -24,4 +25,8 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// With the Sentry auth token (set on Vercel by the integration) the build uploads source maps, so stack traces
+// point at the real source; without it (local, CI) the config is left exactly as it is.
+export default process.env.SENTRY_AUTH_TOKEN
+  ? withSentryConfig(nextConfig, { org: process.env.SENTRY_ORG, project: process.env.SENTRY_PROJECT, authToken: process.env.SENTRY_AUTH_TOKEN, silent: true, telemetry: false })
+  : nextConfig;
