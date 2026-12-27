@@ -7,6 +7,7 @@ import { useSidebar } from "@/components/sidebar-context"
 import { useProfile } from "@/hooks/use-profile"
 import { NotificationBell } from "@/components/notification-bell"
 import { SyncButton } from "@/components/offline-indicator"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { useAppUpdate } from "@/components/offline-provider"
 import { Tooltip } from "@/components/tooltip"
 import Link from "next/link"
@@ -96,6 +97,7 @@ export function TopBar() {
           </div>
         )}
 
+        <ThemeToggle />
         <SyncButton onSync={triggerSync} />
         <NotificationBell />
         

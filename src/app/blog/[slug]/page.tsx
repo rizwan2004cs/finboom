@@ -1,6 +1,7 @@
 import { sanityClient, urlFor } from "@/lib/sanity"
 import Image from "next/image"
 import Link from "next/link"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { ArticleToc, ReadingProgress } from "@/components/blog/article-toc"
@@ -124,6 +125,7 @@ export default async function BlogPostPage({
               FinBoom
             </Link>
             <div className="flex items-center gap-2">
+              <ThemeToggle />
               <ShareButton title={post.title} text={post.excerpt} />
               <Link href="/blog" className="text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200">
                 Blog
