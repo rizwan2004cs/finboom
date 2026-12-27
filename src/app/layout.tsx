@@ -150,15 +150,8 @@ export default function RootLayout({
         `}</Script>
         <ClerkProvider>
           {children}
-          {/* Cookieless page views and real-visitor loading times, read in the Vercel
-              dashboard. Their scripts are served only on Vercel, so local and CI
-              servers skip them instead of logging 404s. */}
-          {process.env.VERCEL && (
-            <>
-              <Analytics />
-              <SpeedInsights />
-            </>
-          )}
+          <Analytics />
+          <SpeedInsights />
           <PwaInstallPopup />
         </ClerkProvider>
       </body>
