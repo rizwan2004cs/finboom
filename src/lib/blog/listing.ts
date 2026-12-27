@@ -71,3 +71,21 @@ export function pageWindow(current: number, total: number): Array<number | "…"
   }
   return out
 }
+
+/**
+ * Canonical path for a blog listing view. Older-posts pages and category views are distinct pages
+ * that lead crawlers to older posts, so they canonicalise to themselves. Free-text search results
+ * are not worth indexing and fold into /blog.
+ */
+export function blogListingCanonical(params: { category?: string; q?: string; page?: string }): {
+  path: string
+  noindex: boolean
+} {
+  if (params.q?.trim()) return { path: "/blog", noindex: true }
+  const page = parsePage(params.page)
+  const qs = new URLSearchParams()
+  if (params.category) qs.set("category", params.category)
+  if (page > 1) qs.set("page", String(page))
+  const query = qs.toString()
+  return { path: query ? `/blog?${query}` : "/blog", noindex: false }
+}

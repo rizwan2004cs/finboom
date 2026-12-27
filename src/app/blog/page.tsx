@@ -11,17 +11,25 @@ import {
   PostCard,
 } from "@/components/blog/post-cards"
 import { BlogPagination } from "@/components/blog/pagination"
-import { filterPosts, paginate, parsePage } from "@/lib/blog/listing"
+import { blogListingCanonical, filterPosts, paginate, parsePage } from "@/lib/blog/listing"
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Financial tips, market updates, and product news from FinBoom.",
-  alternates: {
-    canonical: "/blog",
-    types: {
-      "application/rss+xml": "/feed.xml",
+export async function generateMetadata({
+  searchParams,
+}: {
+  searchParams: Promise<{ category?: string; q?: string; page?: string }>
+}): Promise<Metadata> {
+  const { path, noindex } = blogListingCanonical(await searchParams)
+  return {
+    title: "Blog",
+    description: "Financial tips, market updates, and product news from FinBoom.",
+    alternates: {
+      canonical: path,
+      types: {
+        "application/rss+xml": "/feed.xml",
+      },
     },
-  },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
+  }
 }
 
 export const revalidate = 60
