@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
+import { createFailureBreaker } from "@/lib/assistant/breaker"
 import { useUser } from "@/hooks/use-auth"
 import { useProfile } from "@/hooks/use-profile"
 import { fetchTable, insertRow, updateRow, deleteRow, getAll } from "@/lib/offline"
@@ -131,6 +132,7 @@ export function AssistantChat() {
   const { activeProfile } = useProfile()
   const queryClient = useQueryClient()
   const router = useRouter()
+  const breakerRef = useRef(createFailureBreaker())
 
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([])
@@ -1021,7 +1023,9 @@ export function AssistantChat() {
     if (!pending || busy) return
     setBusy(true)
     try {
+      const kind = pending.kind
       const { receipt, undo } = await execute(pending)
+      breakerRef.current.recordSuccess(kind)
       setPending(null)
       setMessages((prev) => [
         ...prev,
@@ -1031,13 +1035,17 @@ export function AssistantChat() {
     } catch (err) {
       // The action failed (e.g. overdraft guard) — retrying the same one
       // would fail identically, so drop the Confirm card with the message.
+      const tripped = breakerRef.current.recordFailure(pending.kind)
       setPending(null)
+      const reason = err instanceof Error ? err.message : "unknown error"
       setMessages((prev) => [
         ...prev,
         {
           id: crypto.randomUUID(),
           role: "assistant",
-          content: `Couldn't do that: ${err instanceof Error ? err.message : "unknown error"}`,
+          content: tripped
+            ? `Couldn't do that: ${reason}. This has failed three times in a row, so I'll stop retrying. Please check the details or do it from the page directly.`
+            : `Couldn't do that: ${reason}`,
         },
       ])
     } finally {
