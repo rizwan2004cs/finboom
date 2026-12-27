@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
+import { useRouter } from "next/navigation"
 import { useUser } from "@/hooks/use-auth"
 import { useProfile } from "@/hooks/use-profile"
 import { fetchTable, insertRow, updateRow, deleteRow, getAll } from "@/lib/offline"
@@ -129,6 +130,7 @@ export function AssistantChat() {
   const { user } = useUser()
   const { activeProfile } = useProfile()
   const queryClient = useQueryClient()
+  const router = useRouter()
 
   const [open, setOpen] = useState(false)
   const [messages, setMessages] = useState<ChatMessage[]>([])
@@ -630,6 +632,12 @@ export function AssistantChat() {
     // Closes the hands-free loop: a follow-up like "from Cash or Bank?" is
     // read aloud so it can be answered by voice without looking at the screen.
     if (speakRepliesRef.current) speak(data.reply)
+    // Navigation needs no confirmation card: it moves the view, never data.
+    // The panel lives in the dashboard layout, so the chat stays open.
+    if (data.action?.kind === "navigate") {
+      router.push(data.action.path)
+      return
+    }
     if (data.action && data.action.kind !== "query") setPending(data.action)
   }
 
@@ -971,9 +979,10 @@ export function AssistantChat() {
       }
     }
 
-    if (action.kind === "query") {
-      // Read-only queries are auto-run in send(), never confirmed/executed here.
-      throw new Error("Queries don't need confirmation.")
+    if (action.kind === "query" || action.kind === "navigate") {
+      // Read-only queries and navigation run straight from converse(), never
+      // through a confirmation card.
+      throw new Error("This doesn't need confirmation.")
     }
 
     // set_budget: update the month's row when it exists, else insert.
