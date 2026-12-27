@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js"
 import webpush from "web-push"
 import { sanityClient } from "@/lib/sanity"
+import { pingIndexNow } from "@/lib/indexnow"
 import { generateBlogFromTopic, generateTopicFallbacks } from "@/lib/blog/ai-generation"
 import { markdownToPortableText, slugify } from "@/lib/blog/markdown-to-portable-text"
 import { isTooSimilar, normalizeTopic } from "@/lib/blog/topic-utils"
@@ -357,6 +358,7 @@ export async function runBlogAutomation({ force = false }: { force?: boolean } =
 
   await publishToSanity(post)
   await saveUsedImages(generated.usedImages ?? [], slug)
+  await pingIndexNow([`/blog/${slug}`, "/blog", "/sitemap.xml"])
   if (selectedTopic.queueId) {
     await markQueueTopicPosted({
       id: selectedTopic.queueId,
