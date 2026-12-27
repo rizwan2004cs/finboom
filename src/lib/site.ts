@@ -12,3 +12,14 @@ export function absoluteUrl(path = ""): string {
   if (!path) return SITE_URL
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`
 }
+
+// The person behind FinBoom. Credited in the footer and structured data, and
+// linked to the portfolio so search engines and AI answers connect the two.
+export const CREATOR = {
+  name: "Mohammad Rizwan",
+  url: "https://mohammad-rizwan.tech",
+  sameAs: [
+    "https://github.com/rizwan2004cs",
+    "https://www.linkedin.com/in/rizwan2004cs",
+  ],
+} as const
