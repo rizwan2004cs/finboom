@@ -212,6 +212,11 @@ export default function Home() {
           <span className="text-[14px] font-medium text-ink">FinBoom</span>
           <div className="text-center sm:text-right text-[12px] text-ink-64 space-y-1">
             <p>© {new Date().getFullYear()} FinBoom. Free forever. Made in India.</p>
+            <p className="space-x-3">
+              <Link href="/privacy" className="hover:text-ink hover:underline underline-offset-4">Privacy</Link>
+              <Link href="/terms" className="hover:text-ink hover:underline underline-offset-4">Terms</Link>
+              <Link href="/changelog" className="hover:text-ink hover:underline underline-offset-4">What&apos;s new</Link>
+            </p>
             <CreatorCredit />
           </div>
         </div>
