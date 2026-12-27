@@ -17,7 +17,7 @@ export function absoluteUrl(path = ""): string {
 // linked to the portfolio so search engines and AI answers connect the two.
 export const CREATOR = {
   name: "Mohammad Rizwan",
-  url: "https://mohammad-rizwan.tech",
+  url: "https://mohammad-rizwan.com",
   sameAs: [
     "https://github.com/rizwan2004cs",
     "https://www.linkedin.com/in/rizwan2004cs",
