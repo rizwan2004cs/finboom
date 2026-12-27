@@ -10,6 +10,7 @@ import { CustomSelect } from "@/components/custom-select"
 import { useAppDialog } from "@/components/app-dialog"
 import { useCurrency } from "@/hooks/use-currency"
 import { useThemePreference } from "@/hooks/use-theme-preference"
+import { CreatorCredit } from "@/components/creator-credit"
 
 type EmailChannelKey = "reminders" | "weekly_summary" | "blog"
 type EmailPrefsState = Record<EmailChannelKey, boolean>
@@ -369,6 +370,8 @@ export default function SettingsPage() {
         <LogOut className="w-4 h-4" />
         Sign Out
       </button>
+
+      <CreatorCredit className="text-center text-xs text-ink-44" />
 
       {/* Danger Zone */}
       <div className="liquid-glass rounded-2xl p-5">

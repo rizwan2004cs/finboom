@@ -13,11 +13,14 @@ export const metadata: Metadata = {
   },
 }
 
+import { CREATOR, SITE_URL } from "@/lib/site";
+import { CreatorCredit } from "@/components/creator-credit";
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: "FinBoom",
-  url: "https://finboom-cyan.vercel.app",
+  url: SITE_URL,
   description:
     "Free net worth tracker for Indian investors. Track stocks, mutual funds, real estate, gold, PPF, NPS, crypto and 22+ asset classes.",
   applicationCategory: "FinanceApplication",
@@ -29,9 +32,10 @@ const jsonLd = {
   },
   aggregateRating: undefined,
   creator: {
-    "@type": "Organization",
-    name: "FinBoom",
-    url: "https://finboom-cyan.vercel.app",
+    "@type": "Person",
+    name: CREATOR.name,
+    url: CREATOR.url,
+    sameAs: CREATOR.sameAs,
   },
 };
 
@@ -206,9 +210,10 @@ export default function Home() {
       <footer className="bg-surface-sunken border-t border-black/[0.04] dark:border-white/[0.06] py-6">
         <div className="max-w-[980px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
           <span className="text-[14px] font-medium text-ink">FinBoom</span>
-          <p className="text-[12px] text-ink-64">
-            © 2025 FinBoom. Free forever. Made in India.
-          </p>
+          <div className="text-center sm:text-right text-[12px] text-ink-64 space-y-1">
+            <p>© {new Date().getFullYear()} FinBoom. Free forever. Made in India.</p>
+            <CreatorCredit />
+          </div>
         </div>
       </footer>
     </div>

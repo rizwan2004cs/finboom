@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { PwaInstallPopup } from "@/components/pwa-install-popup";
 import { SITE_URL } from "@/lib/site";
@@ -148,6 +150,15 @@ export default function RootLayout({
         `}</Script>
         <ClerkProvider>
           {children}
+          {/* Cookieless page views and real-visitor loading times, read in the Vercel
+              dashboard. Their scripts are served only on Vercel, so local and CI
+              servers skip them instead of logging 404s. */}
+          {process.env.VERCEL && (
+            <>
+              <Analytics />
+              <SpeedInsights />
+            </>
+          )}
           <PwaInstallPopup />
         </ClerkProvider>
       </body>

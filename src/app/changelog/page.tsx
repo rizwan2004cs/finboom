@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { Metadata } from "next"
+import { CreatorCredit } from "@/components/creator-credit"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { CHANGELOG, groupByDate, type ChangelogKind } from "@/lib/changelog"
 
@@ -66,6 +67,7 @@ export default function ChangelogPage() {
             </section>
           ))}
         </div>
+        <CreatorCredit className="mt-10 text-sm text-ink-64" />
       </main>
     </div>
   )
