@@ -7,6 +7,7 @@ import {
   PostCard,
 } from "@/components/blog/post-cards"
 import Link from "next/link"
+import { auth, clerkClient } from "@clerk/nextjs/server"
 import { BlogPagination } from "@/components/blog/pagination"
 import { filterPosts, paginate, parsePage } from "@/lib/blog/listing"
 
@@ -36,10 +37,30 @@ export default async function DashboardBlogPage({
   const paged = paginate(gridPosts, parsePage(pageParam))
   const showFeatured = featuredPost && paged.page === 1
 
+  let isAdmin = false
+  const { userId } = await auth()
+  if (userId) {
+    try {
+      const client = await clerkClient()
+      const role = ((await client.users.getUser(userId)).publicMetadata as { role?: string })?.role
+      isAdmin = role === "admin" || role === "editor"
+    } catch {
+      // not an editor
+    }
+  }
+
   return (
     <div className="space-y-4">
-      <div>
+      <div className="flex items-center justify-between gap-3">
         <h1 className="text-xl font-bold text-ink">Blog</h1>
+        {isAdmin && (
+          <Link
+            href="/blog/automation"
+            className="inline-flex min-h-11 items-center rounded-lg border border-ink-12 px-3 text-sm font-medium text-ink hover:bg-ink-06"
+          >
+            Blog automation
+          </Link>
+        )}
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

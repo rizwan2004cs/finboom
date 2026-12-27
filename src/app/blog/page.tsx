@@ -92,6 +92,9 @@ export default async function BlogPage({
               <Link href="/tools" className="hidden sm:block text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-ink-06 active:scale-95 transition duration-200">
                 Calculators
               </Link>
+              <Link href="/changelog" className="hidden sm:block text-[15px] text-ink-64 hover:text-ink transition-colors">
+                What&apos;s new
+              </Link>
               <Link href="/dashboard" className="text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-ink-06 active:scale-95 transition duration-200 whitespace-nowrap">
                 Dashboard
               </Link>

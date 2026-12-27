@@ -5,6 +5,7 @@ import { getBlogAutomationStatus } from "@/lib/blog/automation-status"
 import { listPendingQueueTopics } from "@/lib/blog/topic-queue"
 import { hoursSince, isPostingStale } from "@/lib/blog/health"
 import { TriggerButton } from "./trigger-button"
+import { TrendingIdeas } from "./trending-ideas"
 import { AddTopicForm, SkipTopicButton } from "./queue-actions"
 
 export const revalidate = 0
@@ -111,6 +112,15 @@ export default async function BlogAutomationPage() {
             post (scheduled or manual).
           </p>
           <AddTopicForm />
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
+          <h2 className="text-lg font-semibold text-ink">Trending Ideas</h2>
+          <p className="mt-1 mb-4 text-sm text-ink-64">
+            This month&apos;s seasonal angles plus what people are searching for in India. Queue
+            any idea and it jumps ahead for the next post.
+          </p>
+          <TrendingIdeas />
         </section>
 
         {upcomingTopics.length > 1 && (
