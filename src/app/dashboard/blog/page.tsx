@@ -6,6 +6,8 @@ import {
   FeaturedPostCard,
   PostCard,
 } from "@/components/blog/post-cards"
+import { BlogPagination } from "@/components/blog/pagination"
+import { filterPosts, paginate, parsePage } from "@/lib/blog/listing"
 
 // In-app blog listing: the same posts and cards as the public /blog page,
 // rendered inside the dashboard shell so reading the blog doesn't feel like
@@ -17,28 +19,21 @@ export const revalidate = 60
 export default async function DashboardBlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; q?: string }>
+  searchParams: Promise<{ category?: string; q?: string; page?: string }>
 }) {
   const posts = await getListedPosts()
-  const { category: activeCategory, q } = await searchParams
+  const { category: activeCategory, q, page: pageParam } = await searchParams
   const query = q?.trim().toLowerCase() ?? ""
 
   const categories = [...new Set(posts.map((p) => p.category).filter(Boolean))] as string[]
 
-  const categoryPosts = activeCategory
-    ? posts.filter((p) => p.category === activeCategory)
-    : posts
-  const filteredPosts = query
-    ? categoryPosts.filter(
-        (p) =>
-          p.title.toLowerCase().includes(query) ||
-          (p.excerpt ?? "").toLowerCase().includes(query)
-      )
-    : categoryPosts
+  const filteredPosts = filterPosts(posts, { category: activeCategory, q })
 
-  const featuredPost =
-    !activeCategory && !query && filteredPosts.length > 0 ? filteredPosts[0] : null
+  const unfiltered = !activeCategory && !query
+  const featuredPost = unfiltered && filteredPosts.length > 0 ? filteredPosts[0] : null
   const gridPosts = featuredPost ? filteredPosts.slice(1) : filteredPosts
+  const paged = paginate(gridPosts, parsePage(pageParam))
+  const showFeatured = featuredPost && paged.page === 1
 
   return (
     <div className="space-y-4">
@@ -67,12 +62,17 @@ export default async function DashboardBlogPage({
         </p>
       ) : (
         <>
-          {featuredPost && <FeaturedPostCard post={featuredPost} hrefBase="/dashboard/blog" />}
+          {showFeatured && <FeaturedPostCard post={featuredPost} hrefBase="/dashboard/blog" />}
           <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {gridPosts.map((post) => (
+            {paged.items.map((post) => (
               <PostCard key={post._id} post={post} hrefBase="/dashboard/blog" />
             ))}
           </div>
+          <BlogPagination
+            paged={paged}
+            basePath="/dashboard/blog"
+            params={{ category: activeCategory, q: q?.trim() || undefined }}
+          />
         </>
       )}
     </div>

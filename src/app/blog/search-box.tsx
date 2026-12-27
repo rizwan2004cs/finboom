@@ -23,6 +23,7 @@ export function BlogSearchBox({
     } else {
       params.delete("q")
     }
+    params.delete("page")
     const qs = params.toString()
     router.replace(qs ? `${basePath}?${qs}` : basePath, { scroll: false })
   }

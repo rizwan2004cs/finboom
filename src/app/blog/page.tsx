@@ -1,5 +1,6 @@
 import { auth, clerkClient } from "@clerk/nextjs/server"
 import Link from "next/link"
+import { ThemeToggle } from "@/components/theme-toggle"
 import type { Metadata } from "next"
 import { BlogCategoryFilter } from "./category-filter"
 import { BlogSearchBox } from "./search-box"
@@ -9,6 +10,8 @@ import {
   FeaturedPostCard,
   PostCard,
 } from "@/components/blog/post-cards"
+import { BlogPagination } from "@/components/blog/pagination"
+import { filterPosts, paginate, parsePage } from "@/lib/blog/listing"
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -26,31 +29,23 @@ export const revalidate = 60
 export default async function BlogPage({
   searchParams,
 }: {
-  searchParams: Promise<{ category?: string; q?: string }>
+  searchParams: Promise<{ category?: string; q?: string; page?: string }>
 }) {
   const posts = await getListedPosts()
-  const { category: activeCategory, q } = await searchParams
+  const { category: activeCategory, q, page: pageParam } = await searchParams
   const query = q?.trim().toLowerCase() ?? ""
 
   // Get unique categories from posts
   const categories = [...new Set(posts.map((p) => p.category).filter(Boolean))] as string[]
 
-  // Filter posts by category, then by search query
-  const categoryPosts = activeCategory
-    ? posts.filter((p) => p.category === activeCategory)
-    : posts
-  const filteredPosts = query
-    ? categoryPosts.filter(
-        (p) =>
-          p.title.toLowerCase().includes(query) ||
-          (p.excerpt ?? "").toLowerCase().includes(query)
-      )
-    : categoryPosts
+  const filteredPosts = filterPosts(posts, { category: activeCategory, q })
 
-  // Feature the newest post with a large card on the unfiltered view.
-  const featuredPost =
-    !activeCategory && !query && filteredPosts.length > 0 ? filteredPosts[0] : null
+  // Feature the newest post with a large card on the unfiltered first page.
+  const unfiltered = !activeCategory && !query
+  const featuredPost = unfiltered && filteredPosts.length > 0 ? filteredPosts[0] : null
   const gridPosts = featuredPost ? filteredPosts.slice(1) : filteredPosts
+  const paged = paginate(gridPosts, parsePage(pageParam))
+  const showFeatured = featuredPost && paged.page === 1
 
   let isAdmin = false
   const { userId } = await auth()
@@ -80,6 +75,7 @@ export default async function BlogPage({
               </Link>
             </div>
             <div className="flex items-center gap-2 sm:gap-4">
+              <ThemeToggle />
               {isAdmin && (
                 <>
                   <Link
@@ -146,13 +142,18 @@ export default async function BlogPage({
           </div>
         ) : (
           <>
-            {featuredPost && <FeaturedPostCard post={featuredPost} />}
+            {showFeatured && <FeaturedPostCard post={featuredPost} />}
 
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {gridPosts.map((post) => (
+              {paged.items.map((post) => (
                 <PostCard key={post._id} post={post} />
               ))}
             </div>
+            <BlogPagination
+              paged={paged}
+              basePath="/blog"
+              params={{ category: activeCategory, q: q?.trim() || undefined }}
+            />
           </>
         )}
       </main>
