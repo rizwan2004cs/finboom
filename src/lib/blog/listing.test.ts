@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { filterPosts, paginate, pageWindow, parsePage } from "./listing"
+import { blogListingCanonical, filterPosts, paginate, pageWindow, parsePage } from "./listing"
 
 const post = (n: number, extra: Partial<{ category: string; title: string; excerpt: string }> = {}) => ({
   _id: `p${n}`,
@@ -80,5 +80,22 @@ describe("pageWindow", () => {
 
   it("does not ellipsize a single hidden page", () => {
     expect(pageWindow(4, 7)).toEqual([1, 2, 3, 4, 5, 6, 7])
+  })
+})
+
+describe("blogListingCanonical", () => {
+  it("keeps the first page at /blog", () => {
+    expect(blogListingCanonical({})).toEqual({ path: "/blog", noindex: false })
+    expect(blogListingCanonical({ page: "1" })).toEqual({ path: "/blog", noindex: false })
+  })
+  it("gives older-posts pages their own canonical so crawlers reach older posts", () => {
+    expect(blogListingCanonical({ page: "2" }).path).toBe("/blog?page=2")
+    expect(blogListingCanonical({ page: "junk" }).path).toBe("/blog")
+  })
+  it("canonicalises category views to themselves", () => {
+    expect(blogListingCanonical({ category: "investing", page: "3" }).path).toBe("/blog?category=investing&page=3")
+  })
+  it("folds search results into /blog and keeps them out of the index", () => {
+    expect(blogListingCanonical({ q: "sip", page: "2" })).toEqual({ path: "/blog", noindex: true })
   })
 })
