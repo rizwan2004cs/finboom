@@ -1,6 +1,6 @@
-import { Button, Section, Text } from "@react-email/components"
+import { Button, Link, Section, Text } from "@react-email/components"
 import { EmailLayout } from "./components/email-layout"
-import { absoluteUrl, brand, getEmailTheme } from "./theme"
+import { absoluteUrl, brand, button, notificationLabel, row, text } from "./theme"
 
 export interface DigestItem {
   type: string
@@ -16,70 +16,39 @@ interface NotificationDigestEmailProps {
   unsubscribeUrl?: string
 }
 
-// Most urgent first — drives the shell accent rail colour.
-const PRIORITY = [
-  "overdue_payment",
-  "due_approaching",
-  "budget_exceeded",
-  "sip_reminder",
-  "goal_milestone",
-  "large_transaction",
-]
-
-function topType(items: DigestItem[]): string {
-  for (const t of PRIORITY) {
-    if (items.some((i) => i.type === t)) return t
-  }
-  return items[0]?.type ?? "default"
-}
-
-/**
- * One branded email summarising a user's new reminders. Each item is a card
- * themed by its own message type, so a SIP reminder and an overdue payment are
- * visually distinct inside the shared FinBoom shell.
- */
+/** One email listing a user's new reminders as ruled rows, each linking to its page. */
 export function NotificationDigestEmail({ firstName, items, unsubscribeUrl }: NotificationDigestEmailProps) {
-  const shellTheme = getEmailTheme(topType(items))
   const count = items.length
-  const preview =
-    count === 1 ? items[0].title : `${count} updates from FinBoom that need your attention`
+  const summary = count === 1 ? "1 reminder" : `${count} reminders`
 
   return (
-    <EmailLayout theme={shellTheme} preview={preview} badgeLabel={count > 1 ? "Your reminders" : undefined} unsubscribeUrl={unsubscribeUrl}>
-      <Text style={heading} className="fb-ink">
-        {firstName ? `Hi ${firstName},` : "Hi there,"}
-      </Text>
-      <Text style={subheading} className="fb-sub">
-        {count === 1
-          ? "Here’s an update that needs your attention:"
-          : `You have ${count} updates that need your attention:`}
+    <EmailLayout
+      preview={items.map((i) => i.title).join(", ")}
+      reason="You get this email when a payment, SIP, budget or goal needs a look."
+      unsubscribeUrl={unsubscribeUrl}
+    >
+      <Text style={{ ...text.title, marginBottom: 24 }} className="fb-ink">
+        {firstName ? `${firstName}, you have ${summary}` : `You have ${summary}`}
       </Text>
 
       {items.map((item, idx) => {
-        const t = getEmailTheme(item.type)
+        const { label, alert } = notificationLabel(item.type)
         return (
-          <Section
-            key={`${item.type}-${idx}`}
-            // A thick coloured side-tab is a recognisable AI-UI tell. The type
-            // is already carried by the badge below, so the card just needs a
-            // hairline like every other surface in the system.
-            style={{ ...itemCard, border: "1px solid rgba(30,42,54,0.12)" }}
-            className="fb-item"
-          >
-            <span style={{ ...itemBadge, backgroundColor: t.soft, color: t.accent }}>
-              {t.emoji} {t.label}
-            </span>
-            <Text style={itemTitle} className="fb-ink">{item.title}</Text>
-            <Text style={itemBody} className="fb-sub">{item.body}</Text>
+          <Section key={`${item.type}-${idx}`} style={row} className="fb-rule">
+            <Text style={{ ...text.label, ...(alert ? { color: brand.loss } : null) }} className={alert ? "fb-loss" : "fb-muted"}>
+              {label}
+            </Text>
+            <Text style={{ ...text.rowTitle, marginTop: 6 }}>
+              <Link href={absoluteUrl(item.url)} style={{ color: brand.ink, textDecoration: "none" }} className="fb-ink">
+                {item.title}
+              </Link>
+            </Text>
+            <Text style={text.rowBody} className="fb-sub">{item.body}</Text>
           </Section>
         )
       })}
 
-      <Section style={{ marginTop: 26 }}>
-        <Button href={absoluteUrl("/dashboard")} style={{ ...cta, backgroundColor: shellTheme.accent }}>
-          Open FinBoom →
-        </Button>
-      </Section>
+      <Button href={absoluteUrl("/dashboard")} style={{ ...button, marginTop: 12 }} className="fb-button">Open FinBoom</Button>
     </EmailLayout>
   )
 }
@@ -105,61 +74,9 @@ NotificationDigestEmail.PreviewProps = {
     },
     {
       type: "goal_milestone",
-      title: "Emergency fund — 75% there",
-      body: "₹3.0L of your ₹4.0L goal. Almost there!",
+      title: "Emergency fund: 75% there",
+      body: "₹3.0L of your ₹4.0L goal.",
       url: "/dashboard",
     },
   ],
 } satisfies NotificationDigestEmailProps
-
-const heading: React.CSSProperties = {
-  fontSize: 20,
-  fontWeight: 700,
-  color: brand.ink,
-  margin: "18px 0 2px",
-  letterSpacing: "-0.02em",
-}
-const subheading: React.CSSProperties = {
-  fontSize: 14,
-  lineHeight: "21px",
-  color: brand.subtext,
-  margin: "0 0 18px",
-}
-const itemCard: React.CSSProperties = {
-  backgroundColor: "#ffffff",
-  border: "1px solid rgba(20, 22, 34, 0.08)",
-  borderRadius: 14,
-  padding: "15px 17px",
-  marginBottom: 12,
-  boxShadow: "0 1px 2px rgba(15, 18, 30, 0.04)",
-}
-const itemBadge: React.CSSProperties = {
-  display: "inline-block",
-  padding: "3px 10px",
-  borderRadius: 999,
-  fontSize: 11,
-  fontWeight: 600,
-}
-const itemTitle: React.CSSProperties = {
-  fontSize: 15.5,
-  fontWeight: 600,
-  color: brand.ink,
-  margin: "10px 0 3px",
-  letterSpacing: "-0.01em",
-}
-const itemBody: React.CSSProperties = {
-  fontSize: 14,
-  lineHeight: "20px",
-  color: brand.subtext,
-  margin: 0,
-}
-const cta: React.CSSProperties = {
-  display: "inline-block",
-  color: "#ffffff",
-  fontSize: 14.5,
-  fontWeight: 600,
-  padding: "13px 30px",
-  borderRadius: 12,
-  textDecoration: "none",
-  letterSpacing: "0.01em",
-}

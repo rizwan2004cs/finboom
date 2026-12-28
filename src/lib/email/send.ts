@@ -20,16 +20,11 @@ import nodemailer, { type Transporter } from "nodemailer"
 import { render } from "@react-email/render"
 import { clerkClient } from "@clerk/nextjs/server"
 import { APP_NAME, unsubscribeUrl } from "@/emails/theme"
-import { LOGO_PNG_BASE64 } from "@/emails/logo-data"
 import { NotificationDigestEmail, type DigestItem } from "@/emails/notification-digest"
 import { BlogPostEmail } from "@/emails/blog-post"
 import { WeeklyReportEmail, type WeeklyReportData } from "@/emails/weekly-report"
 import { WelcomeEmail } from "@/emails/welcome"
 import { getOrCreateEmailPrefsMap, type EmailChannel } from "@/lib/email/preferences"
-
-// The app icon, embedded inline so the header logo renders in every client.
-const LOGO_CID = "finboom-logo"
-const LOGO_FILENAME = "finboom-logo.png"
 
 // How many emails to send at once. Keeps us well under Gmail's per-connection
 // limits while still finishing a broadcast quickly.
@@ -118,9 +113,6 @@ async function deliverRawEmail(
         html,
         text,
         headers,
-        attachments: [
-          { filename: LOGO_FILENAME, content: LOGO_PNG_BASE64, encoding: "base64", cid: LOGO_CID },
-        ],
       })
       return { sent: true }
     } catch (err) {
@@ -138,9 +130,6 @@ async function deliverRawEmail(
         html,
         text,
         headers,
-        attachments: [
-          { filename: LOGO_FILENAME, content: Buffer.from(LOGO_PNG_BASE64, "base64"), contentId: LOGO_CID },
-        ],
       })
       if (error) return { sent: false, error: error.message }
       return { sent: true }
@@ -327,5 +316,5 @@ export async function sendBlogPostEmailToUsers(
 /** Send the one-off welcome email (transactional — not preference-gated). */
 export async function sendWelcomeEmail(to: string, firstName: string | null): Promise<SendResult> {
   if (!emailEnabled()) return { sent: false, error: "No email transport configured" }
-  return sendBrandedEmail(to, `Welcome to ${APP_NAME} 🎉`, WelcomeEmail({ firstName }))
+  return sendBrandedEmail(to, `Welcome to ${APP_NAME}`, WelcomeEmail({ firstName }))
 }

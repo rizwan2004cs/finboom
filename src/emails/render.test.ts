@@ -49,4 +49,18 @@ describe("email templates render to HTML", () => {
     expect(html).toContain("Welcome")
     expect(html).toContain("Set up your dashboard")
   })
+
+  it("keeps to DESIGN.md: no emoji, em dashes, shadows or attached logo", async () => {
+    const all = await Promise.all(
+      [
+        NotificationDigestEmail({ ...NotificationDigestEmail.PreviewProps }),
+        BlogPostEmail({ ...BlogPostEmail.PreviewProps }),
+        WeeklyReportEmail({ ...WeeklyReportEmail.PreviewProps }),
+        WelcomeEmail({ ...WelcomeEmail.PreviewProps }),
+      ].map((e) => render(e)),
+    )
+    for (const html of all) {
+      expect(html).not.toMatch(/\p{Extended_Pictographic}|—|box-shadow|cid:/u)
+    }
+  })
 })
