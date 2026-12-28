@@ -1,6 +1,6 @@
 import { Button, Section, Text } from "@react-email/components"
 import { EmailLayout } from "./components/email-layout"
-import { absoluteUrl, brand, getEmailTheme } from "./theme"
+import { absoluteUrl, brand, button, row, text } from "./theme"
 
 export interface NetWorthChange {
   direction: "up" | "down" | "flat"
@@ -10,7 +10,7 @@ export interface NetWorthChange {
 
 export interface WeeklyReportData {
   firstName?: string | null
-  /** Drives the headline copy + theme ("week" → weekly, "month" → monthly). */
+  /** Drives the headline copy ("week" → weekly, "month" → monthly). */
   period: "week" | "month"
   netWorthLabel: string
   assetsLabel: string
@@ -24,15 +24,36 @@ export interface WeeklyReportData {
   unsubscribeUrl?: string
 }
 
-const CHANGE_COLORS = {
-  up: { bg: "#e7f9ec", fg: "#1a8a38", arrow: "↑" },
-  down: { bg: "#ffece9", fg: "#d70015", arrow: "↓" },
-  flat: { bg: "#f0f0f3", fg: "#6e6e73", arrow: "→" },
+// Gain and loss always carry an arrow too, never colour alone.
+const CHANGE = {
+  up: { color: brand.gain, arrow: "↑", hook: "fb-gain" },
+  down: { color: brand.loss, arrow: "↓", hook: "fb-loss" },
+  flat: { color: brand.sub, arrow: "→", hook: "fb-sub" },
 } as const
+
+/** Label on the left, figure on the right, hairline above: a ledger line. */
+function Ledger({ rows }: { rows: { label: string; value: string }[] }) {
+  return (
+    <table cellPadding={0} cellSpacing={0} role="presentation" style={{ width: "100%", borderCollapse: "collapse" }}>
+      <tbody>
+        {rows.map((r, idx) => (
+          <tr key={idx}>
+            <td style={{ ...row, padding: "10px 12px 10px 0" }} className="fb-rule">
+              <Text style={{ ...text.rowBody, margin: 0 }} className="fb-sub">{r.label}</Text>
+            </td>
+            <td style={{ ...row, padding: "10px 0", textAlign: "right", whiteSpace: "nowrap" }} className="fb-rule">
+              <Text style={text.figure} className="fb-ink">{r.value}</Text>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
 
 /**
  * Periodic net-worth report. The same template powers the weekly digest and the
- * monthly report — only the `period` (copy + accent) differs.
+ * monthly report; only the `period` copy differs.
  */
 export function WeeklyReportEmail({
   firstName,
@@ -45,102 +66,47 @@ export function WeeklyReportEmail({
   profiles,
   unsubscribeUrl,
 }: WeeklyReportData) {
-  const theme = getEmailTheme(period === "month" ? "monthly_report" : "weekly_report")
-  const periodWord = period === "month" ? "month" : "week"
-  const c = change ? CHANGE_COLORS[change.direction] : null
+  const c = change ? CHANGE[change.direction] : null
   const multiProfile = !!profiles && profiles.length > 1
 
   return (
     <EmailLayout
-      theme={theme}
-      preview={`Your net worth is ${netWorthLabel}`}
+      preview={change ? `${change.amountLabel} (${change.pctLabel}) this ${period}` : `Your net worth is ${netWorthLabel}`}
+      reason={`You get this net worth summary every ${period}.`}
       unsubscribeUrl={unsubscribeUrl}
     >
-      <Text style={heading} className="fb-ink">{firstName ? `Hi ${firstName},` : "Hi there,"}</Text>
-      <Text style={subheading} className="fb-sub">
-        Here’s your {periodWord}ly net-worth summary.
+      <Text style={text.rowBody} className="fb-sub">
+        {firstName ? `${firstName}, your ` : "Your "}net worth this {period}
+        {multiProfile ? `, across ${profiles.length} profiles` : ""}
       </Text>
-
-      <Section style={{ ...heroCard, borderTop: `3px solid ${theme.accent}` }} className="fb-item">
-        <Text style={heroLabel} className="fb-muted">
-          {multiProfile ? `Total net worth · across ${profiles.length} profiles` : "Total net worth"}
+      <Text style={hero} className="fb-ink">{netWorthLabel}</Text>
+      {c && change ? (
+        <Text style={{ ...text.figure, color: c.color }} className={c.hook}>
+          {c.arrow} {change.amountLabel} ({change.pctLabel})
         </Text>
-        <Text style={heroValue} className="fb-ink">{netWorthLabel}</Text>
-        {c && change ? (
-          <span style={{ ...changePill, backgroundColor: c.bg, color: c.fg }}>
-            {c.arrow} {change.amountLabel} ({change.pctLabel}) this {periodWord}
-          </span>
-        ) : (
-          <span style={{ ...changePill, backgroundColor: CHANGE_COLORS.flat.bg, color: CHANGE_COLORS.flat.fg }}>
-            Your first snapshot — we’ll track changes from here.
-          </span>
-        )}
+      ) : (
+        <Text style={text.rowBody} className="fb-sub">This is your first summary. The next one will show what changed.</Text>
+      )}
+
+      <Section style={{ marginTop: 28 }}>
+        <Ledger rows={[{ label: "Assets", value: assetsLabel }, { label: "Liabilities", value: liabilitiesLabel }]} />
       </Section>
 
-      <table cellPadding={0} cellSpacing={0} role="presentation" style={{ width: "100%", marginTop: 14 }}>
-        <tbody>
-          <tr>
-            <td style={{ width: "50%", paddingRight: 6 }}>
-              <Section style={splitCard} className="fb-item">
-                <Text style={splitLabel} className="fb-muted">Assets</Text>
-                <Text style={splitValueUp} className="fb-ink">{assetsLabel}</Text>
-              </Section>
-            </td>
-            <td style={{ width: "50%", paddingLeft: 6 }}>
-              <Section style={splitCard} className="fb-item">
-                <Text style={splitLabel} className="fb-muted">Liabilities</Text>
-                <Text style={splitValueDown} className="fb-ink">{liabilitiesLabel}</Text>
-              </Section>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
       {multiProfile ? (
-        <Section style={{ marginTop: 18 }}>
-          <Text style={breakdownTitle} className="fb-ink">By profile</Text>
-          {profiles.map((p, idx) => (
-            <table key={idx} cellPadding={0} cellSpacing={0} role="presentation" style={{ width: "100%" }}>
-              <tbody>
-                <tr>
-                  <td style={{ padding: "6px 0" }}>
-                    <Text style={moverLabel} className="fb-sub">{p.name}</Text>
-                  </td>
-                  <td style={{ padding: "6px 0", textAlign: "right" }}>
-                    <Text style={moverValue} className="fb-ink">{p.netWorthLabel}</Text>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          ))}
+        <Section style={{ marginTop: 28 }}>
+          <Text style={heading} className="fb-ink">By profile</Text>
+          <Ledger rows={profiles.map((p) => ({ label: p.name, value: p.netWorthLabel }))} />
         </Section>
       ) : null}
 
       {topMovers && topMovers.length > 0 ? (
-        <Section style={{ marginTop: 18 }}>
-          <Text style={breakdownTitle} className="fb-ink">Top holdings</Text>
-          {topMovers.map((m, idx) => (
-            <table key={idx} cellPadding={0} cellSpacing={0} role="presentation" style={{ width: "100%" }}>
-              <tbody>
-                <tr>
-                  <td style={{ padding: "6px 0" }}>
-                    <Text style={moverLabel} className="fb-sub">{m.label}</Text>
-                  </td>
-                  <td style={{ padding: "6px 0", textAlign: "right" }}>
-                    <Text style={moverValue} className="fb-ink">{m.valueLabel}</Text>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          ))}
+        <Section style={{ marginTop: 28 }}>
+          <Text style={heading} className="fb-ink">Top holdings</Text>
+          <Ledger rows={topMovers.map((m) => ({ label: m.label, value: m.valueLabel }))} />
         </Section>
       ) : null}
 
-      <Section style={{ marginTop: 26 }}>
-        <Button href={absoluteUrl("/dashboard")} style={{ ...cta, backgroundColor: theme.accent }}>
-          View full breakdown →
-        </Button>
-      </Section>
+      <Button href={absoluteUrl("/dashboard")} style={button} className="fb-button">See the full breakdown</Button>
     </EmailLayout>
   )
 }
@@ -167,81 +133,5 @@ WeeklyReportEmail.PreviewProps = {
   unsubscribeUrl: "https://finboom-cyan.vercel.app/dashboard/settings",
 } satisfies WeeklyReportData
 
-const heading: React.CSSProperties = {
-  fontSize: 20,
-  fontWeight: 700,
-  color: brand.ink,
-  margin: "18px 0 2px",
-  letterSpacing: "-0.02em",
-}
-const subheading: React.CSSProperties = {
-  fontSize: 14,
-  lineHeight: "21px",
-  color: brand.subtext,
-  margin: "0 0 18px",
-}
-const heroCard: React.CSSProperties = {
-  backgroundColor: "#ffffff",
-  border: "1px solid rgba(20, 22, 34, 0.08)",
-  borderRadius: 16,
-  padding: "20px 22px",
-  textAlign: "center",
-  boxShadow: "0 1px 2px rgba(15, 18, 30, 0.04)",
-}
-const heroLabel: React.CSSProperties = {
-  fontSize: 12.5,
-  fontWeight: 600,
-  textTransform: "uppercase",
-  letterSpacing: "0.04em",
-  color: brand.muted,
-  margin: 0,
-}
-const heroValue: React.CSSProperties = {
-  fontSize: 34,
-  fontWeight: 800,
-  color: brand.ink,
-  letterSpacing: "-0.03em",
-  margin: "6px 0 12px",
-}
-const changePill: React.CSSProperties = {
-  display: "inline-block",
-  padding: "6px 14px",
-  borderRadius: 999,
-  fontSize: 13,
-  fontWeight: 600,
-}
-const splitCard: React.CSSProperties = {
-  backgroundColor: "#ffffff",
-  border: "1px solid rgba(20, 22, 34, 0.08)",
-  borderRadius: 14,
-  padding: "14px 16px",
-}
-const splitLabel: React.CSSProperties = {
-  fontSize: 12,
-  fontWeight: 600,
-  textTransform: "uppercase",
-  letterSpacing: "0.03em",
-  color: brand.muted,
-  margin: 0,
-}
-const splitValueUp: React.CSSProperties = { fontSize: 18, fontWeight: 700, color: brand.ink, margin: "6px 0 0", letterSpacing: "-0.02em" }
-const splitValueDown: React.CSSProperties = { fontSize: 18, fontWeight: 700, color: brand.ink, margin: "6px 0 0", letterSpacing: "-0.02em" }
-const breakdownTitle: React.CSSProperties = {
-  fontSize: 14,
-  fontWeight: 700,
-  color: brand.ink,
-  margin: "0 0 4px",
-  letterSpacing: "-0.01em",
-}
-const moverLabel: React.CSSProperties = { fontSize: 14, color: brand.subtext, margin: 0 }
-const moverValue: React.CSSProperties = { fontSize: 14, fontWeight: 600, color: brand.ink, margin: 0 }
-const cta: React.CSSProperties = {
-  display: "inline-block",
-  color: "#ffffff",
-  fontSize: 14.5,
-  fontWeight: 600,
-  padding: "13px 30px",
-  borderRadius: 12,
-  textDecoration: "none",
-  letterSpacing: "0.01em",
-}
+const hero: React.CSSProperties = { ...text.figure, fontSize: 36, fontWeight: 600, lineHeight: "44px", letterSpacing: "-0.03em", margin: "4px 0 6px" }
+const heading: React.CSSProperties = { ...text.rowTitle, marginBottom: 8 }
