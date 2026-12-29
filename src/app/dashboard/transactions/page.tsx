@@ -301,12 +301,14 @@ function TransactionsPage() {
       </div>
 
       {/* Filters */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      {/* Phone: month + account share the first row, the type switch spans the second. From sm up it
+          is one row. (It used to be a single scrolling row that clipped both ends on a phone.) */}
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
         <input
           type="month"
           value={monthFilter}
           onChange={(e) => setMonthFilter(e.target.value)}
-          className="px-3 py-2 rounded-xl bg-surface-sunken text-sm text-ink border-0 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
+          className="min-h-11 w-full min-w-0 px-3 py-2 rounded-xl bg-surface-sunken text-sm text-ink border-0 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 sm:w-auto"
         />
         {accounts.length > 0 && (
           <CustomSelect
@@ -317,16 +319,16 @@ function TransactionsPage() {
               ...accounts.map(a => ({ value: a.id, label: a.name })),
               { value: "none", label: "No account" },
             ]}
-            className="min-w-[150px]"
+            className="min-w-0 sm:min-w-[150px]"
             searchable
           />
         )}
-        <div className="flex bg-surface-sunken rounded-xl p-0.5">
+        <div className="col-span-2 flex bg-surface-sunken rounded-xl p-0.5 sm:col-span-1">
           {(["all", "income", "expense"] as const).map(type => (
             <button
               key={type}
               onClick={() => setTypeFilter(type)}
-              className={`px-3 py-2 rounded-lg text-xs font-medium transition ${
+              className={`min-h-10 flex-1 px-3 py-2 rounded-lg text-xs font-medium transition sm:flex-none ${
                 typeFilter === type
                   ? "bg-surface text-ink shadow-sm"
                   : "text-ink-44"
