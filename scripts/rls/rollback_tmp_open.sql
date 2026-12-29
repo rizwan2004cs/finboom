@@ -1,0 +1,16 @@
+begin;
+create policy tmp_open on public.profiles for all using (true) with check (true);
+create policy tmp_open on public.assets for all using (true) with check (true);
+create policy tmp_open on public.liabilities for all using (true) with check (true);
+create policy tmp_open on public.transactions for all using (true) with check (true);
+create policy tmp_open on public.goals for all using (true) with check (true);
+create policy tmp_open on public.snapshots for all using (true) with check (true);
+create policy tmp_open on public.parties for all using (true) with check (true);
+create policy tmp_open on public.party_transactions for all using (true) with check (true);
+create policy tmp_open on public.notifications for all using (true) with check (true);
+create policy tmp_open on public.push_subscriptions for all using (true) with check (true);
+create policy tmp_open on public.health_checks for all using (true) with check (true);
+create policy tmp_open on public.sips for all using (true) with check (true);
+create policy tmp_open on public.budgets for all using (true) with check (true);
+create policy tmp_open on public.shared_access for all using (true) with check (true);
+commit;
