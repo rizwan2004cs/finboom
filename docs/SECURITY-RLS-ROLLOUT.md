@@ -89,3 +89,22 @@ curl 'https://<project-ref>.supabase.co/rest/v1/assets?select=*' \
 Once verified in production, the `NEXT_PUBLIC_SUPABASE_CLERK_AUTH` flag can be
 removed and token-sending made unconditional in
 `src/utils/supabase/{client,server}.ts`.
+
+
+## Status and lessons (30 Dec 2026)
+
+- Steps 1-3 are done: Clerk production (`clerk.finboom.mohammad-rizwan.com`) is a Supabase Third-Party Auth
+  provider, the server key is set, the code is deployed. The ~15 core tables were still open (`using (true)`).
+- **A leftover open policy defeats everything.** Permissive policies combine with OR. `sips` had both
+  `sips_owner_all` and an open "Users can manage their own sips", so it stayed readable by anyone.
+  `supabase/migrations/20261230000000_lock_down_rls.sql` therefore drops *every* policy on each owned table
+  before creating the single owner policy.
+- **Why the lockdown is staged.** If the signed-in app ever sends no token, two things happen:
+  a full sync replaces the local cache with the (empty) server answer, and queued offline writes that the
+  server rejects are discarded after `MAX_REPLAY_ATTEMPTS`. So: confirm `NEXT_PUBLIC_SUPABASE_CLERK_AUTH=true`,
+  lock one low-traffic table first (`scripts/rls/lock_stage_a_budgets.sql`), confirm a real sign-in still loads it,
+  then lock the rest (`lock_stage_b_rest.sql`). Undo: `scripts/rls/rollback_tmp_open.sql`.
+- Rehearse on a throwaway Postgres with `bash scripts/rls/rehearse.sh` (needs Docker). It simulates users A and B,
+  a stranger, the anon key and the service key.
+- The mobile app must be built with `EXPO_PUBLIC_SUPABASE_CLERK_AUTH=true` after the lockdown; an app that
+  only sends the anon key will see no data.
