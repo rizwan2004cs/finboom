@@ -8,7 +8,7 @@ import { useOfflineQuery } from "@/hooks/use-offline-query"
 import { useDeleteMutation } from "@/hooks/use-offline-mutation"
 import { deleteRow } from "@/lib/offline"
 import { useQueryClient } from "@tanstack/react-query"
-import { Plus, Search, Trash2, Edit2, Upload } from "lucide-react"
+import { Plus, Search, Trash2, Edit2, Upload, ArrowDown, ArrowUp } from "lucide-react"
 import type { Asset } from "@/lib/types"
 import { ASSET_CLASSES } from "@/lib/constants"
 import { CategoryIcon } from "@/components/category-icon"
@@ -18,6 +18,8 @@ import { ImportModal } from "@/components/modals/import-modal"
 import { CustomSelect } from "@/components/custom-select"
 import { PortfolioAnalytics } from "@/components/portfolio-analytics"
 import { useCurrency } from "@/hooks/use-currency"
+import { countByClass, matchesClasses, toggleClass } from "@/lib/finance/asset-filter"
+import { ASSET_SORT_OPTIONS, defaultSortDir, sortAssets, type AssetSortKey, type SortDir } from "@/lib/finance/sort-assets"
 
 export default function AssetsPageWrapper() {
   return (
@@ -36,8 +38,11 @@ function AssetsPage() {
   const [showImportModal, setShowImportModal] = useState(false)
   const [editAsset, setEditAsset] = useState<Asset | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
-  const [filterClass, setFilterClass] = useState<string>("all")
+  // Selected asset classes; empty means all of them.
+  const [filterClasses, setFilterClasses] = useState<string[]>([])
   const [clearing, setClearing] = useState(false)
+  const [sortKey, setSortKey] = useState<AssetSortKey>("value")
+  const [sortDir, setSortDir] = useState<SortDir>("desc")
 
   const pf = activeProfile ? [{ column: "profile_id", op: "eq" as const, value: activeProfile.id }] : undefined
   const { data: assets = [], isLoading: loading } = useOfflineQuery<Asset>(
@@ -64,11 +69,15 @@ function AssetsPage() {
     })
   }
 
+  // Bulk delete is offered only with exactly one class selected, so one tap can never wipe several.
+  const singleClass = filterClasses.length === 1 ? filterClasses[0] : null
+
   async function clearCategory() {
-    const cls = ASSET_CLASSES.find(c => c.id === filterClass)
-    const categoryAssets = assets.filter(a => a.asset_class === filterClass)
+    if (!singleClass) return
+    const cls = ASSET_CLASSES.find(c => c.id === singleClass)
+    const categoryAssets = assets.filter(a => a.asset_class === singleClass)
     if (!categoryAssets.length) return
-    await showConfirm(`Delete all ${categoryAssets.length} assets in "${cls?.label || filterClass}"? This cannot be undone.`, {
+    await showConfirm(`Delete all ${categoryAssets.length} assets in "${cls?.label || singleClass}"? This cannot be undone.`, {
       destructive: true,
       onConfirm: async () => {
         for (const asset of categoryAssets) {
@@ -79,11 +88,22 @@ function AssetsPage() {
     })
   }
 
-  const filtered = assets.filter(a => {
-    const matchesSearch = a.name.toLowerCase().includes(searchQuery.toLowerCase())
-    const matchesClass = filterClass === "all" || a.asset_class === filterClass
-    return matchesSearch && matchesClass
-  })
+  const filtered = sortAssets(
+    assets.filter(a => {
+      const matchesSearch = a.name.toLowerCase().includes(searchQuery.toLowerCase())
+      const matchesClass = matchesClasses(filterClasses, a.asset_class)
+      return matchesSearch && matchesClass
+    }),
+    sortKey,
+    sortDir,
+  )
+
+  const classCounts = countByClass(assets)
+  // Only the classes you actually hold, in the app's usual order, plus any unknown class from old data.
+  const heldClasses = [
+    ...ASSET_CLASSES.filter(c => classCounts[c.id]),
+    ...Object.keys(classCounts).filter(id => !ASSET_CLASSES.some(c => c.id === id)).map(id => ({ id, label: id })),
+  ]
 
   const totalValue = filtered.reduce((sum, a) => sum + Number(a.current_value), 0)
   const totalInvested = filtered.reduce((sum, a) => sum + Number(a.invested_value), 0)
@@ -172,23 +192,66 @@ function AssetsPage() {
             className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-surface-sunken dark:bg-white/10 border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/20"
           />
         </div>
-        <CustomSelect
-          value={filterClass}
-          onChange={(val) => setFilterClass(val)}
-          options={[{ value: "all", label: "All Classes" }, ...ASSET_CLASSES.map(cls => ({ value: cls.id, label: cls.label }))]}
-          className="w-40"
-        />
-        {filterClass !== "all" && (
+      </div>
+
+      {/* Class filter: toggle any combination of the classes you hold. "All" clears the selection. */}
+      <div
+        role="group"
+        aria-label="Asset classes"
+        className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+      >
+        {[
+          { id: "__all", label: "All", count: assets.length, active: filterClasses.length === 0, onClick: () => setFilterClasses([]) },
+          ...heldClasses.map(c => ({
+            id: c.id, label: c.label, count: classCounts[c.id], active: filterClasses.includes(c.id),
+            onClick: () => setFilterClasses(prev => toggleClass(prev, c.id)),
+          })),
+        ].map(chip => (
           <button
+            key={chip.id}
+            type="button"
+            onClick={chip.onClick}
+            aria-pressed={chip.active}
+            className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-sm font-medium transition ${
+              chip.active ? "bg-ink text-surface" : "bg-surface-sunken text-ink-64 hover:text-ink"
+            }`}
+          >
+            {chip.label}
+            <span className={`text-xs ${chip.active ? "opacity-70" : "text-ink-44"}`}>{chip.count}</span>
+          </button>
+        ))}
+        {singleClass && (
+          <button
+            type="button"
             onClick={clearCategory}
             disabled={clearing}
-            className="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-loss-wash text-loss text-sm font-medium hover:bg-loss-wash dark:hover:bg-loss/20 transition disabled:opacity-50"
-            title={`Delete all ${ASSET_CLASSES.find(c => c.id === filterClass)?.label} assets`}
+            className="ml-auto flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-loss-wash px-3.5 text-sm font-medium text-loss transition hover:bg-loss-wash disabled:opacity-50 dark:hover:bg-loss/20"
+            title={`Delete all ${ASSET_CLASSES.find(c => c.id === singleClass)?.label} assets`}
           >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">{clearing ? "Clearing..." : "Clear All"}</span>
+            <Trash2 className="h-3.5 w-3.5" />
+            <span>{clearing ? "Clearing..." : "Clear all"}</span>
           </button>
         )}
+      </div>
+
+      {/* Sort: its own row so it never squeezes the search box on a phone */}
+      <div className="flex items-center gap-2">
+        <span className="text-xs font-medium text-ink-64 shrink-0">Sort by</span>
+        <CustomSelect
+          value={sortKey}
+          onChange={(val) => { const k = val as AssetSortKey; setSortKey(k); setSortDir(defaultSortDir(k)) }}
+          options={ASSET_SORT_OPTIONS}
+          className="min-w-0 flex-1 sm:w-52 sm:flex-none"
+        />
+        <button
+          type="button"
+          onClick={() => setSortDir(d => (d === "asc" ? "desc" : "asc"))}
+          aria-label={sortDir === "asc" ? "Ascending. Switch to descending" : "Descending. Switch to ascending"}
+          title={sortDir === "asc" ? "Ascending" : "Descending"}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-sunken text-ink transition hover:bg-surface"
+        >
+          {sortDir === "asc" ? <ArrowUp className="h-4 w-4" /> : <ArrowDown className="h-4 w-4" />}
+        </button>
       </div>
 
       {/* Asset List */}
