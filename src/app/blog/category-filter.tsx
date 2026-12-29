@@ -28,14 +28,19 @@ export function BlogCategoryFilter({
   }
 
   const tab = (isActive: boolean) =>
-    `-mb-px inline-flex min-h-11 items-center border-b-2 text-sm font-medium transition-colors duration-200 ${
+    `-mb-px inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border-b-2 text-sm font-medium transition-colors duration-200 ${
       isActive
         ? "border-ink text-ink"
         : "border-transparent text-ink-64 hover:text-ink"
     }`
 
   return (
-    <nav aria-label="Categories" className="flex flex-wrap gap-x-5 border-b border-ink-12">
+    // One swipeable row on a phone (wrapping put the active underline between two rows); it fits
+    // on one line from sm up. The scrollbar is hidden, the row bleeds to the screen edge.
+    <nav
+      aria-label="Categories"
+      className="-mx-6 flex gap-x-5 overflow-x-auto border-b border-ink-12 px-6 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+    >
       <Link href={href()} aria-current={!active ? "page" : undefined} className={tab(!active)}>
         All
       </Link>
