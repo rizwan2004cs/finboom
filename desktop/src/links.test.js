@@ -12,6 +12,7 @@ test("links go where they should", () => {
     "https://clerk.finboom.mohammad-rizwan.com/v1/x": "app",
     "https://finboom.mohammad-rizwan.com.evil.com/": "browser",
     "http://finboom.mohammad-rizwan.com/dashboard": "browser",
+    "https://x.clerk.accounts.dev/v1/client/handshake": "browser",
     "https://mohammad-rizwan.com": "browser",
     "mailto:a@b.c": "browser",
     "file:///etc/passwd": "block",
@@ -20,4 +21,8 @@ test("links go where they should", () => {
     "not a url": "block",
   }
   for (const [url, want] of Object.entries(cases)) assert.equal(classify(url, base), want, url)
+})
+
+test("the development login service opens only in development", () => {
+  assert.equal(classify("https://x.clerk.accounts.dev/v1/client/handshake", "http://localhost:3000"), "app")
 })

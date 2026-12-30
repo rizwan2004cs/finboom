@@ -18,6 +18,7 @@ function classify(target, base) {
   // Google refuses to sign in inside an app window, so any route there becomes the browser sign-in.
   if (url.protocol === "https:" && url.hostname === "accounts.google.com") return "signin"
   if (url.protocol === "https:" && url.hostname.endsWith(`.${home.hostname}`)) return "app" // the login service
+  if (home.hostname === "localhost" && url.hostname.endsWith(".clerk.accounts.dev")) return "app" // the same, in development
   if (["https:", "http:", "mailto:"].includes(url.protocol)) return "browser"
   return "block"
 }
