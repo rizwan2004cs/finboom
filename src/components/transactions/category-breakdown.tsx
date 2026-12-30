@@ -12,6 +12,12 @@ import { CategoryIcon } from "@/components/category-icon"
 
 const COLORS = CHART_SERIES
 
+const tooltipStyle = {
+  contentStyle: { background: "var(--surface)", border: "1px solid var(--ink-12)", borderRadius: 12, fontSize: 12 },
+  itemStyle: { color: "var(--ink)" },
+  labelStyle: { color: "var(--ink)" },
+}
+
 const EXPENSE_LABELS = new Map<string, string>(EXPENSE_CATEGORIES.map((c) => [c.id, c.label]))
 const INCOME_LABELS = new Map<string, string>(INCOME_CATEGORIES.map((c) => [c.id, c.label]))
 const EXPENSE_ICONS = new Map<string, string>(EXPENSE_CATEGORIES.map((c) => [c.id, c.icon]))
@@ -217,7 +223,7 @@ export function TransactionCategoryBreakdown({ transactions, periodLabel }: Prop
                           <Cell key={row.id} fill={COLORS[i % COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip formatter={(v) => formatCurrency(Number(v))} />
+                      <Tooltip {...tooltipStyle} formatter={(v, name) => [formatCurrency(Number(v)), name]} />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
@@ -236,7 +242,7 @@ export function TransactionCategoryBreakdown({ transactions, periodLabel }: Prop
                         axisLine={false}
                         tickLine={false}
                       />
-                      <Tooltip formatter={(v) => formatCurrency(Number(v))} />
+                      <Tooltip {...tooltipStyle} cursor={{ fill: "var(--ink-06)" }} formatter={(v) => [formatCurrency(Number(v)), view === "expense" ? "Spent" : "Earned"]} />
                       <Bar dataKey="value" radius={[0, 4, 4, 0]} maxBarSize={14}>
                         {chartRows.map((row, i) => (
                           <Cell key={row.id} fill={COLORS[i % COLORS.length]} />

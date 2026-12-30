@@ -159,7 +159,7 @@ export function SpendingChart({ transactions, isLoading }: Props) {
                   color: "var(--ink)",
                   boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
                 }}
-                formatter={(value) => [formatCurrency(Number(value)), ""]}
+                formatter={(value, name) => [formatCurrency(Number(value)), name]}
               />
             </PieChart>
           )}
