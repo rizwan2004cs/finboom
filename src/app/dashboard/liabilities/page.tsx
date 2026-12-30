@@ -211,13 +211,13 @@ export default function LiabilitiesPage() {
                     </p>
                   </div>
                   <div className="flex gap-1 ml-2">
-                    <button
+                    <button aria-label="Edit"
                       onClick={() => { setEditLiability(liability); setShowAddModal(true) }}
                       className="p-1.5 rounded-lg hover:bg-surface dark:hover:bg-white/[0.08] transition"
                     >
                       <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
-                    <button
+                    <button aria-label="Delete"
                       onClick={() => deleteLiability(liability.id)}
                       className="p-1.5 rounded-lg hover:bg-surface dark:hover:bg-white/[0.08] transition"
                     >

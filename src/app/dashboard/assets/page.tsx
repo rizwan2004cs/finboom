@@ -143,7 +143,7 @@ function AssetsPage() {
           <p className="text-sm text-ink-64">{assets.length} investments tracked</p>
         </div>
         <div className="flex items-center gap-2">
-          <button
+          <button aria-label="Import"
             onClick={() => setShowImportModal(true)}
             className="p-2.5 rounded-xl bg-surface-sunken text-ink hover:bg-ink-06 transition"
           >
@@ -296,12 +296,14 @@ function AssetsPage() {
                   <div className="flex gap-1 ml-2">
                     <button
                       onClick={() => setEditAsset(asset)}
+                      aria-label={`Edit ${asset.name}`}
                       className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >
                       <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
                     <button
                       onClick={() => deleteAsset(asset.id)}
+                      aria-label={`Delete ${asset.name}`}
                       className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >
                       <Trash2 className="w-3.5 h-3.5 text-ink-44" />

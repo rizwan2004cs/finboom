@@ -67,7 +67,7 @@ export function AddFeatureIdeaModal({ idea, onClose, onSave }: Readonly<Props>) 
 
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
           <h2 className="text-lg font-bold text-ink">{isEditing ? "Edit Idea" : "Add Idea"}</h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition">
+          <button aria-label="Close" onClick={onClose} className="p-2 rounded-full hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition">
             <X className="w-5 h-5 text-ink-44" />
           </button>
         </div>

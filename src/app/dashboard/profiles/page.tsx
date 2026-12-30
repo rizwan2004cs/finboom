@@ -267,7 +267,7 @@ export default function ProfilesPage() {
                     <p className="text-xs text-ink-44 capitalize">{profile.type}{isActive ? " · Active" : ""}</p>
                   </div>
                   {!isActive && (
-                    <button
+                    <button aria-label="Delete"
                       onClick={(e) => { e.stopPropagation(); deleteProfile(profile.id) }}
                       className="p-2 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition"
                     >

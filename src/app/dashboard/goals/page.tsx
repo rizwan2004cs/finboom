@@ -143,13 +143,13 @@ export default function GoalsPage() {
                     </div>
                   </div>
                   <div className="flex gap-1">
-                    <button
+                    <button aria-label="Edit"
                       onClick={() => { setEditGoal(goal); setShowForm(true) }}
                       className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >
                       <Edit2 className="w-3.5 h-3.5 text-ink-44" />
                     </button>
-                    <button
+                    <button aria-label="Delete"
                       onClick={() => deleteGoal(goal.id)}
                       className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >

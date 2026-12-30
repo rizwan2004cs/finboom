@@ -536,7 +536,7 @@ function PartiesPageInner() {
                         }`}>
                           {tx.type === "lent" || tx.type === "paid_back" ? "-" : "+"}₹{Number(tx.amount).toLocaleString("en-IN")}
                         </p>
-                        <button
+                        <button aria-label="Delete"
                           onClick={() => handleDelete(tx.id)}
                           className="p-2 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition flex-shrink-0"
                         >
@@ -582,7 +582,7 @@ function PartiesPageInner() {
                 {/* Party header */}
                 <div className="liquid-glass rounded-2xl p-4">
                   <div className="flex items-center gap-3">
-                    <button
+                    <button aria-label="Back"
                       onClick={() => setSelectedPartyId(null)}
                       className="p-1.5 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition"
                     >
@@ -718,7 +718,7 @@ function PartiesPageInner() {
                         }`}>
                           {tx.type === "lent" || tx.type === "paid_back" ? "-" : "+"}₹{Number(tx.amount).toLocaleString("en-IN")}
                         </p>
-                        <button
+                        <button aria-label="Delete"
                           onClick={() => handleDelete(tx.id)}
                           className="p-2 rounded-lg hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition flex-shrink-0"
                         >

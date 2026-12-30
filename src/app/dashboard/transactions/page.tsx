@@ -422,6 +422,7 @@ function TransactionsPage() {
                           {!movement && !t.transfer_group_id && (
                             <button
                               onClick={() => setEditTransaction(t)}
+                              aria-label="Edit transaction"
                               className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                             >
                               <Edit2 className="w-3.5 h-3.5 text-ink-44" />
@@ -429,6 +430,7 @@ function TransactionsPage() {
                           )}
                           <button
                             onClick={() => deleteTransaction(t)}
+                            aria-label="Delete transaction"
                             className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                           >
                             <Trash2 className="w-3.5 h-3.5 text-ink-44" />
