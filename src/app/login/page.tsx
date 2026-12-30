@@ -3,10 +3,14 @@
 import { SignIn, SignUp, useClerk } from "@clerk/nextjs"
 import { useState } from "react"
 import Link from "next/link"
+import { afterSignIn, isDesktopApp } from "@/lib/desktop/client"
 
 export default function LoginPage() {
   const [mode, setMode] = useState<"signin" | "signup">("signin")
   const { loaded } = useClerk()
+  // Read only once Clerk has loaded, which is always after hydration.
+  const redirectTo = loaded ? afterSignIn(window.location.search) : "/dashboard"
+  const desktop = loaded && isDesktopApp()
 
   const clerkAppearance = {
     elements: {
@@ -67,23 +71,32 @@ export default function LoginPage() {
             </div>
           )}
           {/* Clerk form: rendered once loaded */}
-          {loaded && (mode === "signin" ? (
+          {desktop && (
+            // The desktop app catches this link and opens the browser (see lib/desktop/handoff.ts).
+            <a
+              href="/desktop-auth/start"
+              className="w-full max-w-[360px] py-3 rounded-xl bg-ink text-primary-foreground text-[15px] font-semibold text-center hover:opacity-90 transition"
+            >
+              Sign in with your browser
+            </a>
+          )}
+          {loaded && !desktop && (mode === "signin" ? (
             <SignIn
               routing="hash"
-              forceRedirectUrl="/dashboard"
+              forceRedirectUrl={redirectTo}
               appearance={clerkAppearance}
             />
           ) : (
             <SignUp
               routing="hash"
-              forceRedirectUrl="/dashboard"
+              forceRedirectUrl={redirectTo}
               appearance={clerkAppearance}
             />
           ))}
         </div>
 
         {/* Toggle sign in / sign up: always visible */}
-        <p className="text-[13px] text-ink-44 text-center mt-6">
+        <p className={`text-[13px] text-ink-44 text-center mt-6 ${desktop ? "hidden" : ""}`}>
           {mode === "signin" ? "Don\u2019t have an account?" : "Already have an account?"}{" "}
           <button
             onClick={() => setMode(mode === "signin" ? "signup" : "signin")}

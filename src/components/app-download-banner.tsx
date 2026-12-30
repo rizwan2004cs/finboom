@@ -1,5 +1,5 @@
 import { Download, Fingerprint, MessageCircle, Smartphone, Wifi } from "lucide-react"
-import { APP_DOWNLOAD_URL, APP_REPO } from "@/lib/site"
+import { APP_DOWNLOAD_URL, APP_REPO, DESKTOP_DOWNLOADS, DESKTOP_RELEASE_URL } from "@/lib/site"
 
 const POINTS = [
   { icon: Wifi, title: "Works offline", desc: "Add and check entries without internet. It syncs when you're back." },
@@ -44,6 +44,29 @@ export function AppDownloadBanner() {
             Release notes
           </a>
         </p>
+
+        <div className="mt-12 border-t border-primary-foreground/15 max-w-[760px] mx-auto">
+          <h3 className="mt-10 text-[21px] font-semibold text-primary-foreground mb-2">And on your computer.</h3>
+          <p className="text-[14px] text-primary-foreground/70 mb-6">FinBoom in its own window, with the same account.</p>
+          <ul className="flex flex-wrap justify-center gap-3">
+            {DESKTOP_DOWNLOADS.map((d) => (
+              <li key={d.label}>
+                <a
+                  href={d.url}
+                  className="inline-block px-5 py-2.5 rounded-full border border-primary-foreground/25 text-[14px] font-medium text-primary-foreground hover:bg-primary-foreground/10 transition"
+                >
+                  {d.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-[13px] text-primary-foreground/70">
+            Your computer will warn you the first time you open it.{" "}
+            <a href={DESKTOP_RELEASE_URL} className="underline underline-offset-4 hover:text-primary-foreground">
+              What to press
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   )

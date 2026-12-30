@@ -1,0 +1,88 @@
+name: Desktop app
+
+# Builds the Windows, macOS and Linux apps, starts each one on its own system, and on a
+# `desktop-v*` tag publishes them as a GitHub release.
+on:
+  push:
+    tags: ["desktop-v*"]
+  pull_request:
+    paths: ["desktop/**", ".github/workflows/desktop.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-latest, app: 'dist/win-unpacked/FinBoom.exe' }
+          - { name: macOS, os: macos-latest, app: 'dist/mac-arm64/FinBoom.app/Contents/MacOS/FinBoom' }
+          - { name: Linux, os: ubuntu-latest, app: 'dist/linux-unpacked/finboom-desktop' }
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Start the built app
+        run: |
+          mkdir -p smoke
+          export SMOKE_DIR="$PWD/smoke"
+          if [ "$RUNNER_OS" = Linux ]; then
+            # The runner has no display and restricts the sandbox helper of an app that isn't installed.
+            xvfb-run -a "${{ matrix.app }}" --no-sandbox --smoke-test | tee smoke/log.txt
+          else
+            "${{ matrix.app }}" --smoke-test | tee smoke/log.txt
+          fi
+          test -s smoke/finboom-smoke.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ matrix.name }}
+          path: desktop/smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers-${{ matrix.name }}
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.dmg
+            desktop/dist/*.AppImage
+            desktop/dist/*.deb
+          if-no-files-found: error
+
+  release:
+    name: Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/desktop-v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installers-*
+          path: files
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd files && sha256sum FinBoom* > SHA256SUMS.txt)
+          gh release create "$GITHUB_REF_NAME" files/* --title "FinBoom ${GITHUB_REF_NAME#desktop-v} for Windows, Mac and Linux" --notes-file desktop/RELEASE_NOTES.md

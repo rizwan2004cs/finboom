@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>FinBoom</title>
+<style>
+  body { font: 15px system-ui, sans-serif; margin: 0; height: 100vh; display: grid; place-items: center; text-align: center; color: #1f2a37; background: #fbfcfd }
+  h1 { font-size: 20px; margin: 0 0 8px } p { margin: 0 0 20px; opacity: .75 }
+  a { display: inline-block; padding: 10px 20px; border-radius: 8px; background: #1f2a37; color: #fff; font-weight: 600; text-decoration: none }
+  @media (prefers-color-scheme: dark) { body { color: #e8edf2; background: #0c0e11 } a { background: #e8edf2; color: #0c0e11 } }
+</style>
+<main>
+  <h1>You're offline</h1>
+  <p>FinBoom couldn't be reached. Check your connection.</p>
+  <a id="retry" href="#">Try again</a>
+</main>
+<script>
+  const to = new URLSearchParams(location.search).get("to")
+  if (/^https?:/.test(to)) document.getElementById("retry").href = to
+  addEventListener("online", () => document.getElementById("retry").click())
+</script>
+</html>
