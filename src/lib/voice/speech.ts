@@ -18,6 +18,7 @@
 // surfaced the moment it arrives: the user sees words appear while speaking
 // and never waits on a blank field.
 
+import { isDesktopApp } from "@/lib/desktop/client"
 import { pickBestAlternative, normalizeTranscript } from "./normalize"
 
 // The API is still vendor-prefixed in Chrome and unimplemented in Firefox.
@@ -50,7 +51,8 @@ interface SpeechResultEventLike {
 }
 
 function getRecognitionCtor(): SpeechRecognitionCtor | null {
-  if (typeof window === "undefined") return null
+  // The desktop app exposes the API, but the speech service behind it only works in real browsers.
+  if (typeof window === "undefined" || isDesktopApp()) return null
   const w = window as unknown as {
     SpeechRecognition?: SpeechRecognitionCtor
     webkitSpeechRecognition?: SpeechRecognitionCtor

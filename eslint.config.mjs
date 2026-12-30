@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The Electron app: plain Node scripts with their own package and tests.
+    "desktop/**",
   ]),
 ]);
 

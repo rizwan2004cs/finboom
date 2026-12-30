@@ -1,0 +1,84 @@
+{
+  "name": "finboom-desktop",
+  "productName": "FinBoom",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FinBoom for Windows, macOS and Linux",
+  "homepage": "https://finboom.mohammad-rizwan.com",
+  "author": {
+    "name": "Syed Mohammad Rizwan",
+    "email": "132284754+rizwan2004cs@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.finboom.desktop",
+    "productName": "FinBoom",
+    "directories": {
+      "output": "dist",
+      "buildResources": "resources"
+    },
+    "files": [
+      "src/**/*",
+      "!src/**/*.test.js"
+    ],
+    "mac": {
+      "category": "public.app-category.finance",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "FinBoom-mac-${arch}.${ext}",
+      "icon": "resources/icon-mac.png"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "FinBoom-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "linux": {
+      "category": "Office",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "FinBoom-linux.${ext}"
+    }
+  }
+}

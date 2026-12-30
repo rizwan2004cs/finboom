@@ -10,7 +10,7 @@ import { CustomSelect } from "@/components/custom-select"
 import { useAppDialog } from "@/components/app-dialog"
 import { useCurrency } from "@/hooks/use-currency"
 import { useThemePreference } from "@/hooks/use-theme-preference"
-import { APP_DOWNLOAD_URL } from "@/lib/site"
+import { APP_DOWNLOAD_URL, DESKTOP_DOWNLOADS } from "@/lib/site"
 import { CreatorCredit } from "@/components/creator-credit"
 
 type EmailChannelKey = "reminders" | "weekly_summary" | "blog"
@@ -339,18 +339,28 @@ export default function SettingsPage() {
         {prefsError && <p className="text-xs text-loss mt-2">{prefsError}</p>}
       </div>
 
-      {/* Android app */}
+      {/* Apps */}
       <div className="liquid-glass rounded-2xl p-5">
         <h3 className="font-semibold text-ink mb-3 flex items-center gap-2">
-          <Smartphone className="w-4 h-4" /> Android app
+          <Smartphone className="w-4 h-4" /> Apps
         </h3>
-        <p className="text-xs text-ink-44 mb-3">Same account and data, and it works offline. About 68 MB.</p>
+        <p className="text-xs text-ink-44 mb-3">Same account and data on every device.</p>
         <a
           href={APP_DOWNLOAD_URL}
           className="block text-center px-4 py-2.5 rounded-xl bg-surface-sunken text-ink text-sm font-medium hover:bg-ink-06 transition"
         >
           Download for Android
         </a>
+        <p className="text-xs text-ink-64 mt-4 mb-2">For your computer</p>
+        <ul className="flex flex-wrap gap-2">
+          {DESKTOP_DOWNLOADS.map((d) => (
+            <li key={d.label}>
+              <a href={d.url} className="inline-block px-3 py-2 rounded-xl bg-surface-sunken text-ink text-[13px] font-medium hover:bg-ink-06 transition">
+                {d.label}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
       {/* Export Data */}
