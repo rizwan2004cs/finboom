@@ -296,7 +296,7 @@ export function MobileBottomNav({ onStartTour }: { onStartTour?: () => void }) {
           </div>
           <div className="flex items-center justify-between px-5 pb-2">
             <span className="text-[15px] font-semibold text-ink">More</span>
-            <button
+            <button aria-label="Close"
               onClick={() => setSheetOpen(false)}
               className="p-1.5 rounded-full bg-ink-06"
             >

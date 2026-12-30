@@ -77,7 +77,7 @@ export function AddAssetModal({ asset, onClose, onSave }: Props) {
           <h2 className="text-lg font-bold text-ink">
             {asset ? "Edit Asset" : "Add Asset"}
           </h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
+          <button aria-label="Close" onClick={onClose} className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
             <X className="w-5 h-5 text-ink-64" />
           </button>
         </div>

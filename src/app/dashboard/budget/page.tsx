@@ -278,13 +278,13 @@ export default function BudgetPage() {
 
       {/* Month Picker */}
       <div className="flex items-center justify-center gap-4">
-        <button onClick={() => navigateMonth(-1)} className="p-2 rounded-xl hover:bg-surface-sunken transition">
+        <button aria-label="Previous month" onClick={() => navigateMonth(-1)} className="p-2 rounded-xl hover:bg-surface-sunken transition">
           <ChevronLeft className="w-5 h-5 text-ink" />
         </button>
         <span className="text-sm font-semibold text-ink min-w-[140px] text-center">
           {monthLabel}
         </span>
-        <button onClick={() => navigateMonth(1)} className="p-2 rounded-xl hover:bg-surface-sunken transition">
+        <button aria-label="Next month" onClick={() => navigateMonth(1)} className="p-2 rounded-xl hover:bg-surface-sunken transition">
           <ChevronRight className="w-5 h-5 text-ink" />
         </button>
       </div>

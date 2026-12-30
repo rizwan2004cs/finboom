@@ -434,7 +434,7 @@ export default function SnapshotsPage() {
                           : formatCurrency(Math.abs(change))}
                       </div>
                     )}
-                    <button
+                    <button aria-label="Delete"
                       onClick={() => deleteSnapshot(snapshot.id)}
                       className="p-1.5 rounded-lg hover:bg-surface-sunken transition"
                     >

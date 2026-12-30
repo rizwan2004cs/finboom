@@ -265,7 +265,7 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
 
         <div className="flex items-center justify-between p-5 border-b border-black/[0.04] dark:border-white/[0.06]">
           <h2 className="text-lg font-bold text-ink">{isEditing ? "Edit Transaction" : "Add Transaction"}</h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition">
+          <button aria-label="Close" onClick={onClose} className="p-2 rounded-full hover:bg-surface-sunken dark:hover:bg-white/[0.08] transition">
             <X className="w-5 h-5 text-ink-44" />
           </button>
         </div>
@@ -398,7 +398,7 @@ export function AddTransactionModal({ transaction, onClose, onSave }: Props) {
                   placeholder="For myself"
                   className="flex-1"
                 />
-                <button
+                <button aria-label="Add"
                   type="button"
                   onClick={() => setShowNewParty(!showNewParty)}
                   className="p-3 rounded-xl bg-surface-sunken dark:bg-white/[0.06] hover:bg-ink-06 dark:hover:bg-white/[0.1] transition"
