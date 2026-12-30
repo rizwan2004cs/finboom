@@ -1091,10 +1091,10 @@ export function AssistantChat() {
           // launcher floats over its Back button and steals the tap.
           data-hide-during-tour=""
           aria-label="Open FinBoom assistant"
-          className="fixed z-50 bottom-24 lg:bottom-6 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-6 flex items-center gap-2.5 pl-4 pr-5 py-3 rounded-full bg-surface border border-ink-12 overlay-panel active:scale-[0.97] transition whitespace-nowrap"
+          className="fixed z-50 bottom-24 right-4 lg:bottom-6 lg:right-6 flex items-center gap-2.5 p-3.5 lg:pl-4 lg:pr-5 lg:py-3 rounded-full bg-surface border border-ink-12 overlay-panel active:scale-[0.97] transition whitespace-nowrap"
         >
           <Sparkles className="w-5 h-5 text-accent" />
-          <span className="text-sm font-medium text-ink">Ask FinBoom…</span>
+          <span className="hidden lg:inline text-sm font-medium text-ink">Ask FinBoom…</span>
         </button>
       )}
 

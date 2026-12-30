@@ -39,9 +39,9 @@ export function TopBar() {
 
   return (
     <header className="sticky top-0 z-40 flex items-center justify-between h-14 px-4 lg:px-8 glass-elevated border-b border-ink-12">
-      <div className="flex items-center gap-2">
-        <div className="lg:hidden">
-          <p className="text-[17px] font-semibold tracking-[-0.3px] text-ink leading-tight">
+      <div className="flex items-center gap-2 min-w-0">
+        <div className="lg:hidden min-w-0">
+          <p className="text-[15px] font-semibold tracking-[-0.3px] text-ink leading-tight truncate">
             {user ? `Hi, ${user.firstName || "there"}` : "FinBoom"}
           </p>
         </div>
@@ -60,7 +60,7 @@ export function TopBar() {
         </Tooltip>
       </div>
       
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-1 sm:gap-2 flex-shrink-0">
         {/* Profile Switcher */}
         {isSignedIn && profiles.length > 1 && activeProfile && (
           <div className="relative" ref={switcherRef}>
@@ -106,10 +106,10 @@ export function TopBar() {
           <div className="relative" ref={profileRef}>
             <button
               onClick={() => setProfileOpen(!profileOpen)}
-              className="rounded-full transition duration-200 hover:ring-2 hover:ring-ink-12"
+              className="flex-shrink-0 rounded-full transition duration-200 hover:ring-2 hover:ring-ink-12"
             >
               {user?.imageUrl ? (
-                <img src={user.imageUrl} alt="" className="w-8 h-8 rounded-full" referrerPolicy="no-referrer" />
+                <img src={user.imageUrl} alt="" className="w-8 h-8 max-w-none rounded-full object-cover" referrerPolicy="no-referrer" />
               ) : (
                 <div className="w-8 h-8 rounded-full bg-ink text-primary-foreground flex items-center justify-center text-sm font-medium">
                   {user?.firstName?.[0] || "?"}
