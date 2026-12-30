@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import { useUser as useClerkUser, useAuth as useClerkAuth } from "@clerk/nextjs"
 
 const CACHED_USER_KEY = "finboom-cached-user"
@@ -68,15 +68,18 @@ export function useUser() {
   const { user, isLoaded, isSignedIn } = useClerkUser()
   const fallbackUser = useCachedFallback(isLoaded)
 
-  const mapped: AuthUser | null = user
-    ? {
-        id: user.id,
-        email: user.primaryEmailAddress?.emailAddress,
-        firstName: user.firstName ?? undefined,
-        fullName: user.fullName ?? undefined,
-        imageUrl: user.imageUrl ?? undefined,
-      }
-    : null
+  // Keep one object per identity. Building a new one each render made every
+  // effect that depends on `user` re-run on every render; the notification bell
+  // turned that into an endless request loop.
+  const id = user?.id
+  const email = user?.primaryEmailAddress?.emailAddress
+  const firstName = user?.firstName ?? undefined
+  const fullName = user?.fullName ?? undefined
+  const imageUrl = user?.imageUrl ?? undefined
+  const mapped = useMemo<AuthUser | null>(
+    () => (id ? { id, email, firstName, fullName, imageUrl } : null),
+    [id, email, firstName, fullName, imageUrl],
+  )
 
   // Cache user to localStorage when online and authenticated, so the PWA
   // can restore the session UI when Clerk is unreachable.

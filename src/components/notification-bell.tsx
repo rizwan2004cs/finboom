@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react"
 import { Bell, Check, Trash2, HandCoins, Target, AlertTriangle, ArrowUpRight, Repeat, Wallet } from "lucide-react"
 import { createClient } from "@/utils/supabase/client"
 import { useUser } from "@/hooks/use-auth"
+import { claimCheck } from "@/lib/notifications/check-throttle"
 import { Tooltip } from "@/components/tooltip"
 import type { AppNotification } from "@/lib/types"
 
@@ -47,7 +48,9 @@ export function NotificationBell() {
     // Poll every 60 seconds
     const interval = setInterval(loadNotifications, 60_000)
     return () => clearInterval(interval)
-  }, [user])
+    // Keyed on the id, not the object: this effect makes a server call.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id])
 
   // Close on click outside
   useEffect(() => {
@@ -75,6 +78,7 @@ export function NotificationBell() {
 
   async function runCheck() {
     if (checkInFlight.current) return checkInFlight.current
+    if (!user || !claimCheck(user.id)) return
     const p = (async () => {
       try {
         await fetch("/api/notifications/check", { method: "POST" })

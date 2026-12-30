@@ -1,4 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
+import { createClient as createTokenClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { auth } from "@clerk/nextjs/server";
 
@@ -19,8 +20,12 @@ async function getClerkToken(): Promise<string | null> {
 }
 
 export const createClient = (cookieStore: Awaited<ReturnType<typeof cookies>>) => {
+  // createServerClient subscribes to supabase.auth, which throws when accessToken
+  // is set. Clerk owns the session here, so no cookie handling is needed.
+  if (useClerkAuth) {
+    return createTokenClient(supabaseUrl!, supabaseKey!, { accessToken: getClerkToken });
+  }
   return createServerClient(supabaseUrl!, supabaseKey!, {
-    ...(useClerkAuth ? { accessToken: getClerkToken } : {}),
     cookies: {
       getAll() {
         return cookieStore.getAll()
