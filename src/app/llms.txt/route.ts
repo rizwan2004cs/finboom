@@ -1,4 +1,4 @@
-import { CREATOR, SITE_NAME, SITE_URL } from "@/lib/site"
+import { APP_DOWNLOAD_URL, CREATOR, SITE_NAME, SITE_URL } from "@/lib/site"
 import { TOOLS } from "@/lib/tools"
 
 // llms.txt: a plain-text map of the site for AI assistants and answer engines
@@ -19,6 +19,7 @@ export function GET() {
     `- [Blog](${SITE_URL}/blog): daily guides on Indian taxes, investing, retirement and personal finance`,
     `- [Free calculators](${SITE_URL}/tools): SIP, tax and other India-specific calculators`,
     `- [What's new](${SITE_URL}/changelog): new features and fixes, newest first`,
+    `- [Android app](${APP_DOWNLOAD_URL}): direct APK download, same account and data as the website`,
     `- [RSS feed](${SITE_URL}/feed.xml)`,
     "",
     "## Calculators",

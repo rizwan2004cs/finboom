@@ -1,12 +1,14 @@
 import { NextResponse } from "next/server"
 import { auth } from "@clerk/nextjs/server"
-import { generateParsedJson } from "@/lib/blog/ai-generation"
+import { fastAttempts, firstGoodJson } from "@/lib/ai/fast-json"
 import {
   validateAction,
   type AssistantContext,
   type AssistantMessage,
   type AssistantResponse,
 } from "@/lib/assistant/actions"
+import { claimsDone } from "@/lib/assistant/claims"
+import { normalizeAction } from "@/lib/assistant/normalize"
 import { ASSISTANT_PAGES } from "@/lib/assistant/pages"
 import {
   EXPENSE_CATEGORIES,
@@ -148,13 +150,16 @@ export async function POST(request: Request) {
   }
 
   try {
-    const parsed = await generateParsedJson<{ reply?: string; action?: unknown; options?: unknown }>(
-      buildPrompt(messages, ctx),
-      { temperature: 0.2, maxOutputTokens: 1024 },
-      (value) => typeof value.reply === "string" && value.reply.trim().length > 0
+    const startedAt = Date.now()
+    const { value: parsed, model } = await firstGoodJson<{ reply?: string; action?: unknown; options?: unknown }>(
+      fastAttempts(buildPrompt(messages, ctx)),
+      (value) => typeof value.reply === "string" && value.reply.trim().length > 0,
+      // An action the app can't run, or "I've recorded it" with no action, would look done and do nothing.
+      (value) => (value.action ? validateAction(normalizeAction(value.action)) !== null : !claimsDone(value.reply ?? ""))
     )
+    console.info(`[assistant] ${model} answered in ${Date.now() - startedAt}ms`)
 
-    const action = parsed.action ? validateAction(parsed.action) : null
+    const action = parsed.action ? validateAction(normalizeAction(parsed.action)) : null
     // Quick-reply chips: short strings only, capped at 8.
     const options = Array.isArray(parsed.options)
       ? parsed.options

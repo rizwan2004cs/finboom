@@ -4,7 +4,7 @@ import {
 } from "lucide-react"
 import Link from "next/link"
 import type { Metadata } from "next"
-import { PwaInstallBanner } from "@/components/pwa-install-banner"
+import { AppDownloadBanner } from "@/components/app-download-banner"
 import { NavAuthButtons, HeroCTA, AuthRedirect } from "@/components/auth-buttons"
 
 export const metadata: Metadata = {
@@ -68,6 +68,7 @@ export default function Home() {
           <span className="text-[22px] font-bold tracking-[-0.5px] text-ink">FinBoom</span>
           <div className="flex items-center gap-3">
             <Link href="/blog" className="text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200">Blog</Link>
+            <a href="#app" className="hidden sm:inline-block text-[15px] font-medium text-ink px-3 py-1.5 rounded-xl hover:bg-black/[0.05] dark:hover:bg-white/[0.08] active:scale-95 transition duration-200">App</a>
             <NavAuthButtons />
           </div>
         </div>
@@ -167,8 +168,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PWA Install */}
-      <PwaInstallBanner />
+      {/* Android app */}
+      <AppDownloadBanner />
 
       {/* Blog */}
       <section className="py-20 bg-surface">
@@ -215,6 +216,7 @@ export default function Home() {
             <p className="space-x-3">
               <Link href="/privacy" className="hover:text-ink hover:underline underline-offset-4">Privacy</Link>
               <Link href="/terms" className="hover:text-ink hover:underline underline-offset-4">Terms</Link>
+              <a href="#app" className="hover:text-ink hover:underline underline-offset-4">Android app</a>
               <Link href="/changelog" className="hover:text-ink hover:underline underline-offset-4">What&apos;s new</Link>
             </p>
             <CreatorCredit />

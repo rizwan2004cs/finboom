@@ -5,6 +5,8 @@ export type ChangelogKind = "new" | "improved" | "fixed"
 export type ChangelogEntry = { date: string; kind: ChangelogKind; text: string }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { date: "2026-12-30", kind: "new", text: "FinBoom for Android: download the app from the home page or Settings." },
+  { date: "2026-12-30", kind: "improved", text: "Ask FinBoom answers much faster, and switches over by itself when one AI service is busy." },
   { date: "2026-12-30", kind: "new", text: "Blog articles have a section marker on the right edge: tap it to jump to any part." },
   { date: "2026-12-27", kind: "new", text: "Ask FinBoom can now open any page: say “open parties” or “take me to goals”." },
   { date: "2026-12-27", kind: "new", text: "Light and dark theme switch in the top bar, on the dashboard and the blog." },

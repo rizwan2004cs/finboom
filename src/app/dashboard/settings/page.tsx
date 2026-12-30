@@ -3,13 +3,14 @@
 import { useEffect, useState } from "react"
 import { useUser, useAuth } from "@/hooks/use-auth"
 import { createClient } from "@/utils/supabase/client"
-import { Settings, Download, Globe, Trash2, LogOut, Moon, Sun, RefreshCw, Lock, Mail } from "lucide-react"
+import { Settings, Download, Globe, Trash2, LogOut, Moon, Sun, RefreshCw, Lock, Mail, Smartphone } from "lucide-react"
 import { PinSetup } from "@/components/pin-lock"
 import { CURRENCIES } from "@/lib/constants"
 import { CustomSelect } from "@/components/custom-select"
 import { useAppDialog } from "@/components/app-dialog"
 import { useCurrency } from "@/hooks/use-currency"
 import { useThemePreference } from "@/hooks/use-theme-preference"
+import { APP_DOWNLOAD_URL } from "@/lib/site"
 import { CreatorCredit } from "@/components/creator-credit"
 
 type EmailChannelKey = "reminders" | "weekly_summary" | "blog"
@@ -336,6 +337,20 @@ export default function SettingsPage() {
           })}
         </div>
         {prefsError && <p className="text-xs text-loss mt-2">{prefsError}</p>}
+      </div>
+
+      {/* Android app */}
+      <div className="liquid-glass rounded-2xl p-5">
+        <h3 className="font-semibold text-ink mb-3 flex items-center gap-2">
+          <Smartphone className="w-4 h-4" /> Android app
+        </h3>
+        <p className="text-xs text-ink-44 mb-3">Same account and data, and it works offline. About 68 MB.</p>
+        <a
+          href={APP_DOWNLOAD_URL}
+          className="block text-center px-4 py-2.5 rounded-xl bg-surface-sunken text-ink text-sm font-medium hover:bg-ink-06 transition"
+        >
+          Download for Android
+        </a>
       </div>
 
       {/* Export Data */}

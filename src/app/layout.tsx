@@ -4,7 +4,7 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ClerkProvider } from "@clerk/nextjs";
-import { PwaInstallPopup } from "@/components/pwa-install-popup";
+import { AppDownloadPopup } from "@/components/app-download-popup";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -159,7 +159,7 @@ export default function RootLayout({
               <SpeedInsights />
             </>
           )}
-          <PwaInstallPopup />
+          <AppDownloadPopup />
         </ClerkProvider>
       </body>
     </html>
