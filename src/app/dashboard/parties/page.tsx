@@ -812,7 +812,7 @@ function PartiesPageInner() {
           preselectedPartyId={settlePartyId || undefined}
           preselectedType={settlePartyId ? settleType : undefined}
           settlesTransactionId={settleTarget?.id}
-          prefillAmount={settleTarget ? String(settleTarget.amount) : undefined}
+          prefillInr={settleTarget?.amount}
           openObligations={openObligations}
         />
       )}

@@ -11,6 +11,7 @@ import { useAppDialog } from "@/components/app-dialog"
 import { useCurrency } from "@/hooks/use-currency"
 import { useThemePreference } from "@/hooks/use-theme-preference"
 import { APP_DOWNLOAD_URL, DESKTOP_DOWNLOADS } from "@/lib/site"
+import { clearAllStores } from "@/lib/offline/db"
 import { CreatorCredit } from "@/components/creator-credit"
 
 type EmailChannelKey = "reminders" | "weekly_summary" | "blog"
@@ -183,16 +184,16 @@ export default function SettingsPage() {
       destructive: true,
       confirmLabel: "Yes, Delete",
       onConfirm: async () => {
-        const supabase = createClient()
-        await Promise.all([
-          supabase.from("assets").delete().eq("user_id", user!.id),
-          supabase.from("liabilities").delete().eq("user_id", user!.id),
-          supabase.from("transactions").delete().eq("user_id", user!.id),
-          supabase.from("goals").delete().eq("user_id", user!.id),
-          supabase.from("snapshots").delete().eq("user_id", user!.id),
-          supabase.from("health_checks").delete().eq("user_id", user!.id),
-          supabase.from("profiles").delete().eq("user_id", user!.id),
-        ])
+        // The server deletes every table and the login itself. Stay signed in if it fails, so the user
+        // knows and can try again.
+        const res = await fetch("/api/account/delete", { method: "POST" }).catch(() => null)
+        if (!res?.ok) {
+          window.dispatchEvent(
+            new CustomEvent("finboom:write-error", { detail: "Couldn't delete everything. Check your connection and try again." }),
+          )
+          return
+        }
+        await clearAllStores().catch(() => {})
         signOut()
       },
     })

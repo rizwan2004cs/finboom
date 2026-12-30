@@ -21,6 +21,7 @@ import { getPreferredAccountId } from "@/lib/accounts/default-account"
 import { PARTY_TRANSACTION_TYPES } from "@/lib/constants"
 import { CustomSelect } from "@/components/custom-select"
 import { useCurrency } from "@/hooks/use-currency"
+import { fieldToInr, inrToField } from "@/lib/finance/money-field"
 
 const typeIcons = {
   lent: ArrowUpRight,
@@ -46,7 +47,8 @@ interface Props {
   // Entry-level Settle: the lent/borrowed entry this repayment settles, so
   // the allocation targets it instead of LIFO across the party's open entries.
   settlesTransactionId?: string
-  prefillAmount?: string
+  /** Amount to settle, in ₹ as stored. */
+  prefillInr?: number
   // The party's still-open entries — offered as an optional "settles which
   // entry?" pick on repayment types.
   openObligations?: OpenObligation[]
@@ -58,10 +60,11 @@ export function AddPartyTransactionModal({
   preselectedPartyId,
   preselectedType,
   settlesTransactionId,
-  prefillAmount,
+  prefillInr,
   openObligations,
 }: Props) {
-  const { symbol } = useCurrency()
+  // Amounts are stored in ₹ but typed and shown in the display currency.
+  const { symbol, currency, convert, toINR, formatCurrency } = useCurrency()
   const { user } = useUser()
   const { activeProfile } = useProfile()
   const { accounts, isFetched: accountsFetched } = useAccounts()
@@ -85,12 +88,14 @@ export function AddPartyTransactionModal({
   const [form, setForm] = useState({
     party_id: preselectedPartyId || "",
     type: initialType as "lent" | "received_back" | "borrowed" | "paid_back",
-    amount: prefillAmount || "",
+    amount: prefillInr ? inrToField(prefillInr, convert) : "",
     date: todayLocalISO(),
     due_date: "",
     notes: "",
     account_id: preferredAccountId(initialType === "lent" || initialType === "paid_back" ? "out" : "in"),
   })
+  // The exact ₹ amount behind an unedited prefill.
+  const [prefilledInr, setPrefilledInr] = useState(prefillInr ?? null)
   // Once the user picks an account explicitly, stop re-deriving the default.
   const [accountPicked, setAccountPicked] = useState(false)
   const [error, setError] = useState("")
@@ -159,7 +164,7 @@ export function AddPartyTransactionModal({
     e.preventDefault()
     if (!user || !form.party_id || !form.amount) return
 
-    const amount = parseFloat(form.amount)
+    const amount = fieldToInr(form.amount, (n) => toINR(n, currency), prefilledInr, convert)
     if (!Number.isFinite(amount) || amount <= 0) {
       setError("Enter an amount greater than 0.")
       return
@@ -503,7 +508,10 @@ export function AddPartyTransactionModal({
                   // Picking an entry prefills its outstanding amount; the user
                   // can still edit it for a partial repayment.
                   const picked = settleCandidates.find(o => o.id === val)
-                  if (picked) setForm(prev => ({ ...prev, amount: String(picked.outstanding) }))
+                  if (picked) {
+                    setPrefilledInr(picked.outstanding)
+                    setForm(prev => ({ ...prev, amount: inrToField(picked.outstanding, convert) }))
+                  }
                 }}
                 options={[
                   { value: "", label: "Automatic (newest first)" },
@@ -513,9 +521,9 @@ export function AddPartyTransactionModal({
                       day: "numeric",
                       month: "short",
                       year: "numeric",
-                    })} · ${symbol}${o.outstanding.toLocaleString("en-IN")}${
+                    })} · ${formatCurrency(o.outstanding)}${
                       o.outstanding !== o.amount
-                        ? ` left of ${symbol}${o.amount.toLocaleString("en-IN")}`
+                        ? ` left of ${formatCurrency(o.amount)}`
                         : ""
                     }`,
                   })),

@@ -3,6 +3,15 @@
 Engineering detail for the team. The short, user-facing version is
 `src/lib/changelog.ts` (shown at `/changelog`). Newest first.
 
+## 2026-12-31 — branch `fix/website-data-safety`
+
+- **Party amounts** (`lib/finance/money-field.ts`): converted display currency -> INR on save; an unedited settle
+  prefill keeps its exact INR value.
+- **Health**: form is keyed by profile, so Save can't update the previous profile's row.
+- **Delete Account** uses `POST /api/account/delete` (all tables + Clerk user) instead of 7 client-side deletes.
+- **SIP undo** (`lib/finance/sip-undo.ts`): DELETE refuses (409) when the linked expense predates the payment,
+  i.e. it was reconciled, not created by Mark paid.
+
 ## 2026-12-27 — branch `feat/blog-theme-assistant-nav`
 
 - **Assistant `navigate` action** (`src/lib/assistant/pages.ts`, `actions.ts`, `api/assistant/route.ts`,
