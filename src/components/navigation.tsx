@@ -16,8 +16,6 @@ import {
   Users,
   Settings,
   CreditCard,
-  PanelLeftClose,
-  PanelLeftOpen,
   HandCoins,
   MoreHorizontal,
   X,
@@ -97,7 +95,7 @@ type NavItem = (typeof navItems)[number]
 
 export function Sidebar({ onStartTour }: { onStartTour?: () => void }) {
   const pathname = usePathname()
-  const { collapsed, toggle } = useSidebar()
+  const { collapsed } = useSidebar()
   const [items, setItems] = useState<NavItem[]>(navItems)
   const [draggingHref, setDraggingHref] = useState<string | null>(null)
   const dragHref = useRef<string | null>(null)
@@ -174,7 +172,7 @@ export function Sidebar({ onStartTour }: { onStartTour?: () => void }) {
       </div>
 
       {/* Nav items */}
-      <nav className={cn("flex-1 py-2 space-y-0.5 overflow-y-auto", collapsed ? "px-2" : "px-3")}>
+      <nav className={cn("flex-1 min-h-0 py-2 space-y-0.5 overflow-y-auto no-scrollbar", collapsed ? "px-2" : "px-3")}>
         {items.map((item) => {
           const isActive = pathname === item.href || 
             (item.href !== "/dashboard" && pathname.startsWith(item.href))
@@ -245,29 +243,6 @@ export function Sidebar({ onStartTour }: { onStartTour?: () => void }) {
           </Tooltip>
         )}
       </nav>
-
-      {/* Collapse toggle */}
-      <div className={cn("py-3 border-t border-white/20", collapsed ? "px-2" : "px-3")}>
-        <Tooltip label={collapsed ? "Expand sidebar" : ""} side="right">
-          <button
-            onClick={toggle}
-            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-            className={cn(
-              "flex items-center gap-3 w-full rounded-xl text-[14px] font-medium text-ink-44 hover:text-ink hover:bg-surface transition duration-200",
-              collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2"
-            )}
-          >
-            {collapsed ? (
-              <PanelLeftOpen className="w-[18px] h-[18px]" strokeWidth={1.5} />
-            ) : (
-              <>
-                <PanelLeftClose className="w-[18px] h-[18px]" strokeWidth={1.5} />
-                <span>Collapse</span>
-              </>
-            )}
-          </button>
-        </Tooltip>
-      </div>
     </aside>
   )
 }
