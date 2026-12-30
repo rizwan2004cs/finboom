@@ -23,3 +23,7 @@ export const CREATOR = {
     "https://www.linkedin.com/in/rizwan2004cs",
   ],
 } as const
+
+/** The Android app. "latest" always serves the newest release's FinBoom.apk, so this never needs editing. */
+export const APP_REPO = "https://github.com/rizwan2004cs/Finboom-Mobile-app"
+export const APP_DOWNLOAD_URL = `${APP_REPO}/releases/latest/download/FinBoom.apk`

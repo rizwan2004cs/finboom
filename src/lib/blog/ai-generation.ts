@@ -253,7 +253,7 @@ function escapeControlCharsInStrings(text: string): string {
   return result
 }
 
-function parseJsonSafely<T>(text: string): T | null {
+export function parseJsonSafely<T>(text: string): T | null {
   const candidates = [text]
   const jsonMatch = text.match(/\{[\s\S]*\}/)
   if (jsonMatch) candidates.push(jsonMatch[0])
@@ -286,8 +286,8 @@ const GEMINI_MODELS = [
 // rate-limited or down. Its API is OpenAI-compatible.
 const GROQ_MODELS = [
   process.env.GROQ_MODEL,
-  "llama-3.3-70b-versatile",
-  "llama-3.1-8b-instant",
+  "openai/gpt-oss-120b",
+  "qwen/qwen3.8-27b",
 ].filter((model): model is string => Boolean(model))
 
 function getGeminiClient(modelName: string) {
@@ -415,10 +415,10 @@ function getGroqProvider(): OpenAICompatibleProvider | null {
     // Groq's free (on_demand) tier caps total request tokens well below
     // model limits - larger max_tokens values are rejected with HTTP 413.
     completionCaps: {
-      "llama-3.3-70b-versatile": 8192,
-      "llama-3.1-8b-instant": 8192,
+      "openai/gpt-oss-120b": 5000,
+      "qwen/qwen3.8-27b": 5000,
     },
-    defaultCap: 8192,
+    defaultCap: 5000,
     tokenParam: "max_tokens",
   }
 }
