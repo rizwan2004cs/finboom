@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { getBlogAutomationStatus } from "@/lib/blog/automation-status"

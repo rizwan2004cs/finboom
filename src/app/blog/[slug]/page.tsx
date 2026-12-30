@@ -1,6 +1,6 @@
 import { sanityClient, urlFor } from "@/lib/sanity"
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"

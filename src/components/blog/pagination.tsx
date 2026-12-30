@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { pageWindow, type Paged } from "@/lib/blog/listing"
 

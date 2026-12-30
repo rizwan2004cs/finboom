@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import type { Metadata } from "next"
 import { TOOLS } from "@/lib/tools"
 import { SITE_NAME, absoluteUrl } from "@/lib/site"

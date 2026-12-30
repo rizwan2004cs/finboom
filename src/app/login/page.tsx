@@ -2,7 +2,7 @@
 
 import { SignIn, SignUp, useClerk } from "@clerk/nextjs"
 import { useState } from "react"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { afterSignIn, isDesktopApp } from "@/lib/desktop/client"
 
 export default function LoginPage() {

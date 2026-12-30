@@ -1,5 +1,5 @@
 import { auth, clerkClient } from "@clerk/nextjs/server"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { ThemeToggle } from "@/components/theme-toggle"
 import type { Metadata } from "next"
 import { BlogCategoryFilter } from "./category-filter"

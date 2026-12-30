@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { TOOLS, TOOL_SLUGS, getTool } from "@/lib/tools"

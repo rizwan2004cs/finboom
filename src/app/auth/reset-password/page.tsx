@@ -3,7 +3,7 @@
 import { useState } from "react"
 import { createClient } from "@/utils/supabase/client"
 import { useRouter } from "next/navigation"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { Eye, EyeOff, Lock } from "lucide-react"
 
 export default function ResetPasswordPage() {

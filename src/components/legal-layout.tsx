@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { CreatorCredit } from "@/components/creator-credit"
 import { ThemeToggle } from "@/components/theme-toggle"
 

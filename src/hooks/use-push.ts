@@ -13,7 +13,7 @@ export function usePushSubscription() {
 
     subscribed.current = true
     subscribeToPush()
-  }, [user])
+  }, [user?.id])
 
   async function subscribeToPush() {
     try {

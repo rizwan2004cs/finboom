@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { sanityClient, urlFor } from "@/lib/sanity"
 import { BLOG_CATEGORY_LABELS } from "@/lib/blog/categories"
 

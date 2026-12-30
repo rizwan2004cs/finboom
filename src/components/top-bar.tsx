@@ -10,7 +10,7 @@ import { SyncButton } from "@/components/offline-indicator"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { useAppUpdate } from "@/components/offline-provider"
 import { Tooltip } from "@/components/tooltip"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 
 export function TopBar() {
   const { collapsed, toggle } = useSidebar()
