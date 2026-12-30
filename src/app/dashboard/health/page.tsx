@@ -17,7 +17,14 @@ import {
 } from "@/lib/finance/wealth-check"
 import { useCurrency } from "@/hooks/use-currency"
 
+// One form per profile. Without the key, switching to a profile that has no record would keep the last
+// profile's values and record id, and Save would overwrite that profile's record.
 export default function HealthPage() {
+  const { activeProfile } = useProfile()
+  return <HealthForm key={activeProfile?.id} />
+}
+
+function HealthForm() {
   const { user } = useUser()
   // Amounts are stored in INR (the app-wide canonical currency) while the
   // inputs are labeled in the display currency — so convert() on the way into

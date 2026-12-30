@@ -5,6 +5,10 @@ export type ChangelogKind = "new" | "improved" | "fixed"
 export type ChangelogEntry = { date: string; kind: ChangelogKind; text: string }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { date: "2026-12-31", kind: "fixed", text: "Party amounts typed in dollars or other currencies now save with the right value." },
+  { date: "2026-12-31", kind: "fixed", text: "The Health page keeps each profile’s details separate when you switch profiles." },
+  { date: "2026-12-31", kind: "fixed", text: "Undoing a paid SIP never deletes an expense you added yourself." },
+  { date: "2026-12-31", kind: "fixed", text: "Delete Account now removes all of your data and your login." },
   { date: "2026-12-30", kind: "new", text: "FinBoom for Windows, Mac and Linux: download it from the home page or Settings." },
   { date: "2026-12-30", kind: "new", text: "FinBoom for Android: download the app from the home page or Settings." },
   { date: "2026-12-30", kind: "improved", text: "Ask FinBoom answers much faster, and switches over by itself when one AI service is busy." },

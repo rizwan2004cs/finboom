@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { auth } from "@clerk/nextjs/server"
 import { createAdminClient } from "@/utils/supabase/admin"
+import { expenseMadeByMarkPaid } from "@/lib/finance/sip-undo"
 import { sipExpenseDescription } from "@/lib/finance/monthly-cashflow"
 
 /** Mark a SIP paid (creates investment expense + sip_payment row) or skipped (sip_payment row only) for a month. */
@@ -194,7 +195,7 @@ export async function GET(request: Request) {
   return NextResponse.json({ payments: data ?? [] })
 }
 
-/** Unmark a SIP payment or skip — removes the linked expense too, if any. */
+/** Unmark a SIP payment or skip — removes the expense too when "Mark paid" created it. */
 export async function DELETE(request: Request) {
   const { userId } = await auth()
   if (!userId) {
@@ -224,6 +225,22 @@ export async function DELETE(request: Request) {
   }
 
   if (payment.transaction_id) {
+    const { data: expense, error: expenseError } = await supabase
+      .from("transactions")
+      .select("created_at")
+      .eq("id", payment.transaction_id)
+      .eq("user_id", userId)
+      .maybeSingle()
+    if (expenseError) {
+      return NextResponse.json({ error: expenseError.message }, { status: 500 })
+    }
+    // Unlinking alone wouldn't undo anything: the matching expense still marks the SIP as done.
+    if (expense && !expenseMadeByMarkPaid(payment.created_at, expense.created_at)) {
+      return NextResponse.json(
+        { error: "This SIP matches an expense you added yourself. To undo it, delete that expense in Transactions." },
+        { status: 409 },
+      )
+    }
     // Cascade any party link first — a reconciled SIP expense can be a
     // "spent for" transaction backing a receivable; deleting only the
     // transaction would leave the party balance overstated (the Transactions
