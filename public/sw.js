@@ -11,7 +11,10 @@ const SW_VERSION = "mtvkwo5d"
 const CACHE_STATIC = `finboom-static-${SW_VERSION}`
 const CACHE_PAGES = `finboom-pages-${SW_VERSION}`
 
-const KNOWN_CACHES = [CACHE_STATIC, CACHE_PAGES]
+// Pages saved at install, with the files they need. Never trimmed.
+const CACHE_SHELL = `finboom-shell-${SW_VERSION}`
+
+const KNOWN_CACHES = [CACHE_STATIC, CACHE_PAGES, CACHE_SHELL]
 const MAX_STATIC_ENTRIES = 150
 
 /** @type {ServiceWorkerGlobalScope} */
@@ -35,13 +38,36 @@ const PRECACHE_URLS = [
   "/icons/icon-512.svg",
 ]
 
+// The styles, scripts and fonts a page's HTML points to. A saved page is
+// useless without them: it opens as plain unstyled text.
+function assetsIn(html) {
+  return [...new Set(html.match(/\/_next\/static\/[^"'\\\s)]+\.(?:css|js|woff2)/g) ?? [])]
+}
+
+async function saveAssets(cache, html) {
+  await Promise.all(
+    assetsIn(html).map(async (path) => {
+      if (await cache.match(path)) return
+      const response = (await caches.match(path)) ?? (await fetch(path))
+      if (!response.ok) throw new Error(`${response.status} ${path}`)
+      await cache.put(path, response)
+    })
+  )
+}
+
 // Install: precache core assets, DON'T skipWaiting yet (let the app decide)
 sw.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_STATIC).then(async (cache) => {
+    caches.open(CACHE_SHELL).then(async (cache) => {
       for (const url of PRECACHE_URLS) {
         try {
-          await cache.add(url)
+          const response = await fetch(url)
+          // A redirect means signed out: that is the login page, not this one
+          if (!response.ok || response.redirected) continue
+          const isPage = response.headers.get("content-type")?.includes("text/html")
+          // Files first, so a page is only ever saved complete
+          if (isPage) await saveAssets(cache, await response.clone().text())
+          await cache.put(url, response)
         } catch {
           console.warn(`[sw] Failed to precache: ${url}`)
         }
@@ -86,15 +112,25 @@ sw.addEventListener("fetch", (event) => {
       fetch(request)
         .then((response) => {
           // Cache a clone of successful navigation responses
-          if (response.ok) {
-            const clone = response.clone()
-            caches.open(CACHE_PAGES).then((cache) => cache.put(request, clone))
+          if (response.ok && !response.redirected) {
+            const page = response.clone()
+            const html = response.clone()
+            event.waitUntil(
+              caches
+                .open(CACHE_PAGES)
+                .then(async (cache) => {
+                  await saveAssets(cache, await html.text())
+                  await cache.put(request, page)
+                })
+                .catch(() => {}) // the older complete copy stays
+            )
           }
           return response
         })
         .catch(async () => {
           // Try exact URL first
-          const cached = await caches.match(request)
+          const visited = await caches.open(CACHE_PAGES)
+          const cached = (await visited.match(request)) ?? (await caches.match(request))
           if (cached) return cached
           // For any /dashboard route, serve the cached dashboard shell
           // Next.js client-side routing will handle the correct page
@@ -104,7 +140,7 @@ sw.addEventListener("fetch", (event) => {
           }
           // Try any cached page as last resort
           const pages = await caches.open(CACHE_PAGES)
-          const pageKeys = await pages.keys()
+          const pageKeys = (await pages.keys()).filter((key) => !key.url.includes("/_next/"))
           if (pageKeys.length > 0) {
             const fallback = await pages.match(pageKeys[0])
             if (fallback) return fallback
@@ -140,7 +176,9 @@ sw.addEventListener("fetch", (event) => {
   ) {
     event.respondWith(
       caches.open(CACHE_STATIC).then(async (cache) => {
-        const cached = await cache.match(request)
+        const cached = await caches.match(request)
+        // These never change under the same name, so a saved copy is final
+        if (cached && url.pathname.startsWith("/_next/static/")) return cached
         const fetchPromise = fetch(request)
           .then((response) => {
             if (response.ok) {

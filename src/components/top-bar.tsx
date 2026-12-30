@@ -14,7 +14,7 @@ import Link from "next/link"
 
 export function TopBar() {
   const { collapsed, toggle } = useSidebar()
-  const { user, isSignedIn } = useUser()
+  const { user, isLoaded, isSignedIn } = useUser()
   const { signOut } = useAuth()
   const { profiles, activeProfile, switchProfile } = useProfile()
   const { triggerSync } = useAppUpdate()
@@ -100,7 +100,9 @@ export function TopBar() {
         <SyncButton onSync={triggerSync} />
         <NotificationBell />
         
-        {isSignedIn ? (
+        {!isLoaded ? (
+          <div className="w-8 h-8 rounded-full bg-ink-06" aria-hidden="true" />
+        ) : isSignedIn ? (
           <div className="relative" ref={profileRef}>
             <button
               onClick={() => setProfileOpen(!profileOpen)}

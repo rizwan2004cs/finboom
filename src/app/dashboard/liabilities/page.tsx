@@ -158,8 +158,16 @@ export default function LiabilitiesPage() {
           <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center mx-auto mb-3">
             <CreditCard className="w-6 h-6 text-ink-44" strokeWidth={1.5} />
           </div>
-          <p className="font-medium text-ink">No liabilities</p>
-          <p className="text-sm text-ink-44 mt-1">Track your loans and EMIs</p>
+          <p className="font-medium text-ink">No loans</p>
+          <p className="text-sm text-ink-44 mt-1">
+            Track your loans and EMIs.
+            {cards.length > 0 && (
+              <>
+                {" "}Your cards are in{" "}
+                <Link href="/dashboard/accounts" className="text-ink underline underline-offset-2">Cash &amp; Bank</Link>.
+              </>
+            )}
+          </p>
           <button
             onClick={() => setShowAddModal(true)}
             className="mt-4 liquid-glass-btn-primary"

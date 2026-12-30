@@ -246,7 +246,7 @@ export default function DashboardPage() {
           </div>
           <p className="text-[28px] font-semibold mt-2 text-ink">{formatCurrency(totalAccountBalance)}</p>
           <div className="mt-2 space-y-1">
-            {accountBalances.slice(0, 3).map(({ account, balance }) => (
+            {[...accountBalances].sort((a, b) => b.balance - a.balance).slice(0, 3).map(({ account, balance }) => (
               <div key={account.id} className="flex items-center justify-between text-[12px]">
                 <span className="flex items-center gap-1.5 text-ink-44 min-w-0">
                   {account.type === "cash"

@@ -97,7 +97,7 @@ export function NetWorthChart({ snapshots }: Props) {
               color: "var(--ink)",
               boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
             }}
-            formatter={(value) => [formatValue(Number(value)), ""]}
+            formatter={(value) => [formatValue(Number(value)), "Net worth"]}
           />
           <Area
             type="monotone"
