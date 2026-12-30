@@ -1,6 +1,6 @@
 "use client"
 
-import Link from "next/link"
+import Link from "@/components/hover-link"
 
 /** Category tabs: one baseline rule, one active marker. Picking a category
  *  keeps the current search (`q`) and restarts at page 1. */

@@ -521,7 +521,7 @@ export function AssistantChat() {
         cardDues: cards.totalOutstanding,
       },
     }
-  }, [user, activeProfile])
+  }, [user?.id, activeProfile])
 
   // Read-only lookups the model can request beyond the standing snapshot.
   // Results go back as a hidden "[DATA]" message; never needs confirmation.

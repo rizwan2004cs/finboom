@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { notFound } from "next/navigation"
 import { ChevronLeft } from "lucide-react"
 import { ArticleToc, ReadingProgress } from "@/components/blog/article-toc"

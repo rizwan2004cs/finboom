@@ -1,5 +1,5 @@
 import { PortableText } from "@portabletext/react"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import type { Metadata } from "next"
 import { markdownToPortableText } from "@/lib/blog/markdown-to-portable-text"
 import { portableTextComponents } from "../[slug]/page"

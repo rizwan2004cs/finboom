@@ -2,7 +2,7 @@ import {
   TrendingUp, Layers, Camera, Crosshair, ArrowLeftRight,
   ShieldCheck, Users, Download, Lock
 } from "lucide-react"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import type { Metadata } from "next"
 import { AppDownloadBanner } from "@/components/app-download-banner"
 import { NavAuthButtons, HeroCTA, AuthRedirect } from "@/components/auth-buttons"

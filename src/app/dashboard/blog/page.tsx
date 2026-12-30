@@ -6,7 +6,7 @@ import {
   FeaturedPostCard,
   PostCard,
 } from "@/components/blog/post-cards"
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { auth, clerkClient } from "@clerk/nextjs/server"
 import { BlogPagination } from "@/components/blog/pagination"
 import { filterPosts, paginate, parsePage } from "@/lib/blog/listing"

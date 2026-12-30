@@ -1,4 +1,4 @@
-import Link from "next/link"
+import Link from "@/components/hover-link"
 import { TOOLS } from "@/lib/tools"
 import { CategoryIcon } from "@/components/category-icon"
 
