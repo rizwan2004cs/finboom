@@ -136,11 +136,8 @@ export default async function BlogPostPage({
       </header>
 
       <ReadingProgress />
-      {/* The rail is a layout column, not an overlay: at xl the article and
-          the contents sit side by side and the rail sticks within its own
-          column, so it can never land on top of the prose. */}
-      <div className="mx-auto w-full max-w-[720px] xl:max-w-[1040px] px-6 py-16 xl:flex xl:gap-12">
-      <article className="min-w-0 flex-1 xl:max-w-[720px]">
+      <ArticleToc variant="marker" />
+      <article className="mx-auto w-full max-w-[720px] px-6 py-16">
         {/* Category + Date */}
         <div className="flex items-center gap-3 mb-6">
           {post.category && (
@@ -191,9 +188,7 @@ export default async function BlogPostPage({
 
         {/* Reading furniture: scannable structure and a sense of length,
             the two things a wall of prose does not give a reader. */}
-        <div className="xl:hidden">
-          <ArticleToc />
-        </div>
+        <ArticleToc />
 
         <div id="article-body">
           <PostBody body={post.body} />
@@ -233,10 +228,6 @@ export default async function BlogPostPage({
           </Link>
         </div>
       </article>
-        <aside className="hidden xl:block w-52 shrink-0">
-          <ArticleToc variant="rail" />
-        </aside>
-      </div>
     </div>
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 
 // Reading furniture for long articles: a contents list and a progress bar.
 //
@@ -18,9 +18,10 @@ import { useEffect, useState } from "react"
 //  - A `position: fixed` rail placed by viewport maths collided with the text
 //    inside the dashboard shell, where the article is not centred.
 //
-// So: no scroll events, no rAF loop, no measurement, no fixed positioning.
-// The list sits in normal flow, and the bar is a CSS scroll-driven animation
-// with no JavaScript behind it.
+// So: no scroll events, no rAF loop, no measurement. The list sits in normal
+// flow, the bar is a CSS scroll-driven animation with no JavaScript behind it,
+// and the section marker is pinned to the viewport's right edge by CSS alone,
+// narrow enough to stay inside the page gutter.
 
 export type TocItem = { id: string; text: string; level: 2 | 3 }
 
@@ -58,13 +59,8 @@ export function ArticleToc({
   variant = "inline",
 }: {
   targetId?: string
-  /**
-   * "rail" renders the sticky desktop column. It is placed by the page's own
-   * flex layout, never by viewport maths: an earlier `position: fixed` rail
-   * computed its own left edge and collided with the text inside the
-   * dashboard shell, where the article is not centred.
-   */
-  variant?: "inline" | "rail"
+  /** "marker" is the small pill on the right edge that opens the section list. */
+  variant?: "inline" | "marker"
 }) {
   const [items, setItems] = useState<TocItem[]>([])
   const [active, setActive] = useState("")
@@ -140,32 +136,7 @@ export function ArticleToc({
 
   const sections = items.filter((i) => i.level === 2).length
 
-  if (variant === "rail") {
-    return (
-      <nav aria-label="On this page" className="sticky top-24">
-        <p className="label-mono mb-3">On this page</p>
-        <ul className="border-l border-ink-12">
-          {items.map((i) => (
-            <li key={i.id}>
-              <a
-                href={`#${i.id}`}
-                aria-current={active === i.id ? "location" : undefined}
-                className={`block border-l-2 -ml-px py-1.5 text-[13px] leading-snug transition-colors ${
-                  i.level === 3 ? "pl-6" : "pl-3"
-                } ${
-                  active === i.id
-                    ? "border-accent text-ink font-medium"
-                    : "border-transparent text-ink-44 hover:text-ink hover:border-ink-26"
-                }`}
-              >
-                {i.text}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )
-  }
+  if (variant === "marker") return <SectionMarker items={items} active={active} />
 
   return (
     <nav
@@ -211,6 +182,84 @@ export function ArticleToc({
           ))}
         </ul>
       )}
+    </nav>
+  )
+}
+
+/** One line per section, the current one darker. Hover, focus or tap opens the list. */
+function SectionMarker({ items, active }: { items: TocItem[]; active: string }) {
+  const [open, setOpen] = useState(false)
+  const root = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false)
+    }
+    document.addEventListener("pointerdown", onDown)
+    document.addEventListener("keydown", onKey)
+    return () => {
+      document.removeEventListener("pointerdown", onDown)
+      document.removeEventListener("keydown", onKey)
+    }
+  }, [open])
+
+  const sections = items.filter((i) => i.level === 2)
+  if (sections.length < 2) return null
+  // Inside a sub-heading, the section it belongs to is the current one.
+  const at = items.findIndex((i) => i.id === active)
+  const current = items.slice(0, at + 1).findLast((i) => i.level === 2)?.id ?? sections[0].id
+
+  return (
+    <nav
+      ref={root}
+      aria-label="Article sections"
+      className="fixed right-0.5 sm:right-3 top-1/2 -translate-y-1/2 z-40 flex items-center print:hidden"
+      onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
+    >
+      {open && (
+        <div className="absolute right-full top-1/2 -translate-y-1/2 pr-2">
+          <ul className="w-72 max-w-[calc(100vw-56px)] max-h-[60vh] overflow-y-auto rounded-xl border border-ink-12 bg-surface p-1.5 shadow-[var(--shadow-overlay)]">
+            {sections.map((i) => (
+              <li key={i.id}>
+                <a
+                  href={`#${i.id}`}
+                  title={i.text}
+                  onClick={() => setOpen(false)}
+                  aria-current={current === i.id ? "location" : undefined}
+                  className={`block truncate rounded-lg px-3 py-2.5 text-[14px] transition-colors hover:bg-ink-06 ${
+                    current === i.id ? "bg-ink-06 font-medium text-ink" : "text-ink-64"
+                  }`}
+                >
+                  {i.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <button
+        type="button"
+        aria-label="Jump to a section"
+        aria-expanded={open}
+        // A mouse has already opened it by hovering, so only touch and keyboard toggle.
+        onClick={(e) => setOpen((v) => ((e.nativeEvent as PointerEvent).pointerType === "mouse" ? true : !v))}
+        className="relative flex flex-col items-center gap-[5px] rounded-full border border-ink-12 bg-surface px-[3px] sm:px-1.5 py-2.5 before:absolute before:-inset-x-3 before:-inset-y-2 before:content-['']"
+      >
+        {sections.map((i) => (
+          <span
+            key={i.id}
+            aria-hidden="true"
+            className={`h-0.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${
+              current === i.id ? "w-3.5 sm:w-4 bg-ink" : "w-2.5 sm:w-3 bg-ink-26"
+            }`}
+          />
+        ))}
+      </button>
     </nav>
   )
 }
