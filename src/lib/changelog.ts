@@ -5,6 +5,7 @@ export type ChangelogKind = "new" | "improved" | "fixed"
 export type ChangelogEntry = { date: string; kind: ChangelogKind; text: string }
 
 export const CHANGELOG: ChangelogEntry[] = [
+  { date: "2026-12-30", kind: "new", text: "Blog articles have a section marker on the right edge: tap it to jump to any part." },
   { date: "2026-12-27", kind: "new", text: "Ask FinBoom can now open any page: say “open parties” or “take me to goals”." },
   { date: "2026-12-27", kind: "new", text: "Light and dark theme switch in the top bar, on the dashboard and the blog." },
   { date: "2026-12-27", kind: "new", text: "The blog is now paginated, 12 posts a page, and keeps your search and category." },

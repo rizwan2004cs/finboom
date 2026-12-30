@@ -31,9 +31,9 @@ export default async function DashboardBlogPostPage({
   const readingMinutes = estimateReadingMinutes(post.body)
 
   return (
-    <div className="mx-auto w-full max-w-[720px] 2xl:max-w-[984px] 2xl:flex 2xl:gap-10">
-    <div className="min-w-0 flex-1 2xl:max-w-[720px]">
+    <div className="mx-auto w-full max-w-[720px]">
       <ReadingProgress />
+      <ArticleToc variant="marker" />
       <div className="flex items-center justify-between gap-2">
         <Link
           href="/dashboard/blog"
@@ -87,9 +87,7 @@ export default async function DashboardBlogPostPage({
           </div>
         )}
 
-        <div className="2xl:hidden">
-          <ArticleToc />
-        </div>
+        <ArticleToc />
 
         <div id="article-body">
           <PostBody body={post.body} />
@@ -126,10 +124,6 @@ export default async function DashboardBlogPostPage({
           </section>
         )}
       </article>
-    </div>
-      <aside className="hidden 2xl:block w-52 shrink-0 pt-6">
-        <ArticleToc variant="rail" />
-      </aside>
     </div>
   )
 }
