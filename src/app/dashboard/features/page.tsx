@@ -156,7 +156,7 @@ export default function FeatureBoardPage() {
                   <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center flex-shrink-0">
                     <Lightbulb className="w-5 h-5 text-ink" strokeWidth={1.5} />
                   </div>
-                  <p className={`font-semibold text-ink truncate ${idea.status === "done" ? "line-through" : ""}`}>
+                  <p className={`font-semibold text-ink max-sm:line-clamp-2 sm:truncate ${idea.status === "done" ? "line-through" : ""}`}>
                     {idea.title}
                   </p>
                   {idea.description && (

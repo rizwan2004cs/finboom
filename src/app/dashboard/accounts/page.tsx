@@ -193,16 +193,16 @@ export default function AccountsPage() {
               : null
             return (
               <div key={account.id} className="liquid-glass rounded-2xl p-5">
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                   <button
                     onClick={() => setOpenLedgerId(ledgerOpen ? null : account.id)}
-                    className="flex items-center gap-3 min-w-0 text-left flex-1"
+                    className="flex items-center gap-3 min-w-0 w-full text-left sm:flex-1"
                     aria-expanded={ledgerOpen}
                   >
                     <div className="w-10 h-10 rounded-xl bg-surface flex items-center justify-center flex-shrink-0">
                       <AccountTypeIcon type={account.type} className="w-5 h-5 text-ink" />
                     </div>
-                    <div className="min-w-0">
+                    <div className="min-w-0 flex-1 sm:flex-initial">
                       <p className="font-semibold text-ink truncate">
                         {account.name}
                         {primaryId === account.id && (
@@ -226,12 +226,12 @@ export default function AccountsPage() {
                       className={`w-4 h-4 text-ink-44 flex-shrink-0 transition-transform ${ledgerOpen ? "rotate-180" : ""}`}
                     />
                   </button>
-                  <div className="text-right flex-shrink-0">
+                  <div className="flex items-center justify-between sm:block sm:text-right flex-shrink-0">
                     {/* Cards show dues (balance < 0 is money owed); cash/bank go red when overdrawn. */}
                     <p className={`font-semibold ${balance < 0 ? "text-loss" : "text-ink"}`}>
                       {formatLedgerBalance(card, balance, formatCurrency)}
                     </p>
-                    <div className="flex gap-1 mt-1 justify-end">
+                    <div className="flex gap-1 sm:mt-1 justify-end">
                       {!card && (
                         <button
                           onClick={() => togglePrimary(account)}

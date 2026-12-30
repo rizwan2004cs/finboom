@@ -9,7 +9,7 @@ import { insertRow, updateRow } from "@/lib/offline"
 import { useOfflineQuery } from "@/hooks/use-offline-query"
 import { useDeleteMutation } from "@/hooks/use-offline-mutation"
 import { useQueryClient } from "@tanstack/react-query"
-import { Plus, Trash2, Edit2, CreditCard, TrendingDown, AlertTriangle } from "lucide-react"
+import { Plus, Trash2, Edit2, CreditCard, TrendingDown, AlertTriangle, X } from "lucide-react"
 import type { Liability, Transaction } from "@/lib/types"
 import { LIABILITY_TYPES } from "@/lib/constants"
 import { isAccountMovement, summarizeCards } from "@/lib/finance/accounts"
@@ -407,15 +407,20 @@ function AddLiabilityModal({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-black/20" onClick={onClose} />
+    <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center">
+      <div className="absolute inset-0 bg-black/40" onClick={onClose} />
       <form
         onSubmit={handleSubmit}
-        className="relative w-full max-w-md bg-surface/95 rounded-2xl p-6 border border-white/40 dark:border-white/[0.08] shadow-2xl shadow-black/[0.08] space-y-4 max-h-[90vh] overflow-y-auto"
+        className="relative w-full sm:max-w-md bg-surface rounded-t-3xl sm:rounded-2xl p-5 pb-8 sm:p-6 border border-ink-12 space-y-4 max-h-[90vh] overflow-y-auto no-scrollbar"
       >
-        <h2 className="text-lg font-bold text-ink">
-          {liability ? "Edit Liability" : "Add Liability"}
-        </h2>
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold text-ink">
+            {liability ? "Edit Loan" : "Add Loan"}
+          </h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="p-2 -mr-2 rounded-full hover:bg-surface-sunken transition">
+            <X className="w-5 h-5 text-ink-44" />
+          </button>
+        </div>
 
         <div>
           <label className="text-sm font-medium text-ink">Name</label>
@@ -424,7 +429,7 @@ function AddLiabilityModal({
             value={form.name}
             onChange={(e) => setForm(prev => ({ ...prev, name: e.target.value }))}
             placeholder="e.g. Home Loan - SBI"
-            className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
+            className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             required
           />
         </div>
@@ -464,7 +469,7 @@ function AddLiabilityModal({
               value={form.outstanding_amount}
               onChange={(e) => setForm(prev => ({ ...prev, outstanding_amount: e.target.value }))}
               placeholder="₹"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
               required
             />
           </div>
@@ -475,7 +480,7 @@ function AddLiabilityModal({
               value={form.original_amount}
               onChange={(e) => setForm(prev => ({ ...prev, original_amount: e.target.value }))}
               placeholder="₹"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
         </div>
@@ -489,7 +494,7 @@ function AddLiabilityModal({
               value={form.interest_rate}
               onChange={(e) => setForm(prev => ({ ...prev, interest_rate: e.target.value }))}
               placeholder="8.5"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
           <div>
@@ -499,7 +504,7 @@ function AddLiabilityModal({
               value={form.emi_amount}
               onChange={(e) => setForm(prev => ({ ...prev, emi_amount: e.target.value }))}
               placeholder="₹/month"
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10"
             />
           </div>
         </div>
@@ -512,7 +517,7 @@ function AddLiabilityModal({
               value={form.start_date}
               onChange={(e) => setForm(prev => ({ ...prev, start_date: e.target.value }))}
               onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
             />
           </div>
           <div>
@@ -522,7 +527,7 @@ function AddLiabilityModal({
               value={form.end_date}
               onChange={(e) => setForm(prev => ({ ...prev, end_date: e.target.value }))}
               onFocus={(e) => setTimeout(() => e.target.scrollIntoView({ behavior: "smooth", block: "center" }), 100)}
-              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
+              className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 dark:[color-scheme:dark]"
             />
           </div>
         </div>
@@ -534,7 +539,7 @@ function AddLiabilityModal({
             onChange={(e) => setForm(prev => ({ ...prev, notes: e.target.value }))}
             placeholder="Any additional details..."
             rows={2}
-            className="mt-1 w-full px-4 py-3 rounded-xl bg-surface border border-white/40 dark:border-white/[0.06] text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 resize-none"
+            className="mt-1 w-full px-4 py-3 rounded-xl bg-surface-sunken border-0 text-sm text-ink placeholder:text-ink-44 focus:outline-none focus:ring-2 focus:ring-accent/30 dark:focus:ring-white/10 resize-none"
           />
         </div>
 
@@ -548,7 +553,7 @@ function AddLiabilityModal({
           <button
             type="button"
             onClick={onClose}
-            className="flex-1 py-3 rounded-xl text-sm font-medium text-ink bg-surface border border-white/40 dark:border-white/[0.06] hover:bg-surface transition"
+            className="flex-1 py-3 rounded-xl text-sm font-medium text-ink bg-surface-sunken border-0 hover:bg-surface transition"
           >
             Cancel
           </button>
@@ -557,7 +562,7 @@ function AddLiabilityModal({
             disabled={saving || !form.name || !form.outstanding_amount}
             className="flex-1 py-3 rounded-xl text-sm font-medium text-primary-foreground bg-ink hover:bg-ink disabled:opacity-50 transition"
           >
-            {saving ? "Saving..." : liability ? "Update" : "Add Liability"}
+            {saving ? "Saving..." : liability ? "Update" : "Add Loan"}
           </button>
         </div>
       </form>

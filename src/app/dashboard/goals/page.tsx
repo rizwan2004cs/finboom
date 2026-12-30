@@ -7,7 +7,7 @@ import { insertRow, updateRow } from "@/lib/offline"
 import { useOfflineQuery } from "@/hooks/use-offline-query"
 import { useDeleteMutation } from "@/hooks/use-offline-mutation"
 import { useQueryClient } from "@tanstack/react-query"
-import { Plus, Target, Trash2, Edit2, TrendingUp, Calendar } from "lucide-react"
+import { Plus, Target, Trash2, Edit2, TrendingUp, Calendar, X } from "lucide-react"
 import type { Goal, Asset } from "@/lib/types"
 import { useAppDialog } from "@/components/app-dialog"
 import { useCurrency } from "@/hooks/use-currency"
@@ -264,9 +264,9 @@ function GoalFormModal({ goal, assets, onClose, onSave }: {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center">
+    <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center">
       <div className="absolute inset-0 bg-black/40" onClick={onClose} />
-      <div className="relative w-full sm:max-w-md glass-elevated rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full sm:max-w-md bg-surface rounded-t-3xl sm:rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
         <div className="sm:hidden flex justify-center pt-3">
           <div className="w-10 h-1 rounded-full bg-black/[0.08] dark:bg-white/20" />
         </div>
@@ -275,12 +275,12 @@ function GoalFormModal({ goal, assets, onClose, onSave }: {
           <h2 className="text-lg font-bold text-ink">
             {goal ? "Edit Goal" : "Add Goal"}
           </h2>
-          <button onClick={onClose} className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition">
-            <span className="text-ink-64 text-lg">&times;</span>
+          <button type="button" onClick={onClose} aria-label="Close" className="p-2 rounded-full hover:bg-surface-sunken transition">
+            <X className="w-5 h-5 text-ink-44" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 pb-24 sm:pb-5 space-y-4">
+        <form onSubmit={handleSubmit} className="p-5 pb-8 sm:pb-5 space-y-4">
           <div>
             <label className="text-sm font-medium text-ink">Goal Name</label>
             <input

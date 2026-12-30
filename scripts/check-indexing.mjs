@@ -7,6 +7,8 @@ const SITES = [
   { name: "finboom", origin: "https://finboom.mohammad-rizwan.com", redirectFrom: ["https://finboom-cyan.vercel.app/", "https://finboom.mohammad-rizwan.tech/"] },
   { name: "cpl", origin: "https://cpl.mohammad-rizwan.com", redirectFrom: ["https://campus-league-auction-arena.vercel.app/"] },
 ]
+// mohammad-rizwan.tech is not being renewed: once it lapses its redirects stop, which is expected.
+const TECH_EXPIRES = Date.parse("2027-02-20T00:00:00Z")
 const MAX_URLS_PER_SITE = 25
 const UA = { "user-agent": "Mozilla/5.0 (compatible; indexing-guard/1.0)" }
 
@@ -63,6 +65,7 @@ async function checkSite({ name, origin, redirectFrom }) {
 
   // old hosts must permanently redirect to the canonical host
   for (const from of redirectFrom) {
+    if (new URL(from).hostname.endsWith("mohammad-rizwan.tech") && Date.now() >= TECH_EXPIRES) continue
     const x = await get(from)
     const loc = x.headers.get("location") ?? ""
     if (![301, 308].includes(x.status)) fail(name, `${from} returned ${x.status}, expected a permanent redirect`)

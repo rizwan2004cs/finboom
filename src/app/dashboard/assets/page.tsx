@@ -198,7 +198,7 @@ function AssetsPage() {
       <div
         role="group"
         aria-label="Asset classes"
-        className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden"
       >
         {[
           { id: "__all", label: "All", count: assets.length, active: filterClasses.length === 0, onClick: () => setFilterClasses([]) },

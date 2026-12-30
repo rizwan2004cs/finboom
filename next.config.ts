@@ -12,6 +12,19 @@ const nextConfig: NextConfig = {
   // The app now lives on finboom.mohammad-rizwan.com. Send the older addresses
   // there (permanently, so search engines move the ranking). /api is excluded:
   // Vercel crons, the mobile app and webhooks may still call the old hosts.
+  // Only this site may show itself in a frame, so another page cannot overlay
+  // FinBoom and steal a press (for example on the desktop sign-in button).
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return ["finboom-cyan.vercel.app", "finboom.mohammad-rizwan.tech"].map((host) => ({
       source: "/:path((?!api(?:/|$)).*)",

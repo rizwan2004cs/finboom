@@ -17,7 +17,7 @@ export function OfflineIndicator() {
   return (
     <>
       {updateReady && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-[101] animate-in slide-in-from-top">
+        <div className="fixed bottom-24 left-4 lg:bottom-6 lg:left-1/2 lg:-translate-x-1/2 z-50 whitespace-nowrap animate-in slide-in-from-bottom">
           <button
             onClick={applyUpdate}
             className="flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-primary-foreground text-sm font-medium shadow-lg hover:bg-ink transition-colors cursor-pointer"
