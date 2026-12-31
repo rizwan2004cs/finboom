@@ -3,7 +3,7 @@ import { auth, clerkClient } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { getBlogAutomationStatus } from "@/lib/blog/automation-status"
 import { listPendingQueueTopics } from "@/lib/blog/topic-queue"
-import { hoursSince, isPostingStale } from "@/lib/blog/health"
+import { getWaitingDraft } from "@/lib/blog/drafts"
 import { TriggerButton } from "./trigger-button"
 import { TrendingIdeas } from "./trending-ideas"
 import { AddTopicForm, SkipTopicButton } from "./queue-actions"
@@ -26,6 +26,7 @@ export default async function BlogAutomationPage() {
 
   const status = await getBlogAutomationStatus()
   const upcomingTopics = await listPendingQueueTopics(10)
+  const draft = await getWaitingDraft()
 
   return (
     <div className="min-h-screen bg-paper">
@@ -47,18 +48,20 @@ export default async function BlogAutomationPage() {
           Blog Automation
         </h1>
         <p className="mt-2 text-sm text-ink-64">
-          Daily auto-post queue status and next scheduled topic.
+          Articles are written as drafts. Nothing is published until you approve it.
         </p>
 
-        {status.queueEnabled && isPostingStale(status.lastAutoPost?.postedAt) && (
-          <p
-            role="alert"
-            className="mt-6 rounded-xl border border-loss px-4 py-3 text-sm text-ink"
-          >
-            <span className="font-semibold text-loss">No new post for {hoursSince(status.lastAutoPost?.postedAt) ?? "an unknown number of"} hours.</span>{" "}
-            The daily run probably failed or did not fire. Use Manual Trigger below, and check the
-            cron logs in Vercel.
-          </p>
+        {draft && (
+          <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
+            <h2 className="text-lg font-semibold text-ink">Waiting for your review</h2>
+            <p className="mt-1 mb-4 text-[15px] text-ink">{draft.title}</p>
+            <Link
+              href="/blog/automation/draft"
+              className="inline-flex rounded-xl bg-ink px-5 py-2.5 text-[15px] font-medium text-primary-foreground transition duration-200 hover:opacity-85"
+            >
+              Review draft
+            </Link>
+          </section>
         )}
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -82,12 +85,25 @@ export default async function BlogAutomationPage() {
         </div>
 
         <section className="mt-8 rounded-2xl border border-black/10 dark:border-white/10 p-5">
-          <h2 className="text-lg font-semibold text-ink">Manual Trigger</h2>
+          <h2 className="text-lg font-semibold text-ink">Write a Draft</h2>
           <p className="mt-1 mb-4 text-sm text-ink-64">
-            Run the daily pipeline immediately: picks the next topic, generates the post, publishes
-            it, and notifies subscribers. Bypasses the 24-hour limit.
+            Picks the next topic, writes the article and saves it for review. Subscribers are not
+            notified until you publish it.
           </p>
-          <TriggerButton />
+          <TriggerButton draftWaiting={draft !== null} />
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
+          <h2 className="text-lg font-semibold text-ink">Published Articles</h2>
+          <p className="mt-1 mb-4 text-sm text-ink-64">
+            Find articles that state an old rule, and review a suggested fix for each passage.
+          </p>
+          <Link
+            href="/blog/automation/outdated"
+            className="inline-flex rounded-xl border border-black/10 dark:border-white/10 px-4 py-2.5 text-[15px] font-medium text-ink transition duration-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+          >
+            Check published articles
+          </Link>
         </section>
 
         <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
@@ -109,7 +125,7 @@ export default async function BlogAutomationPage() {
           <h2 className="text-lg font-semibold text-ink">Queue a Topic</h2>
           <p className="mt-1 mb-4 text-sm text-ink-64">
             Add your own topic - it jumps ahead of the seeded list and will be used for the next
-            post (scheduled or manual).
+            draft.
           </p>
           <AddTopicForm />
         </section>

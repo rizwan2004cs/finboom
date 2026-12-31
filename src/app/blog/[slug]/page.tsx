@@ -6,6 +6,8 @@ import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import { ArticleToc, ReadingProgress } from "@/components/blog/article-toc"
 import { ShareButton } from "./share-button"
+import { ArticleSources, formatArticleDate } from "@/components/blog/article-sources"
+import { getUpdatedDate } from "@/lib/blog/article-sources"
 import { BLOG_CATEGORY_LABELS } from "@/lib/blog/categories"
 import { SITE_URL, SITE_NAME, absoluteUrl } from "@/lib/site"
 import {
@@ -82,6 +84,7 @@ export default async function BlogPostPage({
 
   if (!post) notFound()
 
+  const updatedDate = getUpdatedDate(post.publishedAt, post.updatedAt)
   const relatedPosts = await getRelatedPosts(slug, post.category)
   const wordCount = countBodyWords(post.body)
   const readingMinutes = Math.max(1, Math.round(wordCount / 200))
@@ -149,12 +152,9 @@ export default async function BlogPostPage({
             </span>
           )}
           <span className="text-ink-44">·</span>
-          <time className="text-xs text-ink-44 font-mono">
-            {new Date(post.publishedAt).toLocaleDateString("en-IN", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+          <time className="text-xs text-ink-44 font-mono" dateTime={updatedDate ?? post.publishedAt}>
+            {updatedDate && "Updated "}
+            {formatArticleDate(updatedDate ?? post.publishedAt)}
           </time>
           <span className="text-ink-44">·</span>
           <span className="text-xs text-ink-44 font-mono">
@@ -196,6 +196,8 @@ export default async function BlogPostPage({
         <div id="article-body">
           <PostBody body={post.body} />
         </div>
+
+        <ArticleSources post={post} />
 
         {/* Related posts */}
         {relatedPosts.length > 0 && (
