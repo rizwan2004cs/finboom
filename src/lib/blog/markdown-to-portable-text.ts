@@ -23,6 +23,36 @@ function splitTableRow(line: string): string[] {
   return t.split("|").map((cell) => stripMarks(cell))
 }
 
+// Bold and code are the only inline styles the blog supports.
+export function parseInline(text: string, nextKey: () => string) {
+  const spans: Array<Record<string, unknown>> = []
+  const regex = /\*\*(.+?)\*\*|__(.+?)__|`(.+?)`/g
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+
+  while ((match = regex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      spans.push({ _type: "span", _key: nextKey(), text: text.slice(lastIndex, match.index), marks: [] })
+    }
+    if (match[1] || match[2]) {
+      spans.push({ _type: "span", _key: nextKey(), text: match[1] || match[2], marks: ["strong"] })
+    } else if (match[3]) {
+      spans.push({ _type: "span", _key: nextKey(), text: match[3], marks: ["code"] })
+    }
+    lastIndex = regex.lastIndex
+  }
+
+  if (lastIndex < text.length) {
+    spans.push({ _type: "span", _key: nextKey(), text: text.slice(lastIndex), marks: [] })
+  }
+
+  if (spans.length === 0) {
+    spans.push({ _type: "span", _key: nextKey(), text, marks: [] })
+  }
+
+  return spans
+}
+
 export function markdownToPortableText(markdown: string) {
   const lines = markdown.split("\n")
   const blocks: Array<Record<string, unknown>> = []
@@ -31,35 +61,6 @@ export function markdownToPortableText(markdown: string) {
 
   function nextKey() {
     return `k${++keyCounter}`
-  }
-
-  function parseInline(text: string) {
-    const spans: Array<Record<string, unknown>> = []
-    const regex = /\*\*(.+?)\*\*|__(.+?)__|`(.+?)`/g
-    let lastIndex = 0
-    let match: RegExpExecArray | null
-
-    while ((match = regex.exec(text)) !== null) {
-      if (match.index > lastIndex) {
-        spans.push({ _type: "span", _key: nextKey(), text: text.slice(lastIndex, match.index), marks: [] })
-      }
-      if (match[1] || match[2]) {
-        spans.push({ _type: "span", _key: nextKey(), text: match[1] || match[2], marks: ["strong"] })
-      } else if (match[3]) {
-        spans.push({ _type: "span", _key: nextKey(), text: match[3], marks: ["code"] })
-      }
-      lastIndex = regex.lastIndex
-    }
-
-    if (lastIndex < text.length) {
-      spans.push({ _type: "span", _key: nextKey(), text: text.slice(lastIndex), marks: [] })
-    }
-
-    if (spans.length === 0) {
-      spans.push({ _type: "span", _key: nextKey(), text, marks: [] })
-    }
-
-    return spans
   }
 
   function flushList() {
@@ -198,7 +199,7 @@ export function markdownToPortableText(markdown: string) {
         _key: nextKey(),
         style: "blockquote",
         markDefs: [],
-        children: parseInline(line.slice(2).trim()),
+        children: parseInline(line.slice(2).trim(), nextKey),
       })
       continue
     }
@@ -212,7 +213,7 @@ export function markdownToPortableText(markdown: string) {
         listItem: "bullet",
         level: 1,
         markDefs: [],
-        children: parseInline(bulletMatch[1].trim()),
+        children: parseInline(bulletMatch[1].trim(), nextKey),
       })
       continue
     }
@@ -226,7 +227,7 @@ export function markdownToPortableText(markdown: string) {
         listItem: "number",
         level: 1,
         markDefs: [],
-        children: parseInline(numberMatch[1].trim()),
+        children: parseInline(numberMatch[1].trim(), nextKey),
       })
       continue
     }
@@ -237,7 +238,7 @@ export function markdownToPortableText(markdown: string) {
       _key: nextKey(),
       style: "normal",
       markDefs: [],
-      children: parseInline(line.trim()),
+      children: parseInline(line.trim(), nextKey),
     })
   }
 

@@ -319,6 +319,10 @@ function isModelUnavailableError(err: unknown) {
 export type GenerateOptions = {
   temperature: number
   maxOutputTokens: number
+  // Provider to try before the others, so a judge can differ from the writer.
+  first?: "Gemini" | "Groq" | "OpenAI"
+  // Passes over the provider list before giving up.
+  rounds?: number
 }
 
 async function generateWithGemini(prompt: string, options: GenerateOptions): Promise<string> {
@@ -507,8 +511,11 @@ export async function generateParsedJson<T>(
     )
   }
 
+  attempts.sort((a, b) => Number(b.name === options.first) - Number(a.name === options.first))
+  const rounds = options.rounds ?? MAX_GENERATION_ROUNDS
+
   let failures: string[] = []
-  for (let round = 0; round < MAX_GENERATION_ROUNDS; round++) {
+  for (let round = 0; round < rounds; round++) {
     failures = []
     let suggestedDelayMs = 0
 
@@ -535,7 +542,7 @@ export async function generateParsedJson<T>(
     // round would risk blowing the function's time budget.
     const elapsed = Date.now() - startedAt
     const hasTimeForAnotherRound = elapsed < GENERATION_RETRY_DEADLINE_MS
-    if (round < MAX_GENERATION_ROUNDS - 1 && hasTimeForAnotherRound) {
+    if (round < rounds - 1 && hasTimeForAnotherRound) {
       const backoff = Math.min(GENERATION_BACKOFF_MAX_MS, GENERATION_BACKOFF_BASE_MS * 2 ** round)
       const jitter = Math.floor(Math.random() * 500)
       await sleep(Math.max(backoff, suggestedDelayMs) + jitter)
@@ -544,7 +551,7 @@ export async function generateParsedJson<T>(
     }
   }
 
-  throw new Error(`All AI providers failed after ${MAX_GENERATION_ROUNDS} rounds. ${failures.join(" | ")}`)
+  throw new Error(`All AI providers failed after ${rounds} rounds. ${failures.join(" | ")}`)
 }
 
 const IMAGE_TOKEN_PLACEHOLDER = /\{\{\s*IMAGE\s*:[^}]*\}\}/gi

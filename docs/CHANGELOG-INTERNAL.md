@@ -3,6 +3,32 @@
 Engineering detail for the team. The short, user-facing version is
 `src/lib/changelog.ts` (shown at `/changelog`). Newest first.
 
+## 2026-12-31 — branch `suggested-corrections`
+
+- **Suggested corrections** (`lib/blog/corrections.ts`, `/blog/automation/outdated`): lists published articles that state an
+  old rule and drafts a fix per passage. An editor edits and publishes them. Only changed blocks are written, tied to the
+  revision that was read. Subscribers are not notified.
+
+## 2026-12-31 — branch `article-sources`
+
+- **Sources and update date on articles** (`lib/blog/article-sources.ts`): built from `facts.ts` when the page renders, so
+  existing articles get them too. Hidden for expired facts and for articles that still state an old rule.
+
+## 2026-12-31 — branch `blog-draft-approval`
+
+- **Draft approval** (`lib/blog/drafts.ts`, `/blog/automation/draft`): generated articles are saved as one private Sanity
+  draft (`awaitingReview`). Publishing repeats the fact check, then goes live and notifies subscribers. Publish is one
+  transaction tied to the reviewed revision, so a double click cannot publish or email twice.
+- **AI judge and fixer** (`lib/blog/judge.ts`): Groq compares each claim with the facts sheet, wrong sentences are rewritten
+  and rechecked (3 rounds at most), and leftovers show as notes on the review page. It cannot publish or unblock anything.
+  Measured on six old articles: 12 of 15 known mistakes caught, 1 complaint (correct) in 371 sentences of corrected ones.
+- Removed the missing-day backfill and the "no new post" warning: both assumed daily unattended posts.
+
+## 2026-12-31 — branch `close-cron-routes`
+
+- Every `/api/cron/*` route now uses `lib/cron-auth.ts` and refuses all requests when `CRON_SECRET` is missing. Set the
+  secret in Vercel before deploying this, or the scheduled jobs stop.
+
 ## 2026-12-31 — branch `weekly-article-scan`
 
 - **Weekly article scan** (`/api/cron/article-scan`, `lib/blog/article-scan.ts`): Mondays 04:30 UTC, checks every

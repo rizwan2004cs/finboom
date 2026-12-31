@@ -1,10 +1,9 @@
 import { NextRequest, NextResponse } from "next/server"
+import { isCronRequest } from "@/lib/cron-auth"
 import { createAdminClient } from "@/utils/supabase/admin"
 import { loadUserNetWorthReport } from "@/lib/finance/net-worth-baseline"
 import webpush from "web-push"
 import { sendWeeklyReports, type WeeklyReportEntry } from "@/lib/email/send"
-
-const CRON_SECRET = process.env.CRON_SECRET
 
 // Configure web-push lazily so a missing VAPID key disables push instead of
 // crashing the whole route at import time (email can still go out).
@@ -33,10 +32,7 @@ function formatPercent(pct: number): string {
 }
 
 export async function GET(req: NextRequest) {
-  const authHeader = req.headers.get("authorization")
-  if (CRON_SECRET && authHeader !== `Bearer ${CRON_SECRET}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
+  if (!isCronRequest(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
   const supabase = createAdminClient()
   const pushEnabled = configureWebPush()
