@@ -1,5 +1,5 @@
 import { SITE_URL } from "@/lib/site"
-import { checkDraftFacts, type FactIssue } from "./fact-check"
+import { checkDraftFacts, groupIssues, type FactIssue } from "./fact-check"
 import { BLOG_FACTS, type BlogFact } from "./facts"
 
 // Rechecks published articles against the facts sheet. It only reports: a person
@@ -70,14 +70,6 @@ export function scanArticles(
 
 const count = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`
 
-// Each current rule once, followed by every sentence that contradicts it.
-function describeArticleIssues(issues: FactIssue[]): string[] {
-  return [...new Set(issues.map((issue) => issue.message))].flatMap((message) => [
-    `- ${message}`,
-    ...issues.filter((issue) => issue.message === message && issue.sentence).map((issue) => `  Now says: ${issue.sentence}`),
-  ])
-}
-
 // Null when there is nothing to act on, so a clean week sends no email.
 export function describeScan(scan: ArticleScan): { subject: string; body: string } | null {
   const { outdated, expiredFacts, scanned } = scan
@@ -89,7 +81,10 @@ export function describeScan(scan: ArticleScan): { subject: string; body: string
       [
         title,
         `${SITE_URL}/blog/${slug}`,
-        ...describeArticleIssues(issues),
+        ...groupIssues(issues).flatMap(({ message, sentences }) => [
+          `- ${message}`,
+          ...sentences.map((sentence) => `  Now says: ${sentence}`),
+        ]),
       ].join("\n")
     )
     sections.push(`OUTDATED ARTICLES (${outdated.length})`, ...list)

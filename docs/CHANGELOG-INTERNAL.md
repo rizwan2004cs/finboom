@@ -3,6 +3,13 @@
 Engineering detail for the team. The short, user-facing version is
 `src/lib/changelog.ts` (shown at `/changelog`). Newest first.
 
+## 2026-12-31 — branch `blog-draft-approval`
+
+- **Draft approval** (`lib/blog/drafts.ts`, `/blog/automation/draft`): generated articles are saved as one private Sanity
+  draft (`awaitingReview`). Publishing repeats the fact check, then goes live and notifies subscribers. Publish is one
+  transaction tied to the reviewed revision, so a double click cannot publish or email twice.
+- Removed the missing-day backfill and the "no new post" warning: both assumed daily unattended posts.
+
 ## 2026-12-31 — branch `weekly-article-scan`
 
 - **Weekly article scan** (`/api/cron/article-scan`, `lib/blog/article-scan.ts`): Mondays 04:30 UTC, checks every

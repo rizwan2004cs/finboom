@@ -9,6 +9,14 @@ export function describeIssues(title: string, issues: FactIssue[]): string {
   return `Not published: "${title}" failed the fact check. ${reasons.join(" ")}`
 }
 
+// Each reason once, with every sentence it applies to.
+export function groupIssues(issues: FactIssue[]): { message: string; sentences: string[] }[] {
+  return [...new Set(issues.map((issue) => issue.message))].map((message) => ({
+    message,
+    sentences: issues.filter((issue) => issue.message === message && issue.sentence).map((issue) => issue.sentence),
+  }))
+}
+
 const LAKH = (n: string) => `(?:INR|Rs\\.?|₹)\\s*${n}(?:\\s*lakhs?\\b|,00,000)`
 const has = (pattern: string, flags = "i") => {
   const regex = new RegExp(pattern, flags)

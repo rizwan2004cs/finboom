@@ -7,8 +7,8 @@ import { runBlogAutomation } from "@/lib/blog/run-automation"
 // than the default budget across outline, draft, expand, and image steps.
 export const maxDuration = 300
 
-// POST /api/admin/blog-automation/trigger - Manually runs the daily blog
-// pipeline. Admin/editor only. Bypasses the once-per-24h guard.
+// POST /api/admin/blog-automation/trigger - Writes one draft for
+// review. Admin/editor only. Publishes nothing.
 export async function POST() {
   const denied = await requireEditorRole()
   if (denied) {
@@ -36,16 +36,7 @@ export async function POST() {
       )
     }
 
-    return NextResponse.json({
-      ok: true,
-      published: true,
-      topic: result.topic,
-      topicSource: result.topicSource,
-      title: result.title,
-      slug: result.slug,
-      notification: result.notification,
-      queue: result.queue,
-    })
+    return NextResponse.json({ ok: true, drafted: true, title: result.title })
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Unknown blog automation error."
     return NextResponse.json({ error: message }, { status: 500 })
