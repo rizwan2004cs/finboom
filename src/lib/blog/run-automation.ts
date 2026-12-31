@@ -4,6 +4,7 @@ import { sanityClient } from "@/lib/sanity"
 import { pingIndexNow } from "@/lib/indexnow"
 import { generateBlogFromTopic, generateTopicFallbacks } from "@/lib/blog/ai-generation"
 import { markdownToPortableText, slugify } from "@/lib/blog/markdown-to-portable-text"
+import { checkDraftFacts, type FactIssue } from "@/lib/blog/fact-check"
 import { isTooSimilar, normalizeTopic } from "@/lib/blog/topic-utils"
 import { uploadHeroImageToSanity } from "@/lib/blog/sanity-image"
 import { pickTargetCategory } from "@/lib/blog/category-balancer"
@@ -62,6 +63,7 @@ type NotificationResult = {
 export type BlogAutomationRun =
   | { status: "skipped"; reason: string; latestTitle?: string; publishedAt?: string }
   | { status: "no_topic" }
+  | { status: "blocked"; topic: string; title: string; issues: FactIssue[] }
   | {
       status: "published"
       topic: string
@@ -330,6 +332,19 @@ export async function runBlogAutomation({ force = false }: { force?: boolean } =
     seasonContext,
     usedImageKeys,
   })
+
+  // Nothing is published or sent while a draft states a rule we know is wrong,
+  // or repeats an article we already have.
+  const issues = checkDraftFacts(
+    [generated.title, generated.excerpt, generated.metaDescription, generated.content].filter(Boolean).join("\n")
+  )
+  if (isTooSimilar(generated.title, existingTitles)) {
+    issues.push({ rule: "repeat-topic", sentence: generated.title, message: "An article on this subject already exists." })
+  }
+  if (issues.length > 0) {
+    return { status: "blocked", topic: selectedTopic.title, title: generated.title, issues }
+  }
+
   const body = markdownToPortableText(generated.content)
 
   const existingSlugs = new Set(posts.map((post) => post.slug).filter(Boolean) as string[])
