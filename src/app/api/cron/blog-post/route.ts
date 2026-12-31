@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { describeIssues } from "@/lib/blog/fact-check"
 import { runBlogAutomation } from "@/lib/blog/run-automation"
 import { sendOpsAlertEmail } from "@/lib/email/send"
 
@@ -59,6 +60,15 @@ export async function GET(req: NextRequest) {
         { error: "No topic available from seed list or fallback generation." },
         { status: 500 }
       )
+    }
+
+    if (result.status === "blocked") {
+      const details = result.issues.map((issue) => `- ${issue.message}\n  ${issue.sentence}`).join("\n")
+      await sendOpsAlertEmail(
+        "FinBoom blog: draft blocked by the fact check",
+        `${describeIssues(result.title, result.issues)}\n\n${details}`
+      )
+      return NextResponse.json({ ok: true, blocked: true, title: result.title, issues: result.issues })
     }
 
     return NextResponse.json({

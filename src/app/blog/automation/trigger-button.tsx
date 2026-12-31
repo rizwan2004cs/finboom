@@ -12,8 +12,8 @@ type TriggerState =
 
 // API errors can be multi-KB JSON dumps; show a readable summary instead.
 function summarizeError(raw: string): string {
-  // The aggregate provider error carries per-provider reasons - keep them.
-  if (raw.startsWith("All AI providers failed")) {
+  // These carry the reasons an admin needs to act on - keep them.
+  if (raw.startsWith("All AI providers failed") || raw.startsWith("Not published:")) {
     return raw.length > 400 ? `${raw.slice(0, 400)}...` : raw
   }
   const quotaHit = /429|quota|RESOURCE_EXHAUSTED/i.test(raw)

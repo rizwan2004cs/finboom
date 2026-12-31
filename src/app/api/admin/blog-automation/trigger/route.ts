@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { requireEditorRole } from "@/lib/blog/admin-auth"
+import { describeIssues } from "@/lib/blog/fact-check"
 import { runBlogAutomation } from "@/lib/blog/run-automation"
 
 // Matches the cron route: the multi-step generation pipeline needs more
@@ -26,6 +27,13 @@ export async function POST() {
 
     if (result.status === "skipped") {
       return NextResponse.json({ ok: true, skipped: true, reason: result.reason })
+    }
+
+    if (result.status === "blocked") {
+      return NextResponse.json(
+        { error: describeIssues(result.title, result.issues), issues: result.issues },
+        { status: 422 }
+      )
     }
 
     return NextResponse.json({

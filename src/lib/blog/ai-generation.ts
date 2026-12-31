@@ -1,5 +1,6 @@
 import { GoogleGenerativeAI } from "@google/generative-ai"
 import { injectInlineImages, resolveHeroImage, createImageResolver, type UsedImage } from "@/lib/blog/images"
+import { buildFactsBlock } from "@/lib/blog/facts"
 import {
   BLOG_CATEGORY_IDS,
   normalizeBlogCategory,
@@ -99,7 +100,9 @@ ${categoryRule}
 - Indian context only: INR amounts, Indian tax laws, Indian instruments (PPF, NPS, EPF, ELSS, FDs, SGBs, mutual funds, SIPs)
 - Cover the topic with real depth: definitions, examples with numbers, comparisons, common mistakes, actionable steps
 - heroImageQuery must be a concrete, photographable subject (never an abstract concept)
-- Zero emojis${keywordBlock}${seasonBlock}`
+- Zero emojis${keywordBlock}${seasonBlock}
+
+${buildFactsBlock()}`
 }
 
 // Shared formatting contract for both the writer and expand passes.
@@ -145,7 +148,7 @@ Make each query concrete and visual (e.g. {{IMAGE: indian rupee coins}}, {{IMAGE
 DO NOT USE: image URLs, links, ---, ~~strikethrough~~, *italic*, nested lists, HTML, emojis
 
 STYLE:
-- After the keypoints brief, start the prose with an engaging hook that makes the reader imagine a scenario
+- After the keypoints brief, start the prose with the reader's actual question or a concrete fact. Never open with "Imagine"
 - Short paragraphs (1-3 sentences), often a single line for dramatic effect
 - Bold key terms when first introduced
 - Conversational but authoritative, like a smart friend explaining finance
@@ -182,6 +185,8 @@ real numbers. Include the key-takeaways brief at the very top, 2-4 mermaid diagr
 top), and at least 2 comparison tables.
 ${buildSeoLine(outline)}
 
+${buildFactsBlock()}
+
 ${MARKDOWN_RULES}
 
 Return ONLY valid JSON: { "markdown": "<full markdown body>" }`
@@ -201,6 +206,8 @@ thin. Rewrite it to be noticeably longer and more valuable: expand each section 
 explanation, concrete Indian examples, and numbers. Keep every \`##\` heading and its one-line
 **bold** opener, keep the {{IMAGE: ...}} placeholders, keep the \`\`\`keypoints brief at the top,
 and keep (or add up to 2-4) mermaid diagrams and at least 2 tables. Target 2000+ words.
+
+${buildFactsBlock()}
 
 ${MARKDOWN_RULES}
 
