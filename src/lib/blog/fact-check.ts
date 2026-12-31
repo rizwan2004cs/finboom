@@ -17,7 +17,8 @@ export function groupIssues(issues: FactIssue[]): { message: string; sentences: 
   }))
 }
 
-const LAKH = (n: string) => `(?:INR|Rs\\.?|₹)\\s*${n}(?:\\s*lakhs?\\b|,00,000)`
+// "INR 1 lakh", "₹1,00,000", or the "1L" used in diagram labels.
+const LAKH = (n: string) => `(?:(?:INR|Rs\\.?|₹)\\s*${n}(?:\\s*lakhs?\\b|,00,000|\\s*L\\b)|(?<![\\d.])${n}\\s?L\\b)`
 const has = (pattern: string, flags = "i") => {
   const regex = new RegExp(pattern, flags)
   return (text: string) => regex.test(text)
@@ -34,7 +35,7 @@ const RULES: Rule[] = [
   { id: "equity-ltcg", message: "Long-term equity gains are taxed at 12.5%, not 10%.", test: (s) => longTerm(s) && has("(tax(ed|able)?|rate|LTCG|STT)\\b[^.]{0,60}\\b10\\s?(%|percent)|\\b10\\s?(%|percent)[^.]{0,25}(tax|LTCG|on gains|over|above|after|\\()")(s) && !has("10\\s?(%|percent) (annual|average|return|of (your|the))")(s) },
   { id: "equity-ltcg", message: "The yearly exemption on long-term equity gains is INR 1.25 lakh, not INR 1 lakh.", test: (s) => (longTerm(s) || has("capital gains?|equity")(s)) && has(`${LAKH("1")}[^.]{0,50}(exempt|threshold|tax-free|LTCG exempt|in a financial year|per financial year|are taxed)|(exempt|tax-free|exceed\\w*|above|over|up to)[^.]{0,30}${LAKH("1")}`)(s) && has("exempt|tax")(s) },
   { id: "equity-stcg", message: "Short-term equity gains are taxed at 20%, not 15%.", test: (s) => (shortTerm(s) || has("less than (12 months|1 year|a year)|within (12 months|1 year|a year)")(s)) && has("\\b15\\s?(%|percent)")(s) && has("tax|STCG")(s) },
-  { id: "indexation", message: "Indexation ended in July 2024, except as a choice on property bought before then.", test: (s) => has("20\\s?(%|percent)[^.]{0,60}indexation|(with|the|crucial|immense) (benefit of )?indexation benefits?|benefit of indexation|benefits? from indexation|indexation benefits\\b|due to indexation|indexation benefits? reduc")(s) && !has("without|no indexation|not |choose|option|23 July 2024|ended|withdrawn|if eligible|what happened|unavailable|not calculating")(s) },
+  { id: "indexation", message: "Indexation ended in July 2024, except as a choice on property bought before then.", test: (s) => has("20\\s?(%|percent)[^.]{0,60}indexation|(with|the|crucial|immense) (benefit of )?indexation benefits?|benefit of indexation|benefits? from indexation|indexation benefits\\b|due to indexation|indexation benefits? reduc")(s) && !has("without|no indexation|not |choose|option|23 July 2024|ended|withdrawn|removed|if eligible|what happened|unavailable|not calculating")(s) },
   { id: "debt-funds", message: "Debt funds have no 36-month rule: units bought from April 2023 are always taxed at slab rate.", test: (s) => has("debt|non-equity|gold|units")(s) && has("36 months|(3|three) years")(s) && (longTerm(s) || shortTerm(s)) },
   { id: "new-regime", message: "The new regime rebate covers taxable income up to INR 12 lakh, not INR 7 lakh.", test: (s) => has(LAKH("7"))(s) && has("rebate|87A|zero tax|no tax|tax-free")(s) },
   { id: "new-regime", message: "The new regime exempts the first INR 4 lakh, not INR 3 lakh.", test: (s) => has(LAKH("3"))(s) && has("new (tax )?regime")(s) && has("exempt|nil")(s) },

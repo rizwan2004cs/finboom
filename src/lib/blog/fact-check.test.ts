@@ -9,6 +9,7 @@ describe("checkDraftFacts", () => {
   it.each([
     ["equity-ltcg", "Long-term capital gains above INR 1 lakh are taxed at 10%."],
     ["equity-ltcg", "Use the `₹1 Lakh` LTCG exemption for equity every year."],
+    ["equity-ltcg", '"LTCG on Equity MF (up to 1L tax-free)" : 20'],
     ["equity-stcg", "STCG on equity funds is taxed at a flat rate of 15%."],
     ["indexation", "LTCG on property is taxed at 20% with indexation benefits."],
     ["debt-funds", "Debt fund units held for more than 36 months qualify as long-term capital gains."],
@@ -33,6 +34,8 @@ describe("checkDraftFacts", () => {
     "SGB gains are tax-free at maturity only for original subscribers.",
     "Your EMI may be INR 40,000 a month at 8.5% interest.",
     "Save INR 1 lakh for emergencies.",
+    "Since indexation benefits have been removed for gold, the flat 12.5% rate applies.",
+    "LTCG above 1.25L is taxed at 12.5%, and gains under it are tax-free.",
   ])("accepts: %s", (draft) => {
     expect(rules(draft)).toEqual([])
   })

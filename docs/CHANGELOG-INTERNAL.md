@@ -8,6 +8,9 @@ Engineering detail for the team. The short, user-facing version is
 - **Draft approval** (`lib/blog/drafts.ts`, `/blog/automation/draft`): generated articles are saved as one private Sanity
   draft (`awaitingReview`). Publishing repeats the fact check, then goes live and notifies subscribers. Publish is one
   transaction tied to the reviewed revision, so a double click cannot publish or email twice.
+- **AI judge and fixer** (`lib/blog/judge.ts`): Groq compares each claim with the facts sheet, wrong sentences are rewritten
+  and rechecked (3 rounds at most), and leftovers show as notes on the review page. It cannot publish or unblock anything.
+  Measured on six old articles: 12 of 15 known mistakes caught, 1 complaint (correct) in 371 sentences of corrected ones.
 - Removed the missing-day backfill and the "no new post" warning: both assumed daily unattended posts.
 
 ## 2026-12-31 — branch `weekly-article-scan`

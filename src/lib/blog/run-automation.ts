@@ -3,6 +3,7 @@ import { generateBlogFromTopic, generateTopicFallbacks } from "@/lib/blog/ai-gen
 import { markdownToPortableText } from "@/lib/blog/markdown-to-portable-text"
 import { getWaitingDraft, saveDraft, toUniqueSlug } from "@/lib/blog/drafts"
 import { checkDraftFacts, type FactIssue } from "@/lib/blog/fact-check"
+import { reviewAndFix } from "@/lib/blog/judge"
 import { isTooSimilar, normalizeTopic } from "@/lib/blog/topic-utils"
 import { uploadHeroImageToSanity } from "@/lib/blog/sanity-image"
 import { pickTargetCategory } from "@/lib/blog/category-balancer"
@@ -166,6 +167,9 @@ export async function runBlogAutomation({ force = false }: { force?: boolean } =
     usedImageKeys,
   })
 
+  const review = await reviewAndFix(generated.content)
+  generated.content = review.content
+
   // Nothing is saved while a draft states a rule we know is wrong,
   // or repeats an article we already have.
   const issues = checkDraftFacts(
@@ -200,6 +204,8 @@ export async function runBlogAutomation({ force = false }: { force?: boolean } =
     sourceTopic: selectedTopic.title,
     topicSource: selectedTopic.source,
     ...(mainImage && { mainImage }),
+    reviewNotes: review.notes.map((note) => ({ _key: crypto.randomUUID(), ...note })),
+    sentencesFixed: review.fixed,
     ...(selectedTopic.queueId && { queueTopicId: selectedTopic.queueId }),
   })
 

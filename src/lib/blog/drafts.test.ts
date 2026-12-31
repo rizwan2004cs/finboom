@@ -15,7 +15,7 @@ import { discardDraft, publishDraft, publishMutations, type WaitingDraft } from 
 
 const draft = (text = "Start an emergency fund with three months of expenses."): WaitingDraft => ({
   _id: "drafts.abc", _rev: "r1", _type: "post", title: "Emergency Fund Basics", excerpt: "Start small.",
-  slug: { _type: "slug", current: "emergency-fund-basics" }, awaitingReview: true, queueTopicId: "t1",
+  slug: { _type: "slug", current: "emergency-fund-basics" }, awaitingReview: true, queueTopicId: "t1", reviewNotes: [], sentencesFixed: 1,
   body: [{ _type: "block", children: [{ text }] }],
 })
 const mutate = vi.fn()
@@ -68,7 +68,7 @@ it("keeps review-only fields out of the public article", () => {
   const [patch, create, remove] = publishMutations(draft(), "s", "2027-01-01T00:00:00Z")
   expect(patch).toMatchObject({ patch: { ifRevisionID: "r1" } })
   expect(create.create).toMatchObject({ _id: "abc", _type: "post", publishedAt: "2027-01-01T00:00:00Z" })
-  for (const key of ["_rev", "awaitingReview", "queueTopicId"]) expect(create.create).not.toHaveProperty(key)
+  for (const key of ["_rev", "awaitingReview", "queueTopicId", "reviewNotes", "sentencesFixed"]) expect(create.create).not.toHaveProperty(key)
   expect(remove).toEqual({ delete: { id: "drafts.abc" } })
 })
 

@@ -2,6 +2,7 @@ import { pingIndexNow } from "@/lib/indexnow"
 import { sanityClient } from "@/lib/sanity"
 import { articleText } from "./article-scan"
 import { checkDraftFacts, type FactIssue } from "./fact-check"
+import type { ReviewNote } from "./judge"
 import { slugify } from "./markdown-to-portable-text"
 import { broadcastBlogNotification, type NotificationResult } from "./notify"
 import { markQueueTopicPosted, skipQueueTopic } from "./topic-queue"
@@ -22,6 +23,8 @@ export type WaitingDraft = {
   body: Array<Record<string, unknown> & { _type: string }>
   awaitingReview: true
   queueTopicId?: string
+  reviewNotes?: ReviewNote[]
+  sentencesFixed?: number
 }
 
 type Mutation = Record<string, unknown>
@@ -82,7 +85,7 @@ export const checkDraft = (draft: WaitingDraft, today = new Date()): FactIssue[]
   checkDraftFacts(articleText({ ...draft, slug: draft.slug.current }), { today })
 
 // Sanity sets the first four itself; the rest only matter while a draft waits.
-const REVIEW_ONLY = new Set(["_id", "_rev", "_createdAt", "_updatedAt", "awaitingReview", "queueTopicId"])
+const REVIEW_ONLY = new Set(["_id", "_rev", "_createdAt", "_updatedAt", "awaitingReview", "queueTopicId", "reviewNotes", "sentencesFixed"])
 
 // One transaction. The revision check means only the version that was reviewed can
 // go live, and a second click fails instead of publishing (and emailing) twice.
