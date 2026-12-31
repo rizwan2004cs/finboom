@@ -3,6 +3,11 @@
 Engineering detail for the team. The short, user-facing version is
 `src/lib/changelog.ts` (shown at `/changelog`). Newest first.
 
+## 2026-12-31 — branch `close-cron-routes`
+
+- Every `/api/cron/*` route now uses `lib/cron-auth.ts` and refuses all requests when `CRON_SECRET` is missing. Set the
+  secret in Vercel before deploying this, or the scheduled jobs stop.
+
 ## 2026-12-31 — branch `weekly-article-scan`
 
 - **Weekly article scan** (`/api/cron/article-scan`, `lib/blog/article-scan.ts`): Mondays 04:30 UTC, checks every
