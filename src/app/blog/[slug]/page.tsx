@@ -21,6 +21,9 @@ export { portableTextComponents } from "@/components/blog/post-content"
 
 const CATEGORY_LABELS = BLOG_CATEGORY_LABELS
 
+// Without this, edits in Sanity (such as tax corrections) only show after a deploy.
+export const revalidate = 3600
+
 export async function generateStaticParams() {
   const posts = await sanityClient.fetch<{ slug: { current: string } }[]>(
     `*[_type == "post"]{ slug }`
