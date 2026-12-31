@@ -3,6 +3,11 @@
 Engineering detail for the team. The short, user-facing version is
 `src/lib/changelog.ts` (shown at `/changelog`). Newest first.
 
+## 2026-12-31 — branch `article-sources`
+
+- **Sources and update date on articles** (`lib/blog/article-sources.ts`): built from `facts.ts` when the page renders, so
+  existing articles get them too. Hidden for expired facts and for articles that still state an old rule.
+
 ## 2026-12-31 — branch `blog-draft-approval`
 
 - **Draft approval** (`lib/blog/drafts.ts`, `/blog/automation/draft`): generated articles are saved as one private Sanity

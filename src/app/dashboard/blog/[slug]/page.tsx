@@ -5,6 +5,8 @@ import { ChevronLeft } from "lucide-react"
 import { ArticleToc, ReadingProgress } from "@/components/blog/article-toc"
 import { urlFor } from "@/lib/sanity"
 import { ShareButton } from "@/app/blog/[slug]/share-button"
+import { ArticleSources, formatArticleDate } from "@/components/blog/article-sources"
+import { getUpdatedDate } from "@/lib/blog/article-sources"
 import { BLOG_CATEGORY_LABELS } from "@/lib/blog/categories"
 import {
   getPost,
@@ -27,6 +29,7 @@ export default async function DashboardBlogPostPage({
   const post = await getPost(slug)
   if (!post) notFound()
 
+  const updatedDate = getUpdatedDate(post.publishedAt, post.updatedAt)
   const relatedPosts = await getRelatedPosts(slug, post.category)
   const readingMinutes = estimateReadingMinutes(post.body)
 
@@ -53,12 +56,9 @@ export default async function DashboardBlogPostPage({
             </span>
           )}
           <span className="text-ink-44">·</span>
-          <time className="text-xs text-ink-44 font-mono">
-            {new Date(post.publishedAt).toLocaleDateString("en-IN", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
+          <time className="text-xs text-ink-44 font-mono" dateTime={updatedDate ?? post.publishedAt}>
+            {updatedDate && "Updated "}
+            {formatArticleDate(updatedDate ?? post.publishedAt)}
           </time>
           <span className="text-ink-44">·</span>
           <span className="text-xs text-ink-44 font-mono">
@@ -92,6 +92,8 @@ export default async function DashboardBlogPostPage({
         <div id="article-body">
           <PostBody body={post.body} />
         </div>
+
+        <ArticleSources post={post} />
 
         {relatedPosts.length > 0 && (
           <section className="mt-12 pt-6 border-t border-black/[0.06] dark:border-white/[0.06]">
