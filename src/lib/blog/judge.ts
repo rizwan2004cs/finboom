@@ -43,14 +43,14 @@ A rule about one asset does not apply to another. Before reporting "wrong", comp
 Go through every sentence in order. Table rows count as sentences.
 Return JSON: {"findings":[{"n":<sentence number>,"kind":"wrong"|"unverified","says":"<the wrong words, copied exactly from the sentence>","should":"<what they should be>","reason":"<one short sentence>"}]}. Use an empty list if there are none.`
 
-const fixPrompt = (claims: string[], wrong: Finding[]) => `Correct these sentences from an Indian personal finance article.
+const fixPrompt = (items: { text: string; reason: string }[]) => `Correct these passages from an Indian personal finance article.
 
 ${buildFactsBlock()}
 
 SENTENCES TO CORRECT:
-${wrong.map(({ n, reason }) => `${n}. ${claims[n - 1]}\n   Problem: ${reason}`).join("\n")}
+${items.map(({ text, reason }, i) => `${i + 1}. ${text}\n   Problem: ${reason}`).join("\n")}
 
-Change only what is wrong and keep the tone, length and markdown. Keep every "|" in a table row and every bracket and arrow in a diagram line. If a correct figure is not in the rules, remove the figure.
+Change only what is wrong and keep the tone, length and markdown. Keep every "|" in a table row. In a diagram line change only the words: keep every quote, bracket, arrow and slice size, and add none. If a correct figure is not in the rules, remove the figure.
 Return JSON: {"fixes":[{"n":<sentence number>,"text":"<corrected sentence>"}]}`
 
 // A complaint must quote the sentence and propose something different. This drops
@@ -85,12 +85,34 @@ const isPieSlice = (claim: string) => /^"[^"]*"\s*:\s*[\d.]+$/.test(claim)
 
 const pipes = (text: string) => text.split("|").length
 
+// Quotes, brackets and arrows hold a diagram together, and a slice's size is not a
+// tax rate, so a diagram line may only change its words.
+const isDiagramLine = (line: string) => /^\s*"[^"]*"\s*:|-->|---|==>|-\.->|^\s*\w+[[({]/.test(line)
+const diagramShape = (line: string) => line.replace(/:\s*([\d.]+)\s*$/, ":$1").match(/["[\](){}|]|-->|---|==>|-\.->|:[\d.]+$/g)?.join("") ?? ""
+
+// Models like typographic spaces and hyphens that break searching and wrapping.
+const plainCharacters = (text: string) => text.replace(/[\u00a0\u202f]/g, " ").replace(/\u2011/g, "-")
+
 // Null when a rewrite would break the layout or state another known-wrong rule.
-function acceptFix(original: string, text: unknown): string | null {
+export function acceptFix(original: string, text: unknown): string | null {
   if (typeof text !== "string") return null
-  const fixed = text.trim()
+  const fixed = plainCharacters(text).trim()
+  if (isDiagramLine(original) && diagramShape(fixed) !== diagramShape(original)) return null
   const broken = !fixed || fixed.includes("\n") || pipes(fixed) !== pipes(original) || fixed.length > original.length * 2 + 80
   return broken || checkDraftFacts(fixed, { facts: [] }).length > 0 ? null : fixed
+}
+
+// One rewrite per item, in order. Null where the model gave none that is safe to use.
+export async function suggestFixes(
+  items: { text: string; reason: string }[],
+  ask: Ask = generateParsedJson
+): Promise<(string | null)[]> {
+  const { fixes } = await ask<{ fixes: { n: number; text: string }[] }>(
+    fixPrompt(items),
+    { temperature: 0.2, maxOutputTokens: 6000, rounds: 1 },
+    (value) => Array.isArray(value?.fixes)
+  )
+  return items.map(({ text }, i) => acceptFix(text, fixes.find((fix) => fix?.n === i + 1)?.text))
 }
 
 export async function reviewAndFix(
@@ -125,14 +147,10 @@ export async function reviewAndFix(
 
     let changed = 0
     try {
-      const { fixes } = await ask<{ fixes: { n: number; text: string }[] }>(
-        fixPrompt(claims, wrong),
-        { temperature: 0.2, maxOutputTokens: 4000, rounds: 1 },
-        (value) => Array.isArray(value?.fixes)
-      )
-      for (const { n } of wrong) {
+      const fixes = await suggestFixes(wrong.map(({ n, reason }) => ({ text: claims[n - 1], reason })), ask)
+      for (const [i, { n }] of wrong.entries()) {
         const original = claims[n - 1]
-        const text = acceptFix(original, fixes.find((fix) => fix?.n === n)?.text)
+        const text = fixes[i]
         if (!text || text === original) continue
         content = content.split(original).join(text)
         changed++

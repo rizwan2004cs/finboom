@@ -3,6 +3,12 @@
 Engineering detail for the team. The short, user-facing version is
 `src/lib/changelog.ts` (shown at `/changelog`). Newest first.
 
+## 2026-12-31 — branch `suggested-corrections`
+
+- **Suggested corrections** (`lib/blog/corrections.ts`, `/blog/automation/outdated`): lists published articles that state an
+  old rule and drafts a fix per passage. An editor edits and publishes them. Only changed blocks are written, tied to the
+  revision that was read. Subscribers are not notified.
+
 ## 2026-12-31 — branch `article-sources`
 
 - **Sources and update date on articles** (`lib/blog/article-sources.ts`): built from `facts.ts` when the page renders, so

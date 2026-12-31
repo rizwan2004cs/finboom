@@ -27,7 +27,7 @@ export type WaitingDraft = {
   sentencesFixed?: number
 }
 
-type Mutation = Record<string, unknown>
+export type Mutation = Record<string, unknown>
 
 export type PublishResult =
   | { ok: true; title: string; slug: string; notification: NotificationResult }
@@ -43,7 +43,7 @@ function editorToken(): string {
   return token
 }
 
-async function mutate(mutations: Mutation[]): Promise<void> {
+export async function mutate(mutations: Mutation[]): Promise<void> {
   const { projectId, dataset } = sanityClient.config()
   const response = await fetch(`https://${projectId}.api.sanity.io/v2024-01-01/data/mutate/${dataset}`, {
     method: "POST",

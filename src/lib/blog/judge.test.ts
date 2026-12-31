@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
-import { claimsIn, MAX_REVIEW_ROUNDS, reviewAndFix } from "./judge"
+import { acceptFix, claimsIn, MAX_REVIEW_ROUNDS, reviewAndFix } from "./judge"
 
 const GOOD = "STCG on equity funds is taxed at 20%."
 const OLD = "STCG on equity funds is taxed at 15%."
@@ -11,6 +11,24 @@ describe("claimsIn", () => {
   it("keeps exact sentences with figures or rules, and skips images, fences and prose", () => {
     const markdown = `Money is personal.\n\n${GOOD} Start early and stay calm.\n\n![Chart 2026](https://x.test/1.jpg)\n\n| Tax | Rate 20% |\n|---|---|\n\`\`\`mermaid`
     expect(claimsIn(markdown)).toEqual([GOOD, "| Tax | Rate 20% |"])
+  })
+})
+
+describe("acceptFix on diagram lines", () => {
+  const slice = '"LTCG (up to 1L tax-free)" : 20'
+  const node = "D --> F[Taxed at 20% with indexation]"
+  it.each([
+    [slice, '"LTCG (up to 1.25L tax-free)" : 20', true],
+    [slice, '"LTCG (up to 1.25L tax-free)" : 12.5', false],
+    [slice, "LTCG (up to 1.25L tax-free) : 20", false],
+    [node, "D --> F[Taxed at 12.5% without indexation]", true],
+    [node, "D --> F[Taxed at 12.5% (no indexation)]", false],
+  ])("%s => %s: %s", (before, after, accepted) => {
+    expect(acceptFix(before, after)).toBe(accepted ? after : null)
+  })
+
+  it("replaces typographic spaces and hyphens", () => {
+    expect(acceptFix("Gains are taxed.", "Gains are tax\u2011free\u202fnow.")).toBe("Gains are tax-free now.")
   })
 })
 

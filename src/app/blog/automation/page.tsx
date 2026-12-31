@@ -94,6 +94,19 @@ export default async function BlogAutomationPage() {
         </section>
 
         <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
+          <h2 className="text-lg font-semibold text-ink">Published Articles</h2>
+          <p className="mt-1 mb-4 text-sm text-ink-64">
+            Find articles that state an old rule, and review a suggested fix for each passage.
+          </p>
+          <Link
+            href="/blog/automation/outdated"
+            className="inline-flex rounded-xl border border-black/10 dark:border-white/10 px-4 py-2.5 text-[15px] font-medium text-ink transition duration-200 hover:bg-black/[0.05] dark:hover:bg-white/[0.08]"
+          >
+            Check published articles
+          </Link>
+        </section>
+
+        <section className="mt-6 rounded-2xl border border-black/10 dark:border-white/10 p-5">
           <h2 className="text-lg font-semibold text-ink">Next Topic</h2>
           {status.nextTopic ? (
             <div className="mt-3 space-y-3">

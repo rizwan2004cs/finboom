@@ -4,9 +4,10 @@ import { BLOG_FACTS, type BlogFact } from "./facts"
 
 // Rechecks published articles against the facts sheet. It only reports: a person
 // decides what to change.
-type Span = { text?: string }
-type BodyBlock = {
+type Span = { text?: string; marks?: string[] }
+export type BodyBlock = {
   _type: string
+  _key?: string
   children?: Span[]
   rows?: { cells?: Span[] }[]
   items?: string[]
