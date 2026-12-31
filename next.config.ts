@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import path from "path";
 import { withSentryConfig } from "@sentry/nextjs/config";
+import { RETIRED_POSTS } from "./src/lib/blog/retired-posts";
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: ["192.168.31.162"],
@@ -26,12 +27,20 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return ["finboom-cyan.vercel.app", "finboom.mohammad-rizwan.tech"].map((host) => ({
+    const retiredPosts = Object.entries(RETIRED_POSTS).flatMap(([from, to]) =>
+      ["/blog", "/dashboard/blog"].map((base) => ({
+        source: `${base}/${from}`,
+        destination: `${base}/${to}`,
+        permanent: true,
+      }))
+    );
+    const oldHosts = ["finboom-cyan.vercel.app", "finboom.mohammad-rizwan.tech"].map((host) => ({
       source: "/:path((?!api(?:/|$)).*)",
       has: [{ type: "host" as const, value: host }],
       destination: "https://finboom.mohammad-rizwan.com/:path",
       permanent: true,
     }));
+    return [...oldHosts, ...retiredPosts];
   },
   turbopack: {
     root: path.resolve(__dirname),
