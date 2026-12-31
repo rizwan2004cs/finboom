@@ -1,9 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
+import { isCronRequest } from "@/lib/cron-auth"
 import { createAdminClient } from "@/utils/supabase/admin"
 import { loadUserNetWorthReport } from "@/lib/finance/net-worth-baseline"
 import { sendWeeklyReports, type WeeklyReportEntry } from "@/lib/email/send"
-
-const CRON_SECRET = process.env.CRON_SECRET
 
 function formatINR(value: number): string {
   const sign = value < 0 ? "-" : ""
@@ -19,10 +18,7 @@ function formatPercent(pct: number): string {
 // monthly-snapshot cron so the new snapshot exists; month-over-month change is
 // measured against a snapshot from ~3 weeks ago (last month's).
 export async function GET(req: NextRequest) {
-  const authHeader = req.headers.get("authorization")
-  if (CRON_SECRET && authHeader !== `Bearer ${CRON_SECRET}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
+  if (!isCronRequest(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
   const supabase = createAdminClient()
   // Snapshots are per profile, so the live number and its baseline are both

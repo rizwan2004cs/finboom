@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server"
+import { isCronRequest } from "@/lib/cron-auth"
 import { createClient } from "@supabase/supabase-js"
 import { getSupabaseSecretKey } from "@/utils/supabase/admin"
-
-const CRON_SECRET = process.env.CRON_SECRET
 
 // Currencies we support (lowercase for the API)
 const TARGET_CURRENCIES = ["usd", "eur", "gbp", "sgd", "aed", "aud", "cad", "jpy", "chf"]
@@ -12,10 +11,7 @@ const FALLBACK_URL = "https://latest.currency-api.pages.dev/v1/currencies/inr.mi
 
 // GET /api/cron/exchange-rates — fetches latest rates, called by Vercel cron daily
 export async function GET(req: NextRequest) {
-  const authHeader = req.headers.get("authorization")
-  if (CRON_SECRET && authHeader !== `Bearer ${CRON_SECRET}`) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
-  }
+  if (!isCronRequest(req)) return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
 
   try {
     // Fetch with fallback
