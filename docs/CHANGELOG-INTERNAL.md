@@ -3,6 +3,13 @@
 Engineering detail for the team. The short, user-facing version is
 `src/lib/changelog.ts` (shown at `/changelog`). Newest first.
 
+## 2026-12-31 — branch `weekly-article-scan`
+
+- **Weekly article scan** (`/api/cron/article-scan`, `lib/blog/article-scan.ts`): Mondays 04:30 UTC, checks every
+  published article against `lib/blog/facts.ts` and emails `ALERT_EMAIL` what is outdated. Never edits articles.
+- **`lib/cron-auth.ts`**: closed when `CRON_SECRET` is missing. Used by the scan and `/api/cron/blog-post`, which was
+  open to anyone without it.
+
 ## 2026-12-31 — branch `fix/website-data-safety`
 
 - **Party amounts** (`lib/finance/money-field.ts`): converted display currency -> INR on save; an unedited settle

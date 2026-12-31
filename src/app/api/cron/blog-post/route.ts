@@ -1,28 +1,19 @@
 import { NextRequest, NextResponse } from "next/server"
 import { describeIssues } from "@/lib/blog/fact-check"
 import { runBlogAutomation } from "@/lib/blog/run-automation"
+import { isCronRequest } from "@/lib/cron-auth"
 import { sendOpsAlertEmail } from "@/lib/email/send"
 
 // The multi-step pipeline (outline -> draft -> optional expand -> images
 // -> hero upload) makes several model calls, so allow extra headroom.
 export const maxDuration = 300
 
-const CRON_SECRET = process.env.CRON_SECRET
-
-function ensureCronAuth(req: NextRequest) {
-  const authHeader = req.headers.get("authorization")
-  if (CRON_SECRET && authHeader !== `Bearer ${CRON_SECRET}`) {
-    return false
-  }
-  return true
-}
-
 // GET /api/cron/blog-post - Generates and publishes one post a day. It is
 // scheduled twice (morning and a retry later the same day): the 12h guard in
 // runBlogAutomation makes the retry a no-op when the morning run succeeded, and
 // a self-healing re-run when it failed.
 export async function GET(req: NextRequest) {
-  if (!ensureCronAuth(req)) {
+  if (!isCronRequest(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
   }
 
